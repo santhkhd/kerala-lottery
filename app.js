@@ -251,15 +251,27 @@ function chromeInit(){
   <h2>✨ Ask AI <small class="muted">(help assistant)</small></h2>
   <p class="muted">Tap a question. Answers come from this site's own data — no prediction of winning numbers.</p>
   <div class="chatq" id="askQs"></div><div class="chatlog" id="askLog"></div></div></div>
-  <div class="modalwrap" id="camModal"><div class="modal"><button class="x" data-close>✕</button>
-  <h2>📷 Scan Your Ticket</h2>
-  <p class="muted">Take a photo of your ticket. The photo stays on your phone — it is not uploaded anywhere. We read the number and check it in the latest draw.</p>
-  <input type="file" id="camInput" accept="image/*" capture="environment" style="width:100%;padding:12px;border:2px dashed var(--border);border-radius:12px;background:var(--card);color:var(--text)">
+  <div class="scanwrap" id="camModal"><div class="scanbox">
+  <div class="scanhead"><button class="scanround" id="scanClose" aria-label="Close">✕</button>
+  <div class="ttl"><b>▦ Barcode ticket scanner</b><small>SCAN • CHECK • GET RESULTS</small></div>
+  <button class="scanround" id="torchBtn" aria-label="Flash">⚡</button></div>
+  <div class="scanpill">Keep the barcode inside the cyan box</div>
+  <div class="scanview"><video id="scanVideo" playsinline muted></video>
+  <div class="scancorners"><i></i><i></i><i></i><i></i></div><div class="scanline"></div></div>
+  <div class="scanstatus" id="scanStatus">Starting camera…</div>
+  <div class="scanwarn" id="scanWarn">⚠️ Could not open the camera. Please allow camera access to scan your ticket barcode.
+  <div class="ml">ക്യാമറ തുറക്കാൻ കഴിഞ്ഞില്ല. ബ്രൗസറിന്റെ 🔒 / ⋮ മെനുവിൽ Camera → Allow എന്ന് കൊടുത്ത് വീണ്ടും ശ്രമിക്കൂ. ക്യാമറ HTTPS സൈറ്റിൽ മാത്രമേ പ്രവർത്തിക്കൂ.</div></div>
+  <div class="scanex"><div class="lbl">SCAN THIS BARCODE ON YOUR TICKET</div>
+  <div class="barcodeimg"><div class="bars"></div>EIH24U55NXQER09</div>
+  <p>Hold your camera steady over the barcode printed on your ticket</p></div>
+  <div class="scanfallback"><b>No camera? Photo / type number</b>
+  <input type="file" id="camInput" accept="image/*" capture="environment">
   <img class="scanprev" id="scanPrev" alt="Ticket photo">
-  <p class="muted" id="scanStatus"></p>
   <input type="text" id="scanNum" placeholder="SM 307296 / 307296 / 7296" maxlength="10">
   <p class="center"><button class="btn blue" id="scanCheck">Check in Latest Draw</button></p>
-  <div class="msg" id="scanMsg"></div></div></div>
+  <div class="msg" id="scanMsg"></div>
+  <p style="color:#94a3b8">Photo/video stays on your phone — nothing is uploaded.</p></div>
+  </div></div>
   <div class="modalwrap" id="installModal"><div class="modal"><button class="x" data-close>✕</button>
   <h2>📱 Download App</h2><div id="installBody"></div></div></div>`;
   document.body.appendChild(wrap);
@@ -288,8 +300,62 @@ function chromeInit(){
     log.innerHTML+=`<div class="bubble me">${q}</div>`;
     let a;try{a=await fn();}catch(err){a="Sorry, data could not load. Please refresh.";}
     log.innerHTML+=`<div class="bubble">${a}</div>`;log.lastElementChild.scrollIntoView({behavior:"smooth"});});
-  // Camera scan
-  $("#camBtn")&&$("#camBtn").addEventListener("click",()=>$("#camModal").classList.add("open"));
+  // Live barcode scanner
+  let scanStream=null,scanTimer=null,scanDone=false,torchOn=false,zxingReader=null;
+  const extractNum=t=>{t=String(t||"").toUpperCase();
+    const full=t.match(/\b([A-Z]{2})\s*-?\s*(\d{6})\b/),six=t.match(/(\d{6})/),four=t.match(/(\d{4})/);
+    return full?full[1]+" "+full[2]:six?six[1]:four?four[1]:"";};
+  function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;
+    if(zxingReader){try{zxingReader.reset();}catch(e){}zxingReader=null;}
+    if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}
+    const v=$("#scanVideo");if(v)v.srcObject=null;torchOn=false;$("#torchBtn").classList.remove("on");}
+  function closeScan(){stopScan();$("#camModal").classList.remove("open");}
+  async function onScanned(raw){if(scanDone)return;const num=extractNum(raw);
+    if(!num){$("#scanStatus").textContent="Barcode read: "+raw+" — no ticket number in it. Try the number side, or type below.";return;}
+    scanDone=true;if(navigator.vibrate)navigator.vibrate(200);
+    $("#scanNum").value=num;$("#scanStatus").textContent="Found: "+num+" — checking latest draw…";
+    stopScan();
+    try{const d=await getDraw("latest.json"),r=checkTicket(d,num),m=$("#scanMsg");
+      m.className="msg "+(r.ok&&r.win?"win":"lose");
+      m.textContent=!r.ok?r.error:r.win?`🎉 Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
+        :`😔 No win in latest draw ${d.draw_code} for ${num}.`;
+      m.scrollIntoView({behavior:"smooth"});
+    }catch(e){$("#scanStatus").textContent="Found "+num+" — tap Check below.";}
+  }
+  async function startScan(){scanDone=false;$("#scanWarn").classList.remove("show");
+    $("#scanStatus").textContent="Starting camera…";
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      $("#scanWarn").classList.add("show");
+      $("#scanStatus").textContent="Camera not available here (needs HTTPS). Use photo / type number below.";return;}
+    try{
+      scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+      const v=$("#scanVideo");v.srcObject=scanStream;await v.play();
+      $("#scanStatus").textContent="Point camera at the ticket barcode…";
+      if("BarcodeDetector" in window){
+        const det=new BarcodeDetector({formats:["code_128","code_39","ean_13","ean_8","upc_a","upc_e","qr_code","itf","codabar"]});
+        scanTimer=setInterval(async()=>{if(scanDone||!scanStream)return;
+          try{const codes=await det.detect(v);
+            if(codes.length)onScanned(codes[0].rawValue);}catch(e){}},350);
+      }else{
+        if(!window.ZXing)await new Promise((res,rej)=>{const s=document.createElement("script");
+          s.src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+          s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+        zxingReader=new ZXing.BrowserMultiFormatReader();
+        zxingReader.decodeFromVideoElement(v,(result)=>{if(result)onScanned(result.getText());});
+      }
+    }catch(err){$("#scanWarn").classList.add("show");
+      $("#scanStatus").textContent="Camera blocked. Allow camera permission, or use photo / type number below.";}
+  }
+  $("#camBtn")&&$("#camBtn").addEventListener("click",()=>{$("#camModal").classList.add("open");startScan();});
+  $("#scanClose").addEventListener("click",closeScan);
+  $("#torchBtn").addEventListener("click",async()=>{
+    const track=scanStream&&scanStream.getVideoTracks()[0];
+    if(!track||!track.getCapabilities||!track.getCapabilities().torch){
+      $("#scanStatus").textContent="Flash not supported on this phone/browser.";return;}
+    torchOn=!torchOn;
+    try{await track.applyConstraints({advanced:[{torch:torchOn}]});
+      $("#torchBtn").classList.toggle("on",torchOn);}catch(e){torchOn=false;}
+  });
   $("#camInput").addEventListener("change",async e=>{
     const f=e.target.files[0];if(!f)return;
     const prev=$("#scanPrev");prev.src=URL.createObjectURL(f);prev.style.display="block";
