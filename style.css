@@ -263,3 +263,25 @@ h2{font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;margin:2p
 .bigplay .svgic{width:34px;height:34px;margin-left:4px}
 .fallback button{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .fallback button .svgic{width:15px;height:15px}
+
+/* Own compact bottom bar + bigger top bar (30 Dec) */
+.ownbar{padding:14px 14px;min-height:72px;gap:9px}
+.ownbar .brand .logocircle{width:44px;height:44px}
+.logocircle .logoic{width:24px;height:24px}
+.ownbar .brandname{font-size:17px}
+.ownbar .brandname small{font-size:10.5px}
+.ownbar .iconbtn,.ownbar .hambtn{width:42px;height:42px}
+.ownbar .iconbtn .svgic,.ownbar .hambtn .svgic{width:20px;height:20px}
+.ownbar .livebtn{height:42px;padding:0 16px;font-size:14px}
+.bottomnav{left:0;right:0;max-width:660px;margin:0 auto;padding:0;gap:0;align-items:stretch;background:linear-gradient(180deg,#13294f,#0b1b38);border-top:2px solid var(--gold);box-shadow:0 -6px 20px #0f204455;pointer-events:auto}
+.navpill{flex:1;margin:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));background:transparent;border:0;border-radius:0;box-shadow:none;display:flex}
+.bottomnav .navpill a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px 7px;border-radius:0;font-size:10px;font-weight:700;color:#aebdd6;background:transparent}
+.bottomnav .navpill a .ic{height:19px}
+.bottomnav .navpill a .ic .svgic{width:18px;height:18px;stroke-width:2}
+.bottomnav .navpill a.on{color:var(--gold);background:transparent;box-shadow:none}
+.bottomnav .navpill a.on::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold)}
+[data-theme=dark] .bottomnav .navpill a.on{color:var(--gold);background:transparent}
+.camfab{align-self:center;width:48px;height:48px;margin:0 10px calc(env(safe-area-inset-bottom));background:linear-gradient(145deg,#f5b301,#d97706);color:#1a1200;box-shadow:0 6px 16px #d9770655}
+.camfab .camic{width:22px;height:22px}
+body{padding-bottom:76px}
+@media(max-width:380px){.ownbar{padding:12px 10px;min-height:66px;gap:6px}.ownbar .brand .logocircle{width:40px;height:40px}.ownbar .brandname{font-size:14.5px}.ownbar .iconbtn,.ownbar .hambtn{width:38px;height:38px}.ownbar .livebtn{height:38px;padding:0 12px;font-size:13px}.bottomnav .navpill a{font-size:9.5px}.camfab{width:46px;height:46px;margin-right:8px}}
