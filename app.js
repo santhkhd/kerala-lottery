@@ -124,7 +124,7 @@ async function resultPage(){
   $("#title").textContent=`${nameOf(code)} ${data.draw_code||""}`;
   $("#subtitle").textContent=fmtDate(data.draw_date)+" • Gorky Bhavan, Thiruvananthapuram";
   const p1=(data.prizes||{})["1st_prize"]||{};
-  $("#heroAmt").textContent=icon("trophy")+" 1st Prize "+fmtAmt(p1.amount);
+  $("#heroAmt").innerHTML=icon("trophy")+" 1st Prize "+fmtAmt(p1.amount);
   $("#heroWin").textContent=clean((p1.winners||[])[0]||"");
   $("#checkerSlot").innerHTML=checkerHTML();wireChecker(data);
   $("#prizes").innerHTML=prizeCards(data);applyLang();
