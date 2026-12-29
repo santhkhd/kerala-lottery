@@ -72,3 +72,43 @@ footer{max-width:620px;margin:0 auto;padding:8px 14px 96px;color:var(--muted);fo
 details{border-bottom:1px solid var(--border);padding:11px 0}summary{font-weight:800;cursor:pointer}
 details p{color:var(--muted);line-height:1.55}
 @media(max-width:380px){.facts{grid-template-columns:1fr}.drawcard .top{font-size:14px}header .logo{font-size:15px}}
+
+/* Screenshot-style chrome */
+.topbar{background:var(--card);color:var(--text);padding:8px 10px;gap:7px}
+.logocircle{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b82f6,var(--navy) 70%);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto;box-shadow:var(--shadow)}
+.pillbtn{border:0;border-radius:10px;padding:10px 13px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+.pillbtn.navy{background:var(--navy);color:#fff}
+.pillbtn.gold{background:linear-gradient(135deg,#fde68a,var(--gold));color:#7c4a03;border:1px solid #d97706}
+.hambtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;width:44px;height:42px;font-size:20px;cursor:pointer}
+.subbar{max-width:620px;margin:0 auto;padding:8px 12px 0;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-weight:700;font-size:13px}
+.subbar .livebtn{animation:pulse 1.6s infinite}
+.drawcard{border-radius:16px}
+.drawcard .top{background:linear-gradient(160deg,#123a5c,#0a2a44);text-transform:uppercase;padding:26px 8px 20px;min-height:96px;font-size:17px;letter-spacing:.4px}
+.drawcard .code{position:absolute;top:0;right:10px;background:#2563eb;border-radius:0 0 8px 8px;padding:4px 10px}
+.drawcard .bot{background:var(--card);padding:11px;font-size:16px}
+.bottomnav{background:transparent;border:0;box-shadow:none;left:0;right:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;pointer-events:none}
+.navpill{pointer-events:auto;flex:1;max-width:520px;margin-left:auto;background:var(--card);border:1px solid var(--border);border-radius:999px;box-shadow:0 6px 24px #0003;display:flex;padding:6px}
+.bottomnav .navpill a{flex:1;color:var(--muted);font-weight:800;font-size:11px;text-align:center;line-height:1.25;padding:5px 2px;border-radius:999px}
+.bottomnav .navpill a .ic{display:block;font-size:20px}
+.bottomnav .navpill a.on{color:var(--navy);background:#e2e8f0}
+[data-theme=dark] .bottomnav .navpill a.on{color:#fff;background:#26365c}
+.camfab{pointer-events:auto;flex:0 0 auto;width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#1e40af,var(--navy) 75%);color:#fff;font-size:27px;cursor:pointer;box-shadow:0 8px 24px #0f204466}
+footer{padding-bottom:110px}
+.modalwrap{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modalwrap.open{display:flex}
+.modal{background:var(--card);color:var(--text);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.modal h2{margin-top:0}.modal .x{float:right;background:var(--chip);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:var(--card);color:var(--text);z-index:60;transform:translateX(105%);transition:transform .25s;padding:18px;box-shadow:-6px 0 24px #0004;overflow:auto}
+.drawer.open{transform:none}
+.drawer a,.drawer button.row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 6px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font-weight:800;font-size:16px;cursor:pointer;text-align:left}
+.scrim{position:fixed;inset:0;background:#0008;z-index:55;display:none}.scrim.open{display:block}
+.bar-row{display:grid;grid-template-columns:118px 1fr 44px;gap:9px;align-items:center;margin:9px 0;font-size:14px;font-weight:700}
+.bar-track{background:var(--chip);border-radius:999px;height:18px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:999px;min-width:3px}
+.bar-fill.gold{background:linear-gradient(90deg,#b45309,var(--gold))}
+.chatq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.bubble{background:var(--chip);border:1px solid var(--border);border-radius:16px;padding:12px 14px;line-height:1.55;font-size:15px}
+.bubble.me{align-self:flex-end;background:var(--blue);color:#fff;border:0}
+.scanprev{max-width:100%;border-radius:14px;margin:10px 0;display:none}
+@media(max-width:420px){.pillbtn{padding:9px 9px;font-size:13px}.logocircle{width:40px;height:40px}}

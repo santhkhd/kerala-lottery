@@ -6,9 +6,9 @@ const BUMPER=new Set(["BR","VB","MC","MY","RK"]);
 const WEEK=[["SM","Sunday"],["BT","Monday"],["SS","Tuesday"],["DL","Wednesday"],["KN","Thursday"],["SK","Friday"],["KR","Saturday"]];
 const I18N={en:{results:"Results",live:"Live",search:"Search",downloads:"Download",view:"View Full Result",check:"Check Ticket",recent:"Recent Results",schedule:"Weekly Schedule",claim:"How to Claim Prize",faq:"FAQ",upcoming:"Next Draw",watchlive:"Watch Live Draw Status",countdown:"Draw starts in"},
 ml:{results:"ഫലങ്ങൾ",live:"ലൈവ്",search:"തിരയുക",downloads:"ഡൗൺലോഡ്",view:"പൂർണ്ണ ഫലം കാണുക",check:"ടിക്കറ്റ് പരിശോധിക്കുക",recent:"സമീപകാല ഫലങ്ങൾ",schedule:"ആഴ്ച ഷെഡ്യൂൾ",claim:"സമ്മാനം എങ്ങനെ ക്ലെയിം ചെയ്യാം",faq:"ചോദ്യങ്ങൾ",upcoming:"അടുത്ത നറുക്കെടുപ്പ്",watchlive:"ലൈവ് നറുക്കെടുപ്പ് കാണുക",countdown:"നറുക്കെടുപ്പിന് ബാക്കി"}};
-let lang=localStorage.getItem("lang")||"en";
+let lang=(typeof localStorage!=="undefined"&&localStorage.getItem("lang"))||"en";
 const nameOf=c=>lang==="ml"&&ML[c]?ML[c]:(NAMES[c]||c);
-function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(I18N[lang][k])e.textContent=I18N[lang][k];});document.documentElement.lang=lang==="ml"?"ml":"en";const l=$("#langBtn");if(l)l.textContent=lang==="ml"?"EN":"മലയാളം";}
+function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(I18N[lang][k])e.textContent=I18N[lang][k];});document.documentElement.lang=lang==="ml"?"ml":"en";const l=$("#langBtn");if(l)l.innerHTML=(lang==="ml"?"🌐 English":"🌐 മലയാളം")+" <span>›</span>";}
 function fmtAmt(n){return "₹"+Number(n||0).toLocaleString("en-IN")+"/-";}
 function fmtDate(d){if(!d)return"";const[y,m,dd]=d.split("-");return `${dd}/${m}/${y}`;}
 function clean(w){return String(w).replace(/\(.*?\)/g,"").trim().toUpperCase();}
@@ -34,8 +34,8 @@ async function getDraw(file){const b=await loadBundle();
 function headerInit(){
   const t=$("#themeBtn"),l=$("#langBtn");
   if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";
-  if(t)t.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
-  t&&t.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";localStorage.setItem("theme",d?"light":"dark");t.textContent=d?"🌙":"☀️";});
+  if(t)t.innerHTML=(document.documentElement.dataset.theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode")+" <span>›</span>";
+  t&&t.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";localStorage.setItem("theme",d?"light":"dark");t.innerHTML=(d?"🌙 Dark Mode":"☀️ Light Mode")+" <span>›</span>";});
   l&&l.addEventListener("click",()=>{lang=lang==="en"?"ml":"en";localStorage.setItem("lang",lang);location.reload();});
   const now=istNow(),tl=$("#todayLine");
   if(tl)tl.textContent=now.toLocaleDateString(lang==="ml"?"ml-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -224,5 +224,138 @@ async function livePage(){
       render();}catch(e){}
   },60000);
 }
-if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{headerInit();const p=document.body.dataset.page;
-  ({home:homePage,result:resultPage,search:searchPage,downloads:downloadsPage,live:livePage}[p]||(()=>{}))().catch(e=>{console.error(e);const el=$("#error");if(el)el.textContent="Could not load data. Please refresh.";});});
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{chromeInit();headerInit();const p=document.body.dataset.page;
+  ({home:homePage,result:resultPage,search:searchPage,downloads:downloadsPage,live:livePage,stats:statsPage}[p]||(()=>{}))().catch(e=>{console.error(e);const el=$("#error");if(el)el.textContent="Could not load data. Please refresh.";});});
+
+/* ---- Screenshot chrome: drawer, Ask AI, camera scan, PWA ---- */
+let deferredInstall=null;
+if(typeof window!=="undefined")window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+function chromeInit(){
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const wrap=document.createElement("div");
+  wrap.innerHTML=`
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer"><button class="x" id="drawerX" style="float:right;background:var(--chip);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer">✕</button>
+  <h2>🎟️ Menu</h2>
+  <a href="index.html">🏠 Home <span>›</span></a>
+  <a href="live.html">🔴 Live Draw <span>›</span></a>
+  <a href="index.html#recent">🎟️ Lotteries <span>›</span></a>
+  <a href="stats.html">📊 Statistics <span>›</span></a>
+  <a href="search.html">🔍 Search Ticket <span>›</span></a>
+  <a href="downloads.html">⬇️ Result Downloads <span>›</span></a>
+  <a href="index.html#recent">🏆 Bumper Results <span>›</span></a>
+  <button class="row" id="themeBtn">🌙 Dark / Light <span>›</span></button>
+  <button class="row" id="langBtn">മലയാളം <span>›</span></button>
+  <p class="muted">Claim prize within 90 days. Verify results with the official Gazette. Paper tickets only — no online sale.</p></aside>
+  <div class="modalwrap" id="askModal"><div class="modal"><button class="x" data-close>✕</button>
+  <h2>✨ Ask AI <small class="muted">(help assistant)</small></h2>
+  <p class="muted">Tap a question. Answers come from this site's own data — no prediction of winning numbers.</p>
+  <div class="chatq" id="askQs"></div><div class="chatlog" id="askLog"></div></div></div>
+  <div class="modalwrap" id="camModal"><div class="modal"><button class="x" data-close>✕</button>
+  <h2>📷 Scan Your Ticket</h2>
+  <p class="muted">Take a photo of your ticket. The photo stays on your phone — it is not uploaded anywhere. We read the number and check it in the latest draw.</p>
+  <input type="file" id="camInput" accept="image/*" capture="environment" style="width:100%;padding:12px;border:2px dashed var(--border);border-radius:12px;background:var(--card);color:var(--text)">
+  <img class="scanprev" id="scanPrev" alt="Ticket photo">
+  <p class="muted" id="scanStatus"></p>
+  <input type="text" id="scanNum" placeholder="SM 307296 / 307296 / 7296" maxlength="10">
+  <p class="center"><button class="btn blue" id="scanCheck">Check in Latest Draw</button></p>
+  <div class="msg" id="scanMsg"></div></div></div>
+  <div class="modalwrap" id="installModal"><div class="modal"><button class="x" data-close>✕</button>
+  <h2>📱 Download App</h2><div id="installBody"></div></div></div>`;
+  document.body.appendChild(wrap);
+  const drawer=$("#drawer"),scrim=$("#scrim");
+  const openDrawer=o=>{drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);};
+  $("#menuBtn")&&$("#menuBtn").addEventListener("click",()=>openDrawer(true));
+  $("#drawerX").addEventListener("click",()=>openDrawer(false));
+  scrim.addEventListener("click",()=>openDrawer(false));
+  $$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".modalwrap").classList.remove("open")));
+  $$(".modalwrap").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+  // Ask AI
+  const QA=[
+    ["Today's result?",async()=>{const d=await getDraw("latest.json");const c=(d.draw_code||"").split("-")[0];
+      return `Latest: <b>${nameOf(c)} ${d.draw_code}</b> (${fmtDate(d.draw_date)}), 1st Prize <b>${clean(d.prizes["1st_prize"].winners[0])}</b>. <a href="result.html?file=${encodeURIComponent(d.draw_code+"-"+d.draw_date+".json")}">Full result</a>`;}],
+    ["What time is the result?",async()=>{const n=nextDrawInfo();
+      return `Draw is every day <b>3:00 PM IST</b> at Gorky Bhavan, Thiruvananthapuram. Full numbers usually by about 4:00 PM. Next: <b>${nameOf(n.dc)}</b> ${n.add?"tomorrow":"today"}. See the <a href="live.html">Live page</a>.`;}],
+    ["How do I check my ticket?",async()=>"Use the <b>Check Ticket</b> box on the home page, tap the 📷 camera button to scan your ticket, or use <a href=\"search.html\">Search</a> to check all saved draws."],
+    ["Weekly schedule?",async()=>"Mon Bhagyathara, Tue Sthree Sakthi, Wed Dhanalekshmi, Thu Karunya Plus, Fri Suvarna Keralam, Sat Karunya, Sun Samrudhi — all 3:00 PM, ₹50 ticket, ₹1 crore 1st prize."],
+    ["How to claim prize?",async()=>"Claim within <b>90 days</b>. Up to ₹5,000 at any authorised shop; ₹5,001–₹1,00,000 at District Lottery Office; above that at the Directorate, Vikas Bhavan, Thiruvananthapuram. Carry ticket, ID and bank details. Prizes above ₹10,000 attract 30% TDS."],
+    ["Bumper lottery?",async()=>"Seasonal bumpers (Vishu, Monsoon, Thiruvonam, Pooja, Christmas, Summer) have bigger jackpots. Tap <b>⭐ Bumper</b> filter on the home page for saved bumper results."],
+    ["Lucky / hot numbers?",async()=>"See <a href=\"stats.html\">Statistics</a> for past number patterns. But every draw is independent and random — no number is luckier, and nobody can predict winners. Anyone selling \"lucky numbers\" is cheating you."]];
+  $("#askQs").innerHTML=QA.map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join("");
+  $("#askBtn")&&$("#askBtn").addEventListener("click",()=>$("#askModal").classList.add("open"));
+  $("#askQs").addEventListener("click",async e=>{const b=e.target.closest("[data-q]");if(!b)return;
+    const[q,fn]=QA[+b.dataset.q],log=$("#askLog");
+    log.innerHTML+=`<div class="bubble me">${q}</div>`;
+    let a;try{a=await fn();}catch(err){a="Sorry, data could not load. Please refresh.";}
+    log.innerHTML+=`<div class="bubble">${a}</div>`;log.lastElementChild.scrollIntoView({behavior:"smooth"});});
+  // Camera scan
+  $("#camBtn")&&$("#camBtn").addEventListener("click",()=>$("#camModal").classList.add("open"));
+  $("#camInput").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const prev=$("#scanPrev");prev.src=URL.createObjectURL(f);prev.style.display="block";
+    const st=$("#scanStatus");st.textContent="Reading ticket number…";
+    try{
+      if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement("script");
+        s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+      const r=await Tesseract.recognize(f,"eng");
+      const text=(r.data.text||"").toUpperCase();
+      const full=text.match(/\b([A-Z]{2})\s*-?\s*(\d{6})\b/),six=text.match(/\b(\d{6})\b/),four=text.match(/\b(\d{4})\b/);
+      const num=full?full[1]+" "+full[2]:six?six[1]:four?four[1]:"";
+      if(num){$("#scanNum").value=num;st.textContent="Found: "+num+" — please confirm, then tap Check.";}
+      else st.textContent="Could not read the number clearly. Please type it below.";
+    }catch(err){st.textContent="Scanner could not load (check internet). Please type the number below.";}
+  });
+  $("#scanCheck").addEventListener("click",async()=>{
+    const m=$("#scanMsg");
+    try{const d=await getDraw("latest.json"),r=checkTicket(d,$("#scanNum").value);
+      if(!r.ok){m.className="msg lose";m.textContent=r.error;return;}
+      m.className="msg "+(r.win?"win":"lose");
+      m.textContent=r.win?`🎉 Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
+        :`😔 No win in latest draw ${d.draw_code}. Check older draws on the Search page.`;
+    }catch(err){m.className="msg lose";m.textContent="Could not load latest result. Please refresh.";}
+  });
+  // Install / PWA
+  $("#installBtn")&&$("#installBtn").addEventListener("click",async()=>{
+    if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return;}
+    $("#installBody").innerHTML=`<p>Add this site to your home screen like an app — it opens full-screen and works fast.</p>
+    <p><b>Android (Chrome):</b> tap ⋮ menu → <b>Add to Home screen / Install app</b>.</p>
+    <p><b>iPhone (Safari):</b> tap Share ⬆️ → <b>Add to Home Screen</b>.</p>
+    <p class="muted">If you already installed it, open it from your home screen icon.</p>`;
+    $("#installModal").classList.add("open");
+  });
+}
+/* ---- Statistics analytics ---- */
+function barRows(rows,gold){
+  const max=Math.max(...rows.map(r=>r[1]),1);
+  return rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill${gold?" gold":""}" style="width:${Math.round(r[1]/max*100)}%"></div></div><span>${r[1]}</span></div>`).join("");
+}
+async function statsPage(){
+  const bundle=await loadBundle();
+  const draws=Object.values(bundle.draws).sort((a,b)=>(b.draw_date||"").localeCompare(a.draw_date||""));
+  $("#statTotal").textContent=draws.length+" draws saved";
+  $("#statRange").textContent=draws.length?fmtDate(draws[draws.length-1].draw_date)+" to "+fmtDate(draws[0].draw_date):"";
+  const last4=new Map(),digits=Array(10).fill(0),ending=Array(10).fill(0),byLot=new Map(),district=new Map();
+  for(const d of draws){
+    const code=(d.draw_code||"").split("-")[0];byLot.set(code,(byLot.get(code)||0)+1);
+    const w1=((d.prizes||{})["1st_prize"]||{}).winners||[];
+    const dm=String(w1[0]||"").match(/\(([^)]+)\)/);
+    if(dm){const k=dm[1].trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());district.set(k,(district.get(k)||0)+1);}
+    for(const tier of TIER_ORDER){const p=(d.prizes||{})[tier];if(!p)continue;
+      for(const w of p.winners||[]){const digs=clean(w).replace(/\D/g,"");if(digs.length<4)continue;
+        const l4=digs.slice(-4);last4.set(l4,(last4.get(l4)||0)+1);
+        for(const ch of l4)digits[+ch]++;
+        ending[+l4[3]]++;}}
+  }
+  const sorted=[...last4.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  $("#statHot").innerHTML=barRows(sorted.slice(0,15),true);
+  const cold=[...sorted].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).slice(0,15);
+  $("#statCold").innerHTML=barRows(cold,false);
+  $("#statDigits").innerHTML=barRows(digits.map((v,i)=>["Digit "+i,v]),false);
+  $("#statEnding").innerHTML=barRows(ending.map((v,i)=>["Ends with "+i,v]),true);
+  const dist=[...district.entries()].sort((a,b)=>b[1]-a[1]).slice(0,15);
+  $("#statDistrict").innerHTML=dist.length?barRows(dist,true):'<p class="muted">District data not recorded in saved results.</p>';
+  $("#statByLottery").innerHTML=barRows([...byLot.entries()].sort((a,b)=>b[1]-a[1]).map(([c,v])=>[nameOf(c),v]),false);
+  $("#statRecent").innerHTML=draws.slice(0,15).map(d=>{
+    const code=(d.draw_code||"").split("-")[0],p1=(d.prizes||{})["1st_prize"]||{};
+    return `<div class="feeditem"><span class="dot gold"></span><div><a href="result.html?file=${encodeURIComponent(d.draw_code+"-"+d.draw_date+".json")}"><b>${nameOf(code)} ${d.draw_code}</b></a> – ${fmtDate(d.draw_date)}<br>1st Prize: <b>${clean((p1.winners||[])[0]||"")}</b> (${fmtAmt(p1.amount)})</div></div>`;}).join("");
+}

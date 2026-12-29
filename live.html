@@ -6,16 +6,18 @@
 <link rel="canonical" href="live.html">
 <meta property="og:title" content="Kerala Lottery Live Draw Today – Live Result Status"><meta property="og:description" content="Kerala lottery live draw status: countdown to 3 PM draw, live updates during the draw and today's winning numbers as soon as they are published."><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kerala Lottery Result Daily","description":"Kerala lottery live draw status: countdown to 3 PM draw, live updates during the draw and today's winning numbers as soon as they are published."}</script>
 </head>
 <body data-page="live">
-<header><a class="logo" href="index.html">🎟️ Latest Draws<small id="todayLine">Kerala Lottery Result</small></a><span class="sp"></span>
-<button id="themeBtn" title="Dark / Light">🌙</button>
-<a class="livebtn" href="live.html">● Live</a>
-<button id="langBtn" title="Language">മലയാളം</button></header>
+<header class="topbar"><a class="logocircle" href="index.html" aria-label="Home"><span>🎟️</span></a><span class="sp"></span>
+<button class="pillbtn navy" id="installBtn">📱 Download App</button>
+<button class="pillbtn gold" id="askBtn">✨ Ask AI</button>
+<button class="hambtn" id="menuBtn" aria-label="Menu">☰</button></header>
+<div class="subbar"><span id="todayLine">Kerala Lottery Result</span><a class="livebtn" href="live.html">● Live</a></div>
 <main>
 <p id="error" class="center"></p>
+<section class="card hero"><div class="draw">🔴 Live Draw</div><div class="date">Kerala Lottery • Daily 3:00 PM IST</div><p><span class="live">● LIVE CENTER</span></p></section>
 <section class="card hero" id="liveHero">Loading live status…</section>
 <section class="card" id="countCard" style="display:none"><h2 class="center" data-i="countdown">Draw starts in</h2>
 <div class="countdown" id="countdown">--:--:--</div>
@@ -23,6 +25,19 @@
 <div id="checkerSlot"></div>
 <section class="card"><h2>🔴 Live Feed</h2><div id="liveFeed">Loading…</div></section>
 <section class="card"><h2>Today's Winners</h2><div id="todayWinners"><p class="muted">Result will appear here after the draw.</p></div></section>
+<section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
+<p class="muted">Watch the draw live on official / news channels. These are external feeds — they belong to their channels, not to us, and open in a new tab.</p>
+<div id="feedCards">
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=kerala+lottery+live+draw+today"><div class="info"><b>▶️ Kerala Lottery Live Draw</b><br><span class="muted">Live draw videos on YouTube</span></div><span class="btn blue">Watch</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@kairalinews/live"><div class="info"><b>📺 Kairali News Live</b><br><span class="muted">Kairali News live stream</span></div><span class="btn blue">Watch</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://kaumudy.tv/"><div class="info"><b>📺 Kaumudy TV Live</b><br><span class="muted">Kaumudy TV website</span></div><span class="btn blue">Watch</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@KaumudyTV/live"><div class="info"><b>▶️ Kaumudy TV YouTube</b><br><span class="muted">Kaumudy live on YouTube</span></div><span class="btn blue">Watch</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://statelottery.kerala.gov.in/"><div class="info"><b>🏛️ Official Website</b><br><span class="muted">Kerala State Lotteries Department</span></div><span class="btn blue">Open</span></a>
+</div>
+<p class="muted">Disclaimer: External live feeds are provided by their respective channels/websites. We do not host, control or guarantee them. Always verify results with the official Gazette.</p></section>
+<section class="card"><h2>🕒 Scheduled Draws</h2>
+<p><b>Daily 3:00 PM IST</b> — Gorky Bhavan, Thiruvananthapuram.</p>
+<p class="muted">Mon Bhagyathara • Tue Sthree Sakthi • Wed Dhanalekshmi • Thu Karunya Plus • Fri Suvarna Keralam • Sat Karunya • Sun Samrudhi. Full result usually by about 4:00 PM on this site.</p></section>
 <section class="card"><h2>Official Live &amp; Result</h2>
 <p class="muted">The draw is held at Gorky Bhavan, Thiruvananthapuram, by the Directorate of State Lotteries. This page updates itself every minute during draw time — no need to refresh.</p>
 <p class="center"><a class="btn blue" target="_blank" rel="noopener" href="https://keralalotteries.com/">Official Kerala Lotteries Website</a>
@@ -30,10 +45,10 @@
 </main>
 <footer>Disclaimer: This is not the official Kerala State Lotteries website and we are not affiliated with the Kerala State Lottery Department.
 Results are for information only — always verify with the official Gazette / result before claiming. Kerala lottery tickets are sold only as paper tickets through authorised agents; there is no online sale.</footer>
-<nav class="bottomnav">
-<a href="index.html" data-nav="home"><span class="ic">🏆</span><span data-i="results">Results</span></a>
-<a href="live.html" data-nav="live"><span class="ic">🔴</span><span data-i="live">Live</span></a>
-<a href="search.html" data-nav="search"><span class="ic">🔍</span><span data-i="search">Search</span></a>
-<a href="downloads.html" data-nav="downloads"><span class="ic">⬇️</span><span data-i="downloads">Download</span></a>
-</nav>
+<nav class="bottomnav"><div class="navpill">
+<a href="index.html" data-nav="home"><span class="ic">⌂</span><span>Home</span></a>
+<a href="search.html" data-nav="search"><span class="ic">⌕</span><span>Search</span></a>
+<a href="index.html#recent" data-nav="lotteries"><span class="ic">🎟️</span><span>Lotteries</span></a>
+<a href="stats.html" data-nav="stats"><span class="ic">📊</span><span>Statistics</span></a>
+</div><button class="camfab" id="camBtn" aria-label="Scan ticket">📷</button></nav>
 <script src="app.js" defer></script></body></html>

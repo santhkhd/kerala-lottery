@@ -6,14 +6,15 @@
 <link rel="canonical" href="search.html">
 <meta property="og:title" content="Search Kerala Lottery Ticket – All Draws"><meta property="og:description" content="Search your Kerala lottery ticket number across all saved draws."><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kerala Lottery Result Daily","description":"Search your Kerala lottery ticket number across all saved draws."}</script>
 </head>
 <body data-page="search">
-<header><a class="logo" href="index.html">🎟️ Latest Draws<small id="todayLine">Kerala Lottery Result</small></a><span class="sp"></span>
-<button id="themeBtn" title="Dark / Light">🌙</button>
-<a class="livebtn" href="live.html">● Live</a>
-<button id="langBtn" title="Language">മലയാളം</button></header>
+<header class="topbar"><a class="logocircle" href="index.html" aria-label="Home"><span>🎟️</span></a><span class="sp"></span>
+<button class="pillbtn navy" id="installBtn">📱 Download App</button>
+<button class="pillbtn gold" id="askBtn">✨ Ask AI</button>
+<button class="hambtn" id="menuBtn" aria-label="Menu">☰</button></header>
+<div class="subbar"><span id="todayLine">Kerala Lottery Result</span><a class="livebtn" href="live.html">● Live</a></div>
 <main>
 <section class="card"><h2>🔍 Search Any Ticket</h2>
 <p class="muted">Enter last 4 digits, 6 digits, or full ticket (example SM 307296). We search all saved draws, newest first.</p>
@@ -24,10 +25,10 @@
 </main>
 <footer>Disclaimer: This is not the official Kerala State Lotteries website and we are not affiliated with the Kerala State Lottery Department.
 Results are for information only — always verify with the official Gazette / result before claiming. Kerala lottery tickets are sold only as paper tickets through authorised agents; there is no online sale.</footer>
-<nav class="bottomnav">
-<a href="index.html" data-nav="home"><span class="ic">🏆</span><span data-i="results">Results</span></a>
-<a href="live.html" data-nav="live"><span class="ic">🔴</span><span data-i="live">Live</span></a>
-<a href="search.html" data-nav="search"><span class="ic">🔍</span><span data-i="search">Search</span></a>
-<a href="downloads.html" data-nav="downloads"><span class="ic">⬇️</span><span data-i="downloads">Download</span></a>
-</nav>
+<nav class="bottomnav"><div class="navpill">
+<a href="index.html" data-nav="home"><span class="ic">⌂</span><span>Home</span></a>
+<a href="search.html" data-nav="search"><span class="ic">⌕</span><span>Search</span></a>
+<a href="index.html#recent" data-nav="lotteries"><span class="ic">🎟️</span><span>Lotteries</span></a>
+<a href="stats.html" data-nav="stats"><span class="ic">📊</span><span>Statistics</span></a>
+</div><button class="camfab" id="camBtn" aria-label="Scan ticket">📷</button></nav>
 <script src="app.js" defer></script></body></html>
