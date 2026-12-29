@@ -1,0 +1,38 @@
+name: Daily Lottery Update
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 10 minutes, 3:00 PM - 5:30 PM IST (09:30 - 12:00 UTC)
+    - cron: "30,40,50 9 * * *"
+    - cron: "*/10 10-11 * * *"
+    - cron: "0 12 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: lottery-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - name: Fetch today's result (retries + validation inside)
+        env:
+          FALLBACK_API_URL: ${{ vars.FALLBACK_API_URL }}
+        run: python update.py
+      - name: Rebuild lists, search index, sitemap
+        run: python build_manifest.py
+      - name: Commit only data files
+        run: |
+          git config user.name "Lottery Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data_bundle.json result_manifest.json search_index.json sitemap.xml status.json
+          if git diff --cached --quiet; then echo "No new result yet."; else
+            git commit -m "Auto lottery update $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
