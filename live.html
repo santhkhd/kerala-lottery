@@ -17,6 +17,20 @@
 <div class="subbar"><span id="todayLine">Kerala Lottery Result</span><a class="livebtn" href="live.html">● Live</a></div>
 <main>
 <p id="error" class="center"></p>
+<style>.videowrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:0 0 12px;box-shadow:var(--shadow)}.videowrap iframe{width:100%;height:100%;border:0;display:block}.chbtn{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--card)}.chbtn.active{outline:2px solid #ef4444}</style>
+<section class="videowrap"><iframe id="livePlayer" title="Live channel player" src="https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></section>
+<section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
+<p class="muted">Tap a channel to watch it in the player above. External feeds belong to their channels, not to us.</p>
+<div id="feedCards">
+<button type="button" class="card pdfcard chbtn active" data-ch onclick="switchCh(this,'https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072')"><div class="info"><b>📺 Kaumudy TV (Live)</b><br><span class="muted">Direct Feed — plays here</span></div><span class="btn blue">▶ Play</span></button>
+<button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UCnEvxaWfVL91XIYuyQRO5QA&autoplay=1')"><div class="info"><b>📺 Kairali News</b><br><span class="muted">TV Broadcaster — Live Stream, plays here</span></div><span class="btn blue">▶ Play</span></button>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@Kaumudy/live"><div class="info"><b>▶️ Kaumudy TV (YouTube)</b><br><span class="muted">Open in YouTube App</span></div><span class="btn blue">Open</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@KeralaLotteryLiveResult"><div class="info"><b>▶️ Kerala Lottery Live</b><br><span class="muted">Live Result Channel</span></div><span class="btn blue">Open</span></a>
+<a class="card pdfcard" target="_blank" rel="noopener" href="https://statelottery.kerala.gov.in/index.php/lottery-result-view"><div class="info"><b>🏛️ Official Website</b><br><span class="muted">statelottery.kerala.gov.in</span></div><span class="btn blue">Open</span></a>
+</div>
+<p class="muted">Disclaimer: LIVE BROADCAST — video feeds are provided by external channels. We are not responsible for broadcast content or accuracy. Always verify results with the official Gazette.</p></section>
+<script>function switchCh(btn,src){var f=document.getElementById('livePlayer');if(f)f.src=src;document.querySelectorAll('[data-ch]').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}</script>
+
 <section class="card hero"><div class="draw">🔴 Live Draw</div><div class="date">Kerala Lottery • Daily 3:00 PM IST</div><p><span class="live">● LIVE CENTER</span></p></section>
 <section class="card hero" id="liveHero">Loading live status…</section>
 <section class="card" id="countCard" style="display:none"><h2 class="center" data-i="countdown">Draw starts in</h2>
@@ -25,16 +39,6 @@
 <div id="checkerSlot"></div>
 <section class="card"><h2>🔴 Live Feed</h2><div id="liveFeed">Loading…</div></section>
 <section class="card"><h2>Today's Winners</h2><div id="todayWinners"><p class="muted">Result will appear here after the draw.</p></div></section>
-<section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
-<p class="muted">Watch the draw live on official / news channels. These are external feeds — they belong to their channels, not to us, and open in a new tab.</p>
-<div id="feedCards">
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=kerala+lottery+live+draw+today"><div class="info"><b>▶️ Kerala Lottery Live Draw</b><br><span class="muted">Live draw videos on YouTube</span></div><span class="btn blue">Watch</span></a>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@kairalinews/live"><div class="info"><b>📺 Kairali News Live</b><br><span class="muted">Kairali News live stream</span></div><span class="btn blue">Watch</span></a>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://kaumudy.tv/"><div class="info"><b>📺 Kaumudy TV Live</b><br><span class="muted">Kaumudy TV website</span></div><span class="btn blue">Watch</span></a>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@KaumudyTV/live"><div class="info"><b>▶️ Kaumudy TV YouTube</b><br><span class="muted">Kaumudy live on YouTube</span></div><span class="btn blue">Watch</span></a>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://statelottery.kerala.gov.in/"><div class="info"><b>🏛️ Official Website</b><br><span class="muted">Kerala State Lotteries Department</span></div><span class="btn blue">Open</span></a>
-</div>
-<p class="muted">Disclaimer: External live feeds are provided by their respective channels/websites. We do not host, control or guarantee them. Always verify results with the official Gazette.</p></section>
 <section class="card"><h2>🕒 Scheduled Draws</h2>
 <p><b>Daily 3:00 PM IST</b> — Gorky Bhavan, Thiruvananthapuram.</p>
 <p class="muted">Mon Bhagyathara • Tue Sthree Sakthi • Wed Dhanalekshmi • Thu Karunya Plus • Fri Suvarna Keralam • Sat Karunya • Sun Samrudhi. Full result usually by about 4:00 PM on this site.</p></section>
