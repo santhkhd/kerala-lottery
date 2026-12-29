@@ -382,3 +382,33 @@ footer{font-size:13px}
 .fallback{display:none;text-align:center;padding:4px 8px 10px;font-size:13px;color:var(--muted)}
 .fallback.show{display:block}
 .fallback button{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;text-decoration:underline;padding:2px}
+
+/* ===== Header fit + hero restore (30 Dec screenshot fix) ===== */
+/* Header: fit 360px phones, brand never overlaps buttons */
+.ownbar{flex-wrap:nowrap;gap:6px;padding:10px;min-height:0}
+.ownbar .brand{gap:7px;min-width:0;flex:1 1 auto;overflow:hidden}
+.ownbar .brand .logocircle{width:38px;height:38px;flex:0 0 auto}
+.ownbar .brandname{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ownbar .brandname small{font-size:9.5px;letter-spacing:1.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ownbar .sp{display:none}
+.ownbar .iconbtn,.ownbar .hambtn{width:36px;height:36px;flex:0 0 auto;padding:0}
+.ownbar .iconbtn .svgic,.ownbar .hambtn .svgic{width:18px;height:18px}
+.ownbar .livebtn{height:36px;padding:0 12px;font-size:13px;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px}
+@media(max-width:380px){
+.ownbar{gap:5px;padding:9px 8px}
+.ownbar .brand{gap:6px}
+.ownbar .brand .logocircle{width:34px;height:34px}
+.logocircle .logoic{width:19px;height:19px}
+.ownbar .brandname{font-size:13.5px}
+.ownbar .brandname small{font-size:8.5px;letter-spacing:1.4px}
+.ownbar .iconbtn,.ownbar .hambtn{width:33px;height:33px}
+.ownbar .livebtn{height:33px;padding:0 10px;font-size:12px}
+}
+/* Hero: navy gradient must win over .card white background (card hero) */
+.card.hero,.hero{background:linear-gradient(150deg,var(--navy),var(--blue2) 70%,var(--blue));color:#fff;border:0;padding:20px 14px 18px;text-align:center}
+.hero .draw,.hero .date,.hero .win,.hero .sub{color:#fff}
+.hero .draw{font-size:20px}
+.hero .date{opacity:.9;margin-top:2px}
+.hero .amt{color:var(--gold);margin-top:10px}
+.hero .win{margin:2px 0 4px}
+.hero p{margin:8px 0 0}
