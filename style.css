@@ -238,8 +238,8 @@ h2{font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;margin:2p
 .luckymode .ic .svgic{width:30px;height:30px;stroke-width:1.8}
 .luckymode[data-mode=hot] .ic{color:#ea580c}.luckymode[data-mode=repeats] .ic{color:#7c3aed}
 .luckymode[data-mode=cold] .ic{color:#0284c7}.luckymode[data-mode=random] .ic{color:#d97706}
-.luckynote{display:flex;gap:9px;align-items:flex-start}
-.luckynote .svgic{margin-top:1px;color:#b45309}
+.luckynote{display:block;text-align:left}
+.luckynote .svgic{display:inline-block;vertical-align:-4px;margin-right:6px;color:#b45309}
 /* Bottom nav: equal columns, centred icon+label, aligned FAB */
 .bottomnav{padding:0 12px calc(12px + env(safe-area-inset-bottom));gap:12px;align-items:center;max-width:660px;margin:0 auto}
 .navpill{margin:0;padding:6px;border-radius:26px;box-shadow:0 10px 30px #0f204438}
@@ -412,3 +412,12 @@ footer{font-size:13px}
 .hero .amt{color:var(--gold);margin-top:10px}
 .hero .win{margin:2px 0 4px}
 .hero p{margin:8px 0 0}
+
+/* ===== Note/disclaimer boxes: normal text flow (30 Dec Lucky fix) ===== */
+/* Never flex a paragraph of mixed text/<b>: each run becomes a column and overflows. */
+.luckynote{display:block;max-width:100%;text-align:left;padding:12px 14px;margin:0 0 12px;font-size:14px;line-height:1.55;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.luckynote .svgic{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 6px 0 0;color:#b45309}
+.luckydashed{display:block;max-width:100%;padding:14px;margin:22px 0 8px;line-height:1.6;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.scanwarn{max-width:100%;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.scanwarn.show{display:block}
+.msg,.bubble{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
