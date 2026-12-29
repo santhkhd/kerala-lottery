@@ -569,40 +569,38 @@ def save_data(data):
         "downloadLink": ""
     }
 
-    os.makedirs("note", exist_ok=True)
-
     filename = (
         f"{data['lottery_code']}-"
         f"{data['draw_number']}-"
         f"{data['draw_date']}.json"
     )
 
-    local_path = f"note/{filename}"
+    # Primary store: single data_bundle.json (easy GitHub web upload / commit)
+    bundle = {"latest": None, "draws": {}}
+    if os.path.exists("data_bundle.json"):
+        try:
+            bundle = json.load(open("data_bundle.json", encoding="utf-8"))
+        except Exception as e:
+            log.warning("Could not read data_bundle.json, starting fresh: %s", e)
+    bundle.setdefault("draws", {})[filename] = output
+    latest_fn = bundle.get("latest")
+    latest_date = (bundle["draws"].get(latest_fn) or {}).get("draw_date", "")
+    if data["draw_date"] >= latest_date:
+        bundle["latest"] = filename
+    with open("data_bundle.json", "w", encoding="utf-8") as f:
+        json.dump(bundle, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"Saved into data_bundle.json: {filename} (latest={bundle['latest']})")
 
-    with open(local_path, "w", encoding="utf-8") as f:
-        json.dump(
-            output,
-            f,
-            indent=2,
-            ensure_ascii=False
-        )
-
-    print(f"Saved: {local_path}")
-
-    with open(
-        "note/latest.json",
-        "w",
-        encoding="utf-8"
-    ) as f:
-
-        json.dump(
-            output,
-            f,
-            indent=2,
-            ensure_ascii=False
-        )
-
-    print("Updated note/latest.json")
+    # Optional: also keep note/<file> + note/latest.json for local/backup use.
+    # Not required by the site and not committed by the workflow.
+    try:
+        os.makedirs("note", exist_ok=True)
+        with open(f"note/{filename}", "w", encoding="utf-8") as f:
+            json.dump(output, f, indent=2, ensure_ascii=False)
+        with open("note/latest.json", "w", encoding="utf-8") as f:
+            json.dump(output, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        log.warning("Optional note/ write failed (bundle already saved): %s", e)
 
     return True
 
@@ -653,8 +651,13 @@ def main():
             print("No latest result found.")
 
     # Update status (visible in repo; helps spot a stuck automation)
-    saved_today = os.path.exists("note/latest.json") and json.load(
-        open("note/latest.json", encoding="utf-8")).get("draw_date") == today
+    saved_today = False
+    if os.path.exists("data_bundle.json"):
+        try:
+            _b = json.load(open("data_bundle.json", encoding="utf-8"))
+            saved_today = ((_b.get("draws") or {}).get(_b.get("latest")) or {}).get("draw_date") == today
+        except Exception:
+            saved_today = False
     with open("status.json", "w") as f:
         json.dump(
             {

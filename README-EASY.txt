@@ -17,6 +17,8 @@ DONE. Ini onnum cheyyanda.
 - Result full aayi confirm aayaal maathrame publish cheyyu.
   Partial / wrong numbers publish cheyyilla.
 - Pazhaya 590 results already ullil undu.
+- Ella results-um ORU file-il aanu: data_bundle.json.
+  note/ folder upload cheyyanda, venda.
 
 Optional (pinne cheyyaam):
 - Custom domain: Settings > Pages > Custom domain.

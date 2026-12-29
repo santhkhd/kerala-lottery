@@ -21,6 +21,13 @@ function checkTicket(data,input){
 }
 if(typeof module!=="undefined")module.exports={checkTicket};
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json();}
+// Single-file data: all draws live in data_bundle.json {latest:"SS-552-....json",draws:{filename:data}}.
+// Fetched lazily (only pages/actions that need draw data) and cached for the session.
+let _bundlePromise=null;
+function loadBundle(){if(!_bundlePromise)_bundlePromise=getJSON("data_bundle.json");return _bundlePromise;}
+async function getDraw(file){const b=await loadBundle();
+  const key=(!file||file==="latest.json")?b.latest:file;
+  const d=b.draws[key];if(!d)throw new Error("draw not found: "+key);return d;}
 function headerInit(){
   const t=$("#themeBtn"),l=$("#langBtn");
   if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";
@@ -44,7 +51,7 @@ function wireChecker(data){const b=$("#checkBtn");if(!b)return;b.addEventListene
   else{m.className="msg lose";m.textContent="😔 Better luck next time. This number did not win in this draw.";}
 });}
 async function homePage(){
-  const latest=await getJSON("note/latest.json");
+  const latest=await getDraw("latest.json");
   const code=(latest.draw_code||"").split("-")[0];
   const first=clean(((latest.prizes||{})["1st_prize"]||{}).winners?.[0]||"");
   $("#hero").innerHTML=`<div class="draw">${lang==="ml"&&ML[code]?ML[code]:NAMES[code]||latest.lottery_name} ${latest.draw_code||""}</div>
@@ -75,7 +82,7 @@ async function homePage(){
 }
 async function resultPage(){
   const file=new URLSearchParams(location.search).get("file")||"latest.json";
-  const data=await getJSON("note/"+file);
+  const data=await getDraw(file);
   const code=(data.draw_code||"").split("-")[0];
   document.title=`${NAMES[code]||data.lottery_name} ${data.draw_code} Result ${fmtDate(data.draw_date)} | Kerala Lottery Result`;
   $("#title").textContent=`${NAMES[code]||data.lottery_name} ${data.draw_code||""}`;
@@ -88,11 +95,15 @@ async function searchPage(){
     const q=$("#ticketInput").value.toUpperCase().replace(/[^A-Z0-9]/g,""),m=$("#checkMsg");
     if(!/^([A-Z]{2}\d{6}|\d{6}|\d{4})$/.test(q)){m.className="msg lose";m.textContent="Enter last 4 digits, 6 digits, or full ticket.";return;}
     m.className="msg win";m.textContent="Searching all draws…";
-    const idx=await getJSON("search_index.json");
-    const key=q.length===8?q:q; // index keys: full, 6-digit, last4
+    const bundle=await loadBundle();
     const manifest=await getJSON("result_manifest.json");
-    const labels=["1st Prize","Consolation Prize","2nd Prize","3rd Prize","4th Prize","5th Prize","6th Prize","7th Prize","8th Prize","9th Prize"];
-    const hits=(idx[key]||[]).map(h=>[manifest[h[0]].filename,labels[h[1]]]);
+    const order={};manifest.forEach((mm,i)=>order[mm.filename]=i);
+    const hits=[];
+    for(const fn of Object.keys(bundle.draws).sort((a,b)=>(order[a]??9999)-(order[b]??9999))){
+      const r=checkTicket(bundle.draws[fn],q);
+      if(r.ok&&r.win)hits.push([fn,r.label]);
+      if(hits.length>=40)break;
+    }
     if(!hits.length){m.className="msg lose";m.textContent="😔 No winning match found in saved draws.";return;}
     m.className="msg win";m.innerHTML="🎉 Found "+hits.length+" match(es):<br>"+hits.slice(0,30).map(h=>`<a href="result.html?file=${encodeURIComponent(h[0])}">${h[0].replace(".json","")}</a> – ${h[1]}`).join("<br>");
   });

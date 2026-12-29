@@ -1,27 +1,47 @@
-"""Regenerate result_manifest.json, search_index.json and sitemap.xml from note/*.json."""
+"""Regenerate data_bundle.json, result_manifest.json, search_index.json, sitemap.xml.
+
+Single-file data model: all draws live in data_bundle.json
+{"latest": "<filename>", "draws": {"<filename>": {...draw data...}}}.
+Sources merged (newest wins per filename): existing data_bundle.json,
+plus any note/*.json files if present (migration / update.py output).
+"""
 import json, os, re
-from datetime import datetime
 from xml.sax.saxutils import escape
 
 BASE = os.environ.get("SITE_BASE_URL", "").rstrip("/")  # set in workflow vars if custom domain
 TIERS = ["1st_prize","consolation_prize","2nd_prize","3rd_prize","4th_prize",
          "5th_prize","6th_prize","7th_prize","8th_prize","9th_prize"]
+FN_RE = re.compile(r"^([A-Z]{2,3})-(.+?)-(\d{4}-\d{2}-\d{2})\.json$")
+
+def load_draws():
+    draws = {}
+    if os.path.exists("data_bundle.json"):
+        try:
+            draws.update(json.load(open("data_bundle.json", encoding="utf-8")).get("draws") or {})
+        except Exception as e:
+            print("warning: could not read data_bundle.json:", e)
+    if os.path.isdir("note"):
+        for fn in sorted(os.listdir("note")):
+            if fn == "latest.json" or not fn.endswith(".json"):
+                continue
+            try:
+                draws[fn] = json.load(open(os.path.join("note", fn), encoding="utf-8"))
+            except Exception:
+                continue
+    return draws
 
 def main():
+    draws = load_draws()
     manifest, index = [], {}
-    for fn in sorted(os.listdir("note")):
-        m = re.match(r"^([A-Z]{2,3})-(.+?)-(\d{4}-\d{2}-\d{2})\.json$", fn)
+    for fn in sorted(draws):
+        m = FN_RE.match(fn)
         if not m:
             continue
         manifest.append({"code": m.group(1), "draw_number": m.group(2),
                          "date": m.group(3), "filename": fn})
-        try:
-            data = json.load(open(os.path.join("note", fn), encoding="utf-8"))
-        except Exception:
-            continue
+        data = draws[fn]
         for tier in TIERS:
             p = (data.get("prizes") or {}).get(tier) or {}
-            label = p.get("label") or tier
             for w in p.get("winners") or []:
                 clean = re.sub(r"\(.*?\)", "", str(w)).strip().upper()
                 digits = re.sub(r"\D", "", clean)
@@ -34,10 +54,8 @@ def main():
                     keys.add(digits[-4:])
                 for k in keys:
                     index.setdefault(k, []).append([fn, TIERS.index(tier)])
-    # dedupe manifest by filename, newest first
     manifest = sorted({m["filename"]: m for m in manifest}.values(),
                       key=lambda x: x["date"], reverse=True)
-    # cap index lists (last-4 hits can be many) keeping newest first
     order = {m["filename"]: i for i, m in enumerate(manifest)}
     for k in index:
         seen, uniq = set(), []
@@ -46,6 +64,11 @@ def main():
             if t not in seen:
                 seen.add(t); uniq.append(hit)
         index[k] = uniq[:40]
+    # bundle: only manifest draws, newest first insertion order, compact
+    bundle = {"latest": manifest[0]["filename"] if manifest else None,
+              "draws": {m["filename"]: draws[m["filename"]] for m in manifest}}
+    json.dump(bundle, open("data_bundle.json", "w", encoding="utf-8"),
+              separators=(",", ":"), ensure_ascii=False)
     json.dump(manifest, open("result_manifest.json", "w"), indent=1)
     compact = {k: [[order[h[0]], h[1]] for h in v] for k, v in index.items()}
     json.dump(compact, open("search_index.json", "w"), separators=(",", ":"))
@@ -59,7 +82,8 @@ def main():
                    (f"<lastmod>{lastmod}</lastmod>" if lastmod else "") + "</url>")
     out.append("</urlset>")
     open("sitemap.xml", "w").write("\n".join(out) + "\n")
-    print(f"manifest {len(manifest)} draws, search keys {len(index)}, sitemap {len(urls)} URLs")
+    print(f"bundle {len(bundle['draws'])} draws (latest {bundle['latest']}), "
+          f"manifest {len(manifest)}, search keys {len(index)}, sitemap {len(urls)} URLs")
 
 if __name__ == "__main__":
     main()
