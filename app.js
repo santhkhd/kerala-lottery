@@ -39,6 +39,9 @@ function headerInit(){
   l&&l.addEventListener("click",()=>{lang=lang==="en"?"ml":"en";localStorage.setItem("lang",lang);location.reload();});
   const now=istNow(),tl=$("#todayLine");
   if(tl)tl.textContent=now.toLocaleDateString(lang==="ml"?"ml-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const tt=$("#themeToggle"),lt=$("#langToggle");
+  tt&&tt.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";localStorage.setItem("theme",d?"light":"dark");});
+  lt&&lt.addEventListener("click",()=>{lang=lang==="en"?"ml":"en";localStorage.setItem("lang",lang);location.reload();});
   const page=document.body.dataset.page;
   $$(".bottomnav a").forEach(a=>{if(a.dataset.nav===page||(page==="result"&&a.dataset.nav==="home"))a.classList.add("on");});
   applyLang();
@@ -225,7 +228,7 @@ async function livePage(){
   },60000);
 }
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{chromeInit();headerInit();const p=document.body.dataset.page;
-  ({home:homePage,result:resultPage,search:searchPage,downloads:downloadsPage,live:livePage,stats:statsPage}[p]||(()=>{}))().catch(e=>{console.error(e);const el=$("#error");if(el)el.textContent="Could not load data. Please refresh.";});});
+  ({home:homePage,result:resultPage,search:searchPage,downloads:downloadsPage,live:livePage,stats:statsPage,lucky:luckyPage}[p]||(()=>{}))().catch(e=>{console.error(e);const el=$("#error");if(el)el.textContent="Could not load data. Please refresh.";});});
 
 /* ---- Screenshot chrome: drawer, Ask AI, camera scan, PWA ---- */
 let deferredInstall=null;
@@ -240,9 +243,12 @@ function chromeInit(){
   <a href="index.html">🏠 Home <span>›</span></a>
   <a href="live.html">🔴 Live Draw <span>›</span></a>
   <a href="index.html#recent">🎟️ Lotteries <span>›</span></a>
+  <a href="lucky.html">⭐ Lucky Hub <span>›</span></a>
   <a href="stats.html">📊 Statistics <span>›</span></a>
   <a href="search.html">🔍 Search Ticket <span>›</span></a>
   <a href="downloads.html">⬇️ Result Downloads <span>›</span></a>
+  <button class="row" id="askBtn">✨ Ask AI <span>›</span></button>
+  <button class="row" id="installBtn">📱 Download App <span>›</span></button>
   <a href="index.html#recent">🏆 Bumper Results <span>›</span></a>
   <button class="row" id="themeBtn">🌙 Dark / Light <span>›</span></button>
   <button class="row" id="langBtn">മലയാളം <span>›</span></button>
@@ -292,7 +298,7 @@ function chromeInit(){
     ["Weekly schedule?",async()=>"Mon Bhagyathara, Tue Sthree Sakthi, Wed Dhanalekshmi, Thu Karunya Plus, Fri Suvarna Keralam, Sat Karunya, Sun Samrudhi — all 3:00 PM, ₹50 ticket, ₹1 crore 1st prize."],
     ["How to claim prize?",async()=>"Claim within <b>90 days</b>. Up to ₹5,000 at any authorised shop; ₹5,001–₹1,00,000 at District Lottery Office; above that at the Directorate, Vikas Bhavan, Thiruvananthapuram. Carry ticket, ID and bank details. Prizes above ₹10,000 attract 30% TDS."],
     ["Bumper lottery?",async()=>"Seasonal bumpers (Vishu, Monsoon, Thiruvonam, Pooja, Christmas, Summer) have bigger jackpots. Tap <b>⭐ Bumper</b> filter on the home page for saved bumper results."],
-    ["Lucky / hot numbers?",async()=>"See <a href=\"stats.html\">Statistics</a> for past number patterns. But every draw is independent and random — no number is luckier, and nobody can predict winners. Anyone selling \"lucky numbers\" is cheating you."]];
+    ["Lucky / hot numbers?",async()=>"See <a href=\"lucky.html\">Lucky Hub</a> / <a href=\"stats.html\">Statistics</a> for past number patterns (entertainment only). But every draw is independent and random — no number is luckier, and nobody can predict winners. Anyone selling \"lucky numbers\" is cheating you."]];
   $("#askQs").innerHTML=QA.map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join("");
   $("#askBtn")&&$("#askBtn").addEventListener("click",()=>$("#askModal").classList.add("open"));
   $("#askQs").addEventListener("click",async e=>{const b=e.target.closest("[data-q]");if(!b)return;
@@ -424,4 +430,52 @@ async function statsPage(){
   $("#statRecent").innerHTML=draws.slice(0,15).map(d=>{
     const code=(d.draw_code||"").split("-")[0],p1=(d.prizes||{})["1st_prize"]||{};
     return `<div class="feeditem"><span class="dot gold"></span><div><a href="result.html?file=${encodeURIComponent(d.draw_code+"-"+d.draw_date+".json")}"><b>${nameOf(code)} ${d.draw_code}</b></a> – ${fmtDate(d.draw_date)}<br>1st Prize: <b>${clean((p1.winners||[])[0]||"")}</b> (${fmtAmt(p1.amount)})</div></div>`;}).join("");
+}
+
+/* ---- Lucky Hub (entertainment only; past patterns do not predict) ---- */
+async function luckyPage(){
+  const bundle=await loadBundle();
+  const draws=Object.values(bundle.draws);
+  $("#luckyDraws").textContent=draws.length;
+  const six=new Map(),four=new Map();
+  const bump=(m,k)=>m.set(k,(m.get(k)||0)+1);
+  for(const d of draws){
+    const seen6=new Set(),seen4=new Set();
+    for(const tier of TIER_ORDER){const p=(d.prizes||{})[tier];if(!p)continue;
+      for(const w of p.winners||[]){const digs=clean(w).replace(/\D/g,"");if(digs.length<4)continue;
+        seen4.add(digs.slice(-4));
+        if((tier==="1st_prize"||tier==="2nd_prize"||tier==="3rd_prize")&&digs.length>=6)seen6.add(digs.slice(-6));}}
+    seen6.forEach(k=>bump(six,k));seen4.forEach(k=>bump(four,k));
+  }
+  const desc=(a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]);
+  const asc=(a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]);
+  const sixAll=[...six.entries()],fourAll=[...four.entries()];
+  const rand=n=>String(Math.floor(Math.random()*10**n)).padStart(n,"0");
+  const chip=r=>`<span>${r[0]} <small>(${r[1]}x)</small></span>`;
+  const DESCS={
+    hot:"🔥 Numbers that appeared most often in past draws. History only — not more likely next time.",
+    repeats:"🔁 6-digit numbers that won a top prize more than once in saved draws, and the most repeated 4-digit endings.",
+    cold:"❄️ Numbers seen least often (ending in zero shown first). A cold number is not “due” — every draw starts fresh.",
+    random:"🎲 Pure random numbers from your phone. Same chance as any other number — entertainment only."};
+  function show(mode){
+    $$(".luckymode").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+    $("#luckyDesc").textContent=DESCS[mode];
+    $("#luckyAgain").style.display=mode==="random"?"":"none";
+    let s6,s4;
+    if(mode==="hot"){s6=[...sixAll].sort(desc).slice(0,13);s4=[...fourAll].sort(desc).slice(0,13);}
+    else if(mode==="repeats"){s6=sixAll.filter(r=>r[1]>=2).sort(desc).slice(0,13);s4=[...fourAll].sort(desc).slice(0,13);}
+    else if(mode==="cold"){
+      s6=[...sixAll].sort(asc).slice(0,13);
+      const zero=fourAll.filter(r=>r[0].endsWith("0")).sort(asc);
+      s4=(zero.length>=13?zero:[...fourAll].sort(asc)).slice(0,13);}
+    else{s6=Array.from({length:13},()=>{const n=rand(6);return[n,six.get(n)||0];});
+         s4=Array.from({length:13},()=>{const n=rand(4);return[n,four.get(n)||0];});}
+    $("#lucky6Big").textContent=s6.length?s6[0][0]:"------";
+    $("#lucky6Chips").innerHTML=s6.slice(1).map(chip).join("")||'<span>No repeats in saved draws yet</span>';
+    $("#lucky4Big").textContent=s4.length?s4[0][0]:"----";
+    $("#lucky4Chips").innerHTML=s4.slice(1).map(chip).join("");
+  }
+  $$(".luckymode").forEach(b=>b.addEventListener("click",()=>show(b.dataset.mode)));
+  $("#luckyAgain").addEventListener("click",()=>show("random"));
+  show("hot");
 }

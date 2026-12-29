@@ -145,3 +145,35 @@ footer{padding-bottom:110px}
 .scanfallback input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #274b73;background:#081120;color:#fff;font-size:17px;margin:8px 0}
 .scanfallback input[type=file]{width:100%;color:#cbd5e1;margin:6px 0}
 .scanstatus{color:#7dd3fc;font-weight:700;text-align:center;min-height:20px}
+
+/* ---- Lucky Hub ---- */
+.luckybar{background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff}
+.luckybar .logo{font-size:19px}
+.luckybar .hambtn{background:#ffffff26;border-color:#ffffff66;color:#fff;width:40px;height:40px}
+.luckynote{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 12px}
+[data-theme=dark] .luckynote{background:#3a2c07;color:#fde68a}
+.luckymodes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.luckymode{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:20px 8px;font-weight:900;font-size:15px;letter-spacing:.5px;color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
+.luckymode .ic{display:block;font-size:30px;margin-bottom:8px}
+.luckymode.on{border-color:var(--blue);background:var(--chip);color:var(--blue)}
+[data-theme=dark] .luckymode.on{color:#93c5fd}
+.luckyh{color:var(--blue);margin:20px 0 10px;font-size:19px}
+[data-theme=dark] .luckyh{color:#93c5fd}
+.luckyh small{color:var(--muted);font-size:12px;font-weight:700}
+.luckybig{color:#fff;text-align:center;font-weight:900;letter-spacing:4px;border-radius:14px;padding:22px 10px;font-size:clamp(38px,11vw,54px);font-variant-numeric:tabular-nums;box-shadow:var(--shadow);margin-bottom:12px}
+.luckybig.blue{background:linear-gradient(135deg,#1e40af,var(--blue))}
+.luckybig.green{background:linear-gradient(135deg,#059669,#10b981)}
+.luckychips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.luckychips span{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 13px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+.luckychips small{color:var(--muted);font-weight:700}
+.luckydashed{border:2px dashed var(--muted);border-radius:16px;padding:18px 16px;text-align:center;color:var(--muted);line-height:1.65;font-size:14px;margin:26px 0 8px}
+.bottomnav .navpill a{font-size:10px}
+
+/* ---- Own top bar (distinct style) ---- */
+.ownbar{background:linear-gradient(100deg,#082f49,#0c4a6e 55%,#0369a1);color:#fff;padding:9px 12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand .logocircle{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;border:3px solid var(--gold);flex:0 0 auto}
+.brandname{font-weight:900;font-size:17px;line-height:1.1;letter-spacing:.2px}
+.brandname small{display:block;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.ownbar .iconbtn{background:#ffffff22;border:1px solid #ffffff55;color:#fff;border-radius:50%;width:40px;height:40px;font-size:17px;cursor:pointer;flex:0 0 auto}
+.ownbar .hambtn{background:#ffffff22;border-color:#ffffff55;color:#fff;width:40px;height:40px;flex:0 0 auto}

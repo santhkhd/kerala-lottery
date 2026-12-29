@@ -72,7 +72,7 @@ def main():
     json.dump(manifest, open("result_manifest.json", "w"), indent=1)
     compact = {k: [[order[h[0]], h[1]] for h in v] for k, v in index.items()}
     json.dump(compact, open("search_index.json", "w"), separators=(",", ":"))
-    pages = ["", "live.html", "search.html", "downloads.html", "stats.html"]
+    pages = ["", "live.html", "search.html", "downloads.html", "stats.html", "lucky.html"]
     urls = [(f"{BASE}/{p}", None) for p in pages]
     urls += [(f"{BASE}/result.html?file={m['filename']}", m["date"]) for m in manifest]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
