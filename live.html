@@ -18,25 +18,24 @@
 <div class="subbar"><span id="todayLine">Kerala Lottery Result</span></div>
 <main>
 <p id="error" class="center"></p>
-<style>.videowrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:0 0 12px;box-shadow:var(--shadow)}.videowrap iframe{width:100%;height:100%;border:0;display:block}.chbtn{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--card)}.chbtn.active{outline:2px solid #ef4444}
+<style>.videowrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:0 0 12px;box-shadow:var(--shadow)}.videowrap iframe,.videowrap video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}.videowrap video{object-fit:contain}.chbtn{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--card)}.chbtn.active{outline:2px solid #ef4444}
 .playoverlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b2a5b,#071633);color:#fff;border:0;width:100%;cursor:pointer;font:inherit}
 .playoverlay .bigplay{width:84px;height:84px;border-radius:50%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .playoverlay b{font-size:20px}.playoverlay span{opacity:.85}
 .spin{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
 .spin .ring{width:46px;height:46px;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.fallback{display:none;text-align:center;padding:14px}.fallback.show{display:block}</style>
+.fallback{display:none;text-align:center;padding:4px 8px 10px;font-size:13px}.fallback.show{display:block}.fallback button{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;font:inherit;text-decoration:underline;padding:2px}</style>
 <section class="videowrap">
+<video id="liveVideo" playsinline controls style="display:none"></video>
 <iframe id="livePlayer" title="Live channel player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 <button type="button" class="playoverlay" id="playOverlay" onclick="startPlayer()"><span class="bigplay">▶</span><b>Kaumudy TV Live</b><span>Tap to play live channel</span></button>
 <div class="spin" id="playerSpin"><div class="ring"></div><span>Loading live channel…</span></div>
 </section>
-<div class="card fallback" id="playerFallback"><p><b>Player loading slow / not showing?</b><br><span class="muted">Tap play again, or try another channel below — all play inside this page.</span></p>
-<p><button type="button" class="btn blue" onclick="startPlayer(true)">▶ Play Again</button>
-<button type="button" class="btn" onclick="switchCh(null,'https://www.youtube.com/embed/live_stream?channel=UCTojB9v5tkn3UyiUsx8cE3g&autoplay=1')">▶ Kaumudy YouTube Live</button></p></div>
+<div class="fallback" id="playerFallback">Player not showing? <button type="button" onclick="startPlayer(true)">▶ Play again</button> · <button type="button" onclick="switchCh(null,'https://www.youtube.com/embed/live_stream?channel=UCTojB9v5tkn3UyiUsx8cE3g&autoplay=1')">Kaumudy YouTube Live</button></div>
 <section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
 <p class="muted">Tap a channel to watch it in the player above. External feeds belong to their channels, not to us.</p>
 <div id="feedCards">
-<button type="button" class="card pdfcard chbtn active" data-ch onclick="switchCh(this,'https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072')"><div class="info"><b>📺 Kaumudy TV (Live)</b><br><span class="muted">Direct Feed — plays here</span></div><span class="btn blue">▶ Play</span></button>
+<button type="button" class="card pdfcard chbtn active" data-ch onclick="switchCh(this,'https://oqgdrkxby4rm-hls-live.5centscdn.com/kaumudytv/live.stream/playlist.m3u8')"><div class="info"><b>📺 Kaumudy TV (Live)</b><br><span class="muted">Direct Feed — plays here</span></div><span class="btn blue">▶ Play</span></button>
 <button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UCnEvxaWfVL91XIYuyQRO5QA&autoplay=1')"><div class="info"><b>📺 Kairali News</b><br><span class="muted">TV Broadcaster — Live Stream, plays here</span></div><span class="btn blue">▶ Play</span></button>
 <button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UCTojB9v5tkn3UyiUsx8cE3g&autoplay=1')"><div class="info"><b>▶️ Kaumudy TV (YouTube)</b><br><span class="muted">YouTube Live — plays here</span></div><span class="btn blue">▶ Play</span></button>
 <button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UC7UfA3VcUEh9i3gPNmM7VmA&autoplay=1')"><div class="info"><b>▶️ Kerala Lottery Live</b><br><span class="muted">Live Result Channel — plays here</span></div><span class="btn blue">▶ Play</span></button>
@@ -44,17 +43,33 @@
 </div>
 <p class="muted">Disclaimer: LIVE BROADCAST — video feeds are provided by external channels. We are not responsible for broadcast content or accuracy. Always verify results with the official Gazette.</p></section>
 <script>
-var KAUMUDY='https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072';
-var currentSrc=KAUMUDY,loadTimer=null;
+var HLS='https://oqgdrkxby4rm-hls-live.5centscdn.com/kaumudytv/live.stream/playlist.m3u8';
+var KAUMUDY=HLS;
+var currentSrc=KAUMUDY,loadTimer=null,hlsObj=null,loaded=false;
 function loadPlayer(src){
-  var f=document.getElementById('livePlayer'),ov=document.getElementById('playOverlay'),sp=document.getElementById('playerSpin'),fb=document.getElementById('playerFallback');
-  currentSrc=src;if(ov)ov.style.display='none';if(fb)fb.classList.remove('show');if(sp)sp.style.display='flex';
+  var f=document.getElementById('livePlayer'),v=document.getElementById('liveVideo'),ov=document.getElementById('playOverlay'),sp=document.getElementById('playerSpin'),fb=document.getElementById('playerFallback');
+  currentSrc=src;loaded=false;if(ov)ov.style.display='none';if(fb)fb.classList.remove('show');if(sp)sp.style.display='flex';
   clearTimeout(loadTimer);
-  f.onload=function(){setTimeout(function(){if(sp)sp.style.display='none';},1200);};
-  f.src=src;
-  loadTimer=setTimeout(function(){if(sp)sp.style.display='none';if(fb)fb.classList.add('show');},8000);
+  function done(){loaded=true;if(sp)sp.style.display='none';if(fb)fb.classList.remove('show');}
+  if(src.indexOf('.m3u8')>-1||src.indexOf('bradmax')>-1){
+    f.style.display='none';f.removeAttribute('src');v.style.display='block';
+    if(hlsObj){hlsObj.destroy();hlsObj=null;}
+    v.onplaying=done;v.oncanplay=done;
+    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=HLS;}
+    else{
+      var go=function(){if(window.Hls&&Hls.isSupported()){hlsObj=new Hls();hlsObj.loadSource(HLS);hlsObj.attachMedia(v);hlsObj.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});}else{v.src=HLS;}};
+      if(window.Hls)go();else{var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';sc.onload=go;sc.onerror=function(){v.src=HLS;};document.head.appendChild(sc);}
+    }
+    v.play().catch(function(){});
+  }else{
+    if(hlsObj){hlsObj.destroy();hlsObj=null;}
+    v.pause();v.removeAttribute('src');v.style.display='none';f.style.display='block';
+    f.onload=function(){setTimeout(done,800);};
+    f.src=src;
+  }
+  loadTimer=setTimeout(function(){if(sp)sp.style.display='none';if(!loaded&&fb)fb.classList.add('show');},15000);
 }
-function startPlayer(retry){loadPlayer(currentSrc+(retry?(currentSrc.indexOf('?')>-1?'&':'?')+'r='+Date.now():''));}
+function startPlayer(retry){loadPlayer(currentSrc);}
 function switchCh(btn,src){document.querySelectorAll('[data-ch]').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');loadPlayer(src);window.scrollTo({top:0,behavior:'smooth'});}
 </script>
 
