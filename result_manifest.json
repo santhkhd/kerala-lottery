@@ -1,0 +1,3542 @@
+[
+ {
+  "code": "SS",
+  "draw_number": "552",
+  "date": "2026-12-29",
+  "filename": "SS-552-2026-12-29.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "86",
+  "date": "2026-12-28",
+  "filename": "BT-86-2026-12-28.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "87",
+  "date": "2026-12-27",
+  "filename": "SM-87-2026-12-27.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "781",
+  "date": "2026-12-26",
+  "filename": "KR-781-2026-12-26.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "83",
+  "date": "2026-12-25",
+  "filename": "SK-83-2026-12-25.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "655",
+  "date": "2026-12-24",
+  "filename": "KN-655-2026-12-24.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "83",
+  "date": "2026-12-23",
+  "filename": "DL-83-2026-12-23.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "551",
+  "date": "2026-12-22",
+  "filename": "SS-551-2026-12-22.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "85",
+  "date": "2026-12-21",
+  "filename": "BT-85-2026-12-21.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "86",
+  "date": "2026-12-20",
+  "filename": "SM-86-2026-12-20.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "780",
+  "date": "2026-12-19",
+  "filename": "KR-780-2026-12-19.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "82",
+  "date": "2026-12-18",
+  "filename": "SK-82-2026-12-18.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "654",
+  "date": "2026-12-17",
+  "filename": "KN-654-2026-12-17.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "82",
+  "date": "2026-12-16",
+  "filename": "DL-82-2026-12-16.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "550",
+  "date": "2026-12-15",
+  "filename": "SS-550-2026-12-15.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "85",
+  "date": "2026-12-13",
+  "filename": "SM-85-2026-12-13.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "779",
+  "date": "2026-12-12",
+  "filename": "KR-779-2026-12-12.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "81",
+  "date": "2026-12-11",
+  "filename": "SK-81-2026-12-11.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "653",
+  "date": "2026-12-10",
+  "filename": "KN-653-2026-12-10.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "549",
+  "date": "2026-12-08",
+  "filename": "SS-549-2026-12-08.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "83",
+  "date": "2026-12-07",
+  "filename": "BT-83-2026-12-07.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "84",
+  "date": "2026-12-06",
+  "filename": "SM-84-2026-12-06.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "778",
+  "date": "2026-12-05",
+  "filename": "KR-778-2026-12-05.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "80",
+  "date": "2026-12-04",
+  "filename": "SK-80-2026-12-04.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "652",
+  "date": "2026-12-03",
+  "filename": "KN-652-2026-12-03.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "80",
+  "date": "2026-12-02",
+  "filename": "DL-80-2026-12-02.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "82",
+  "date": "2026-11-30",
+  "filename": "BT-82-2026-11-30.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "83",
+  "date": "2026-11-29",
+  "filename": "SM-83-2026-11-29.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "112",
+  "date": "2026-11-28",
+  "filename": "BR-112-2026-11-28.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "79",
+  "date": "2026-11-27",
+  "filename": "SK-79-2026-11-27.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "651",
+  "date": "2026-11-26",
+  "filename": "KN-651-2026-11-26.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "79",
+  "date": "2026-11-25",
+  "filename": "DL-79-2026-11-25.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "547",
+  "date": "2026-11-24",
+  "filename": "SS-547-2026-11-24.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "81",
+  "date": "2026-11-23",
+  "filename": "BT-81-2026-11-23.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "82",
+  "date": "2026-11-22",
+  "filename": "SM-82-2026-11-22.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "777",
+  "date": "2026-11-21",
+  "filename": "KR-777-2026-11-21.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "78",
+  "date": "2026-11-20",
+  "filename": "SK-78-2026-11-20.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "650",
+  "date": "2026-11-19",
+  "filename": "KN-650-2026-11-19.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "78",
+  "date": "2026-11-18",
+  "filename": "DL-78-2026-11-18.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "546",
+  "date": "2026-11-17",
+  "filename": "SS-546-2026-11-17.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "80",
+  "date": "2026-11-16",
+  "filename": "BT-80-2026-11-16.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "81",
+  "date": "2026-11-15",
+  "filename": "SM-81-2026-11-15.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "776",
+  "date": "2026-11-14",
+  "filename": "KR-776-2026-11-14.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "77",
+  "date": "2026-11-13",
+  "filename": "SK-77-2026-11-13.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "77",
+  "date": "2026-11-11",
+  "filename": "DL-77-2026-11-11.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "545",
+  "date": "2026-11-10",
+  "filename": "SS-545-2026-11-10.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "79",
+  "date": "2026-11-09",
+  "filename": "BT-79-2026-11-09.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "80",
+  "date": "2026-11-08",
+  "filename": "SM-80-2026-11-08.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "775",
+  "date": "2026-11-07",
+  "filename": "KR-775-2026-11-07.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "76",
+  "date": "2026-11-06",
+  "filename": "SK-76-2026-11-06.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "648",
+  "date": "2026-11-05",
+  "filename": "KN-648-2026-11-05.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "76",
+  "date": "2026-11-04",
+  "filename": "DL-76-2026-11-04.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "544",
+  "date": "2026-11-03",
+  "filename": "SS-544-2026-11-03.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "78",
+  "date": "2026-11-02",
+  "filename": "BT-78-2026-11-02.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "78",
+  "date": "2026-11-01",
+  "filename": "SM-78-2026-11-01.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "774",
+  "date": "2026-10-31",
+  "filename": "KR-774-2026-10-31.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "75",
+  "date": "2026-10-30",
+  "filename": "SK-75-2026-10-30.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "647",
+  "date": "2026-10-29",
+  "filename": "KN-647-2026-10-29.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "75",
+  "date": "2026-10-28",
+  "filename": "DL-75-2026-10-28.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "543",
+  "date": "2026-10-27",
+  "filename": "SS-543-2026-10-27.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "77",
+  "date": "2026-10-26",
+  "filename": "BT-77-2026-10-26.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "78",
+  "date": "2026-10-25",
+  "filename": "SM-78-2026-10-25.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "773",
+  "date": "2026-10-24",
+  "filename": "KR-773-2026-10-24.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "74",
+  "date": "2026-10-23",
+  "filename": "SK-74-2026-10-23.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "646",
+  "date": "2026-10-22",
+  "filename": "KN-646-2026-10-22.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "74",
+  "date": "2026-10-21",
+  "filename": "DL-74-2026-10-21.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "542",
+  "date": "2026-10-20",
+  "filename": "SS-542-2026-10-20.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "76",
+  "date": "2026-10-19",
+  "filename": "BT-76-2026-10-19.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "77",
+  "date": "2026-10-18",
+  "filename": "SM-77-2026-10-18.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "772",
+  "date": "2026-10-17",
+  "filename": "KR-772-2026-10-17.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "73",
+  "date": "2026-10-16",
+  "filename": "SK-73-2026-10-16.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "645",
+  "date": "2026-10-15",
+  "filename": "KN-645-2026-10-15.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "73",
+  "date": "2026-10-14",
+  "filename": "DL-73-2026-10-14.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "541",
+  "date": "2026-10-13",
+  "filename": "SS-541-2026-10-13.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "75",
+  "date": "2026-10-12",
+  "filename": "BT-75-2026-10-12.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "76",
+  "date": "2026-10-11",
+  "filename": "SM-76-2026-10-11.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "771",
+  "date": "2026-10-10",
+  "filename": "KR-771-2026-10-10.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "72",
+  "date": "2026-10-09",
+  "filename": "SK-72-2026-10-09.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "644",
+  "date": "2026-10-08",
+  "filename": "KN-644-2026-10-08.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "72",
+  "date": "2026-10-07",
+  "filename": "DL-72-2026-10-07.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "540",
+  "date": "2026-10-06",
+  "filename": "SS-540-2026-10-06.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "540",
+  "date": "2026-10-05",
+  "filename": "SS-540-2026-10-05.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "75",
+  "date": "2026-10-04",
+  "filename": "SM-75-2026-10-04.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "770",
+  "date": "2026-10-03",
+  "filename": "KR-770-2026-10-03.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "643",
+  "date": "2026-10-01",
+  "filename": "KN-643-2026-10-01.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "71",
+  "date": "2026-09-30",
+  "filename": "DL-71-2026-09-30.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "539",
+  "date": "2026-09-29",
+  "filename": "SS-539-2026-09-29.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "73",
+  "date": "2026-09-28",
+  "filename": "BT-73-2026-09-28.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "74",
+  "date": "2026-09-27",
+  "filename": "SM-74-2026-09-27.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "111",
+  "date": "2026-09-26",
+  "filename": "BR-111-2026-09-26.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "71",
+  "date": "2026-09-25",
+  "filename": "SK-71-2026-09-25.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "642",
+  "date": "2026-09-24",
+  "filename": "KN-642-2026-09-24.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "70",
+  "date": "2026-09-23",
+  "filename": "DL-70-2026-09-23.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "538",
+  "date": "2026-09-22",
+  "filename": "SS-538-2026-09-22.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "72",
+  "date": "2026-09-21",
+  "filename": "BT-72-2026-09-21.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "73",
+  "date": "2026-09-20",
+  "filename": "SM-73-2026-09-20.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "769",
+  "date": "2026-09-19",
+  "filename": "KR-769-2026-09-19.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "70",
+  "date": "2026-09-18",
+  "filename": "SK-70-2026-09-18.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "641",
+  "date": "2026-09-17",
+  "filename": "KN-641-2026-09-17.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "69",
+  "date": "2026-09-16",
+  "filename": "DL-69-2026-09-16.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "537",
+  "date": "2026-09-15",
+  "filename": "SS-537-2026-09-15.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "71",
+  "date": "2026-09-14",
+  "filename": "BT-71-2026-09-14.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "72",
+  "date": "2026-09-13",
+  "filename": "SM-72-2026-09-13.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "768",
+  "date": "2026-09-12",
+  "filename": "KR-768-2026-09-12.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "69",
+  "date": "2026-09-11",
+  "filename": "SK-69-2026-09-11.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "640",
+  "date": "2026-09-10",
+  "filename": "KN-640-2026-09-10.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "68",
+  "date": "2026-09-09",
+  "filename": "DL-68-2026-09-09.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "536",
+  "date": "2026-09-08",
+  "filename": "SS-536-2026-09-08.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "70",
+  "date": "2026-09-07",
+  "filename": "BT-70-2026-09-07.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "71",
+  "date": "2026-09-06",
+  "filename": "SM-71-2026-09-06.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "767",
+  "date": "2026-09-05",
+  "filename": "KR-767-2026-09-05.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "68",
+  "date": "2026-09-04",
+  "filename": "SK-68-2026-09-04.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "639",
+  "date": "2026-09-03",
+  "filename": "KN-639-2026-09-03.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "67",
+  "date": "2026-09-02",
+  "filename": "DL-67-2026-09-02.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "535",
+  "date": "2026-09-01",
+  "filename": "SS-535-2026-09-01.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "69",
+  "date": "2026-08-31",
+  "filename": "BT-69-2026-08-31.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "70",
+  "date": "2026-08-30",
+  "filename": "SM-70-2026-08-30.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "766",
+  "date": "2026-08-29",
+  "filename": "KR-766-2026-08-29.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "67",
+  "date": "2026-08-28",
+  "filename": "SK-67-2026-08-28.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "638",
+  "date": "2026-08-27",
+  "filename": "KN-638-2026-08-27.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "534",
+  "date": "2026-08-25",
+  "filename": "SS-534-2026-08-25.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "68",
+  "date": "2026-08-24",
+  "filename": "BT-68-2026-08-24.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "69",
+  "date": "2026-08-23",
+  "filename": "SM-69-2026-08-23.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "765",
+  "date": "2026-08-22",
+  "filename": "KR-765-2026-08-22.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "66",
+  "date": "2026-08-21",
+  "filename": "SK-66-2026-08-21.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "637",
+  "date": "2026-08-20",
+  "filename": "KN-637-2026-08-20.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "66",
+  "date": "2026-08-19",
+  "filename": "DL-66-2026-08-19.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "533",
+  "date": "2026-08-18",
+  "filename": "SS-533-2026-08-18.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "67",
+  "date": "2026-08-17",
+  "filename": "BT-67-2026-08-17.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "68",
+  "date": "2026-08-16",
+  "filename": "SM-68-2026-08-16.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "65",
+  "date": "2026-08-14",
+  "filename": "SK-65-2026-08-14.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "636",
+  "date": "2026-08-13",
+  "filename": "KN-636-2026-08-13.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "65",
+  "date": "2026-08-12",
+  "filename": "DL-65-2026-08-12.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "532",
+  "date": "2026-08-11",
+  "filename": "SS-532-2026-08-11.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "66",
+  "date": "2026-08-10",
+  "filename": "BT-66-2026-08-10.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "764",
+  "date": "2026-08-08",
+  "filename": "KR-764-2026-08-08.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "635",
+  "date": "2026-08-06",
+  "filename": "KN-635-2026-08-06.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "64",
+  "date": "2026-08-05",
+  "filename": "DL-64-2026-08-05.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "531",
+  "date": "2026-08-04",
+  "filename": "SS-531-2026-08-04.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "65",
+  "date": "2026-08-03",
+  "filename": "BT-65-2026-08-03.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "66",
+  "date": "2026-08-02",
+  "filename": "SM-66-2026-08-02.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "763",
+  "date": "2026-08-01",
+  "filename": "KR-763-2026-08-01.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "63",
+  "date": "2026-07-31",
+  "filename": "SK-63-2026-07-31.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "634",
+  "date": "2026-07-30",
+  "filename": "KN-634-2026-07-30.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "63",
+  "date": "2026-07-29",
+  "filename": "DL-63-2026-07-29.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "530",
+  "date": "2026-07-28",
+  "filename": "SS-530-2026-07-28.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "64",
+  "date": "2026-07-27",
+  "filename": "BT-64-2026-07-27.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "65",
+  "date": "2026-07-26",
+  "filename": "SM-65-2026-07-26.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "762",
+  "date": "2026-07-25",
+  "filename": "KR-762-2026-07-25.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "633",
+  "date": "2026-07-23",
+  "filename": "KN-633-2026-07-23.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "62",
+  "date": "2026-07-22",
+  "filename": "DL-62-2026-07-22.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "529",
+  "date": "2026-07-21",
+  "filename": "SS-529-2026-07-21.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "63",
+  "date": "2026-07-20",
+  "filename": "BT-63-2026-07-20.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "110",
+  "date": "2026-07-18",
+  "filename": "BR-110-2026-07-18.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "61",
+  "date": "2026-07-17",
+  "filename": "SK-61-2026-07-17.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "632",
+  "date": "2026-07-16",
+  "filename": "KN-632-2026-07-16.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "61",
+  "date": "2026-07-15",
+  "filename": "DL-61-2026-07-15.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "528",
+  "date": "2026-07-14",
+  "filename": "SS-528-2026-07-14.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "62",
+  "date": "2026-07-13",
+  "filename": "BT-62-2026-07-13.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "63",
+  "date": "2026-07-12",
+  "filename": "SM-63-2026-07-12.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "60",
+  "date": "2026-07-10",
+  "filename": "SK-60-2026-07-10.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "631",
+  "date": "2026-07-09",
+  "filename": "KN-631-2026-07-09.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "60",
+  "date": "2026-07-08",
+  "filename": "DL-60-2026-07-08.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "527",
+  "date": "2026-07-07",
+  "filename": "SS-527-2026-07-07.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "61",
+  "date": "2026-07-06",
+  "filename": "BT-61-2026-07-06.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "62",
+  "date": "2026-07-05",
+  "filename": "SM-62-2026-07-05.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "760",
+  "date": "2026-07-04",
+  "filename": "KR-760-2026-07-04.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "59",
+  "date": "2026-07-03",
+  "filename": "SK-59-2026-07-03.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "630",
+  "date": "2026-07-02",
+  "filename": "KN-630-2026-07-02.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "59",
+  "date": "2026-07-01",
+  "filename": "DL-59-2026-07-01.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "526",
+  "date": "2026-06-30",
+  "filename": "SS-526-2026-06-30.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "60",
+  "date": "2026-06-29",
+  "filename": "BT-60-2026-06-29.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "61",
+  "date": "2026-06-28",
+  "filename": "SM-61-2026-06-28.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "759",
+  "date": "2026-06-27",
+  "filename": "KR-759-2026-06-27.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "58",
+  "date": "2026-06-26",
+  "filename": "SK-58-2026-06-26.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "629",
+  "date": "2026-06-25",
+  "filename": "KN-629-2026-06-25.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "58",
+  "date": "2026-06-24",
+  "filename": "DL-58-2026-06-24.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "525",
+  "date": "2026-06-23",
+  "filename": "SS-525-2026-06-23.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "59",
+  "date": "2026-06-22",
+  "filename": "BT-59-2026-06-22.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "60",
+  "date": "2026-06-21",
+  "filename": "SM-60-2026-06-21.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "758",
+  "date": "2026-06-20",
+  "filename": "KR-758-2026-06-20.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "57",
+  "date": "2026-06-19",
+  "filename": "SK-57-2026-06-19.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "629",
+  "date": "2026-06-18",
+  "filename": "KN-629-2026-06-18.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "628",
+  "date": "2026-06-17",
+  "filename": "KN-628-2026-06-17.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "524",
+  "date": "2026-06-16",
+  "filename": "SS-524-2026-06-16.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "58",
+  "date": "2026-06-15",
+  "filename": "BT-58-2026-06-15.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "59",
+  "date": "2026-06-14",
+  "filename": "SM-59-2026-06-14.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "757",
+  "date": "2026-06-13",
+  "filename": "KR-757-2026-06-13.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "56",
+  "date": "2026-06-12",
+  "filename": "SK-56-2026-06-12.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "627",
+  "date": "2026-06-11",
+  "filename": "KN-627-2026-06-11.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "56",
+  "date": "2026-06-10",
+  "filename": "DL-56-2026-06-10.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "523",
+  "date": "2026-06-09",
+  "filename": "SS-523-2026-06-09.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "57",
+  "date": "2026-06-08",
+  "filename": "BT-57-2026-06-08.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "58",
+  "date": "2026-06-07",
+  "filename": "SM-58-2026-06-07.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "756",
+  "date": "2026-06-06",
+  "filename": "KR-756-2026-06-06.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "55",
+  "date": "2026-06-05",
+  "filename": "SK-55-2026-06-05.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "626",
+  "date": "2026-06-04",
+  "filename": "KN-626-2026-06-04.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "55",
+  "date": "2026-06-03",
+  "filename": "DL-55-2026-06-03.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "522",
+  "date": "2026-06-02",
+  "filename": "SS-522-2026-06-02.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "56",
+  "date": "2026-06-01",
+  "filename": "BT-56-2026-06-01.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "57",
+  "date": "2026-05-31",
+  "filename": "SM-57-2026-05-31.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "755",
+  "date": "2026-05-30",
+  "filename": "KR-755-2026-05-30.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "54",
+  "date": "2026-05-29",
+  "filename": "SK-54-2026-05-29.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "625",
+  "date": "2026-05-28",
+  "filename": "KN-625-2026-05-28.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "54",
+  "date": "2026-05-27",
+  "filename": "DL-54-2026-05-27.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "521",
+  "date": "2026-05-26",
+  "filename": "SS-521-2026-05-26.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "55",
+  "date": "2026-05-25",
+  "filename": "BT-55-2026-05-25.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "56",
+  "date": "2026-05-24",
+  "filename": "SM-56-2026-05-24.json"
+ },
+ {
+  "code": "VB",
+  "draw_number": "109",
+  "date": "2026-05-23",
+  "filename": "VB-109-2026-05-23.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "53",
+  "date": "2026-05-22",
+  "filename": "SK-53-2026-05-22.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "624",
+  "date": "2026-05-21",
+  "filename": "KN-624-2026-05-21.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "53",
+  "date": "2026-05-20",
+  "filename": "DL-53-2026-05-20.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "520",
+  "date": "2026-05-19",
+  "filename": "SS-520-2026-05-19.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "54",
+  "date": "2026-05-18",
+  "filename": "BT-54-2026-05-18.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "55",
+  "date": "2026-05-17",
+  "filename": "SM-55-2026-05-17.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "754",
+  "date": "2026-05-16",
+  "filename": "KR-754-2026-05-16.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "52",
+  "date": "2026-05-15",
+  "filename": "SK-52-2026-05-15.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "623",
+  "date": "2026-05-14",
+  "filename": "KN-623-2026-05-14.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "52",
+  "date": "2026-05-13",
+  "filename": "DL-52-2026-05-13.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "519",
+  "date": "2026-05-12",
+  "filename": "SS-519-2026-05-12.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "53",
+  "date": "2026-05-11",
+  "filename": "BT-53-2026-05-11.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "54",
+  "date": "2026-05-10",
+  "filename": "SM-54-2026-05-10.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "753",
+  "date": "2026-05-09",
+  "filename": "KR-753-2026-05-09.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "51",
+  "date": "2026-05-08",
+  "filename": "SK-51-2026-05-08.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "622",
+  "date": "2026-05-07",
+  "filename": "KN-622-2026-05-07.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "51",
+  "date": "2026-05-06",
+  "filename": "DL-51-2026-05-06.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "518",
+  "date": "2026-05-05",
+  "filename": "SS-518-2026-05-05.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "52",
+  "date": "2026-05-04",
+  "filename": "BT-52-2026-05-04.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "53",
+  "date": "2026-05-03",
+  "filename": "SM-53-2026-05-03.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "752",
+  "date": "2026-05-02",
+  "filename": "KR-752-2026-05-02.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "621",
+  "date": "2026-04-30",
+  "filename": "KN-621-2026-04-30.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "50",
+  "date": "2026-04-29",
+  "filename": "DL-50-2026-04-29.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "517",
+  "date": "2026-04-28",
+  "filename": "SS-517-2026-04-28.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "51",
+  "date": "2026-04-27",
+  "filename": "BT-51-2026-04-27.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "52",
+  "date": "2026-04-26",
+  "filename": "SM-52-2026-04-26.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "751",
+  "date": "2026-04-25",
+  "filename": "KR-751-2026-04-25.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "50",
+  "date": "2026-04-24",
+  "filename": "SK-50-2026-04-24.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "620",
+  "date": "2026-04-23",
+  "filename": "KN-620-2026-04-23.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "49",
+  "date": "2026-04-22",
+  "filename": "DL-49-2026-04-22.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "516",
+  "date": "2026-04-21",
+  "filename": "SS-516-2026-04-21.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "50",
+  "date": "2026-04-20",
+  "filename": "BT-50-2026-04-20.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "51",
+  "date": "2026-04-19",
+  "filename": "SM-51-2026-04-19.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "750",
+  "date": "2026-04-18",
+  "filename": "KR-750-2026-04-18.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "49",
+  "date": "2026-04-17",
+  "filename": "SK-49-2026-04-17.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "618",
+  "date": "2026-04-16",
+  "filename": "KN-618-2026-04-16.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "48",
+  "date": "2026-04-15",
+  "filename": "DL-48-2026-04-15.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "515",
+  "date": "2026-04-14",
+  "filename": "SS-515-2026-04-14.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "49",
+  "date": "2026-04-13",
+  "filename": "BT-49-2026-04-13.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "50",
+  "date": "2026-04-12",
+  "filename": "SM-50-2026-04-12.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "749",
+  "date": "2026-04-11",
+  "filename": "KR-749-2026-04-11.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "48",
+  "date": "2026-04-10",
+  "filename": "SK-48-2026-04-10.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "618",
+  "date": "2026-04-08",
+  "filename": "KN-618-2026-04-08.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "514",
+  "date": "2026-04-07",
+  "filename": "SS-514-2026-04-07.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "48",
+  "date": "2026-04-06",
+  "filename": "BT-48-2026-04-06.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "49",
+  "date": "2026-04-05",
+  "filename": "SM-49-2026-04-05.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "748",
+  "date": "2026-04-04",
+  "filename": "KR-748-2026-04-04.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "47",
+  "date": "2026-04-03",
+  "filename": "SK-47-2026-04-03.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "46",
+  "date": "2026-04-01",
+  "filename": "DL-46-2026-04-01.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "513",
+  "date": "2026-03-31",
+  "filename": "SS-513-2026-03-31.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "47",
+  "date": "2026-03-30",
+  "filename": "BT-47-2026-03-30.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "48",
+  "date": "2026-03-29",
+  "filename": "SM-48-2026-03-29.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "108",
+  "date": "2026-03-28",
+  "filename": "BR-108-2026-03-28.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "46",
+  "date": "2026-03-27",
+  "filename": "SK-46-2026-03-27.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "616",
+  "date": "2026-03-26",
+  "filename": "KN-616-2026-03-26.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "45",
+  "date": "2026-03-25",
+  "filename": "DL-45-2026-03-25.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "512",
+  "date": "2026-03-24",
+  "filename": "SS-512-2026-03-24.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "46",
+  "date": "2026-03-23",
+  "filename": "BT-46-2026-03-23.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "47",
+  "date": "2026-03-22",
+  "filename": "SM-47-2026-03-22.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "747",
+  "date": "2026-03-21",
+  "filename": "KR-747-2026-03-21.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "45",
+  "date": "2026-03-20",
+  "filename": "SK-45-2026-03-20.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "615",
+  "date": "2026-03-19",
+  "filename": "KN-615-2026-03-19.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "44",
+  "date": "2026-03-18",
+  "filename": "DL-44-2026-03-18.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "511",
+  "date": "2026-03-17",
+  "filename": "SS-511-2026-03-17.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "511",
+  "date": "2026-03-16",
+  "filename": "SS-511-2026-03-16.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "46",
+  "date": "2026-03-15",
+  "filename": "SM-46-2026-03-15.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "746",
+  "date": "2026-03-14",
+  "filename": "KR-746-2026-03-14.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "44",
+  "date": "2026-03-13",
+  "filename": "SK-44-2026-03-13.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "614",
+  "date": "2026-03-12",
+  "filename": "KN-614-2026-03-12.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "43",
+  "date": "2026-03-11",
+  "filename": "DL-43-2026-03-11.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "510",
+  "date": "2026-03-10",
+  "filename": "SS-510-2026-03-10.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "44",
+  "date": "2026-03-09",
+  "filename": "BT-44-2026-03-09.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "45",
+  "date": "2026-03-08",
+  "filename": "SM-45-2026-03-08.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "745",
+  "date": "2026-03-07",
+  "filename": "KR-745-2026-03-07.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "43",
+  "date": "2026-03-06",
+  "filename": "SK-43-2026-03-06.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "43",
+  "date": "2026-03-05",
+  "filename": "SK-43-2026-03-05.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "42",
+  "date": "2026-03-04",
+  "filename": "DL-42-2026-03-04.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "509",
+  "date": "2026-03-03",
+  "filename": "SS-509-2026-03-03.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "43",
+  "date": "2026-03-02",
+  "filename": "BT-43-2026-03-02.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "44",
+  "date": "2026-03-01",
+  "filename": "SM-44-2026-03-01.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "744",
+  "date": "2026-02-28",
+  "filename": "KR-744-2026-02-28.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "42",
+  "date": "2026-02-27",
+  "filename": "SK-42-2026-02-27.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "612",
+  "date": "2026-02-26",
+  "filename": "KN-612-2026-02-26.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "508",
+  "date": "2026-02-24",
+  "filename": "SS-508-2026-02-24.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "42",
+  "date": "2026-02-23",
+  "filename": "BT-42-2026-02-23.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "43",
+  "date": "2026-02-22",
+  "filename": "SM-43-2026-02-22.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "743",
+  "date": "2026-02-21",
+  "filename": "KR-743-2026-02-21.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "41",
+  "date": "2026-02-20",
+  "filename": "SK-41-2026-02-20.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "611",
+  "date": "2026-02-19",
+  "filename": "KN-611-2026-02-19.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "40",
+  "date": "2026-02-18",
+  "filename": "DL-40-2026-02-18.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "507",
+  "date": "2026-02-17",
+  "filename": "SS-507-2026-02-17.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "41",
+  "date": "2026-02-16",
+  "filename": "BT-41-2026-02-16.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "42",
+  "date": "2026-02-15",
+  "filename": "SM-42-2026-02-15.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "742",
+  "date": "2026-02-14",
+  "filename": "KR-742-2026-02-14.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "610",
+  "date": "2026-02-13",
+  "filename": "KN-610-2026-02-13.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "40",
+  "date": "2026-02-13",
+  "filename": "SK-40-2026-02-13.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "39",
+  "date": "2026-02-11",
+  "filename": "DL-39-2026-02-11.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "506",
+  "date": "2026-02-10",
+  "filename": "SS-506-2026-02-10.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "40",
+  "date": "2026-02-09",
+  "filename": "BT-40-2026-02-09.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "41",
+  "date": "2026-02-08",
+  "filename": "SM-41-2026-02-08.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "741",
+  "date": "2026-02-07",
+  "filename": "KR-741-2026-02-07.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "39",
+  "date": "2026-02-06",
+  "filename": "SK-39-2026-02-06.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "609",
+  "date": "2026-02-05",
+  "filename": "KN-609-2026-02-05.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "38",
+  "date": "2026-02-04",
+  "filename": "DL-38-2026-02-04.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "505",
+  "date": "2026-02-03",
+  "filename": "SS-505-2026-02-03.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "39",
+  "date": "2026-02-02",
+  "filename": "BT-39-2026-02-02.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "40",
+  "date": "2026-02-01",
+  "filename": "SM-40-2026-02-01.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "740",
+  "date": "2026-01-31",
+  "filename": "KR-740-2026-01-31.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "38",
+  "date": "2026-01-30",
+  "filename": "SK-38-2026-01-30.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "608",
+  "date": "2026-01-29",
+  "filename": "KN-608-2026-01-29.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "37",
+  "date": "2026-01-28",
+  "filename": "DL-37-2026-01-28.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "504",
+  "date": "2026-01-27",
+  "filename": "SS-504-2026-01-27.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "39",
+  "date": "2026-01-25",
+  "filename": "SM-39-2026-01-25.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "107",
+  "date": "2026-01-24",
+  "filename": "BR-107-2026-01-24.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "37",
+  "date": "2026-01-23",
+  "filename": "SK-37-2026-01-23.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "607",
+  "date": "2026-01-22",
+  "filename": "KN-607-2026-01-22.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "36",
+  "date": "2026-01-21",
+  "filename": "DL-36-2026-01-21.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "503",
+  "date": "2026-01-20",
+  "filename": "SS-503-2026-01-20.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "38",
+  "date": "2026-01-19",
+  "filename": "BT-38-2026-01-19.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "38",
+  "date": "2026-01-18",
+  "filename": "SM-38-2026-01-18.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "739",
+  "date": "2026-01-17",
+  "filename": "KR-739-2026-01-17.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "36",
+  "date": "2026-01-16",
+  "filename": "SK-36-2026-01-16.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "606",
+  "date": "2026-01-15",
+  "filename": "KN-606-2026-01-15.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "35",
+  "date": "2026-01-14",
+  "filename": "DL-35-2026-01-14.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "502",
+  "date": "2026-01-13",
+  "filename": "SS-502-2026-01-13.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "37",
+  "date": "2026-01-12",
+  "filename": "BT-37-2026-01-12.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "37",
+  "date": "2026-01-11",
+  "filename": "SM-37-2026-01-11.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "738",
+  "date": "2026-01-10",
+  "filename": "KR-738-2026-01-10.json"
+ },
+ {
+  "code": "RK",
+  "draw_number": "XX",
+  "date": "2026-01-09",
+  "filename": "RK-XX-2026-01-09.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "35",
+  "date": "2026-01-09",
+  "filename": "SK-35-2026-01-09.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "605",
+  "date": "2026-01-08",
+  "filename": "KN-605-2026-01-08.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "34",
+  "date": "2026-01-07",
+  "filename": "DL-34-2026-01-07.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "501",
+  "date": "2026-01-06",
+  "filename": "SS-501-2026-01-06.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "36",
+  "date": "2026-01-05",
+  "filename": "BT-36-2026-01-05.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "36",
+  "date": "2026-01-04",
+  "filename": "SM-36-2026-01-04.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "737",
+  "date": "2026-01-03",
+  "filename": "KR-737-2026-01-03.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "34",
+  "date": "2026-01-02",
+  "filename": "SK-34-2026-01-02.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "604",
+  "date": "2026-01-01",
+  "filename": "KN-604-2026-01-01.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "33",
+  "date": "2025-12-31",
+  "filename": "DL-33-2025-12-31.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "500",
+  "date": "2025-12-30",
+  "filename": "SS-500-2025-12-30.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "35",
+  "date": "2025-12-29",
+  "filename": "BT-35-2025-12-29.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "35",
+  "date": "2025-12-28",
+  "filename": "SM-35-2025-12-28.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "736",
+  "date": "2025-12-27",
+  "filename": "KR-736-2025-12-27.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "33",
+  "date": "2025-12-26",
+  "filename": "SK-33-2025-12-26.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "603",
+  "date": "2025-12-25",
+  "filename": "KN-603-2025-12-25.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "34",
+  "date": "2025-12-22",
+  "filename": "BT-34-2025-12-22.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "34",
+  "date": "2025-12-21",
+  "filename": "SM-34-2025-12-21.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "735",
+  "date": "2025-12-20",
+  "filename": "KR-735-2025-12-20.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "32",
+  "date": "2025-12-19",
+  "filename": "SK-32-2025-12-19.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "602",
+  "date": "2025-12-18",
+  "filename": "KN-602-2025-12-18.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "31",
+  "date": "2025-12-17",
+  "filename": "DL-31-2025-12-17.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "33",
+  "date": "2025-12-15",
+  "filename": "BT-33-2025-12-15.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "33",
+  "date": "2025-12-14",
+  "filename": "SM-33-2025-12-14.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "734",
+  "date": "2025-12-13",
+  "filename": "KR-734-2025-12-13.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "601",
+  "date": "2025-12-12",
+  "filename": "KN-601-2025-12-12.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "31",
+  "date": "2025-12-12",
+  "filename": "SK-31-2025-12-12.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "30",
+  "date": "2025-12-10",
+  "filename": "DL-30-2025-12-10.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "497",
+  "date": "2025-12-10",
+  "filename": "SS-497-2025-12-10.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "32",
+  "date": "2025-12-08",
+  "filename": "BT-32-2025-12-08.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "32",
+  "date": "2025-12-07",
+  "filename": "SM-32-2025-12-07.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "733",
+  "date": "2025-12-06",
+  "filename": "KR-733-2025-12-06.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "30",
+  "date": "2025-12-05",
+  "filename": "SK-30-2025-12-05.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "600",
+  "date": "2025-12-04",
+  "filename": "KN-600-2025-12-04.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "29",
+  "date": "2025-12-03",
+  "filename": "DL-29-2025-12-03.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "496",
+  "date": "2025-12-02",
+  "filename": "SS-496-2025-12-02.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "31",
+  "date": "2025-12-01",
+  "filename": "BT-31-2025-12-01.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "31",
+  "date": "2025-11-30",
+  "filename": "SM-31-2025-11-30.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "732",
+  "date": "2025-11-29",
+  "filename": "KR-732-2025-11-29.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "29",
+  "date": "2025-11-28",
+  "filename": "SK-29-2025-11-28.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "599",
+  "date": "2025-11-27",
+  "filename": "KN-599-2025-11-27.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "28",
+  "date": "2025-11-26",
+  "filename": "DL-28-2025-11-26.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "495",
+  "date": "2025-11-25",
+  "filename": "SS-495-2025-11-25.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "30",
+  "date": "2025-11-24",
+  "filename": "BT-30-2025-11-24.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "30",
+  "date": "2025-11-23",
+  "filename": "SM-30-2025-11-23.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "106",
+  "date": "2025-11-22",
+  "filename": "BR-106-2025-11-22.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "28",
+  "date": "2025-11-21",
+  "filename": "SK-28-2025-11-21.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "598",
+  "date": "2025-11-20",
+  "filename": "KN-598-2025-11-20.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "27",
+  "date": "2025-11-19",
+  "filename": "DL-27-2025-11-19.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "494",
+  "date": "2025-11-18",
+  "filename": "SS-494-2025-11-18.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "29",
+  "date": "2025-11-17",
+  "filename": "BT-29-2025-11-17.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "29",
+  "date": "2025-11-16",
+  "filename": "SM-29-2025-11-16.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "731",
+  "date": "2025-11-15",
+  "filename": "KR-731-2025-11-15.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "27",
+  "date": "2025-11-14",
+  "filename": "SK-27-2025-11-14.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "597",
+  "date": "2025-11-13",
+  "filename": "KN-597-2025-11-13.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "26",
+  "date": "2025-11-12",
+  "filename": "DL-26-2025-11-12.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "493",
+  "date": "2025-11-11",
+  "filename": "SS-493-2025-11-11.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "28",
+  "date": "2025-11-10",
+  "filename": "BT-28-2025-11-10.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "28",
+  "date": "2025-11-09",
+  "filename": "SM-28-2025-11-09.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "730",
+  "date": "2025-11-08",
+  "filename": "KR-730-2025-11-08.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "26",
+  "date": "2025-11-07",
+  "filename": "SK-26-2025-11-07.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "596",
+  "date": "2025-11-06",
+  "filename": "KN-596-2025-11-06.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "25",
+  "date": "2025-11-05",
+  "filename": "DL-25-2025-11-05.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "492",
+  "date": "2025-11-04",
+  "filename": "SS-492-2025-11-04.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "27",
+  "date": "2025-11-03",
+  "filename": "BT-27-2025-11-03.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "27",
+  "date": "2025-11-02",
+  "filename": "SM-27-2025-11-02.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "729",
+  "date": "2025-11-01",
+  "filename": "KR-729-2025-11-01.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "25",
+  "date": "2025-10-31",
+  "filename": "SK-25-2025-10-31.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "595",
+  "date": "2025-10-30",
+  "filename": "KN-595-2025-10-30.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "24",
+  "date": "2025-10-29",
+  "filename": "DL-24-2025-10-29.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "491",
+  "date": "2025-10-28",
+  "filename": "SS-491-2025-10-28.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "26",
+  "date": "2025-10-27",
+  "filename": "BT-26-2025-10-27.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "26",
+  "date": "2025-10-26",
+  "filename": "SM-26-2025-10-26.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "728",
+  "date": "2025-10-25",
+  "filename": "KR-728-2025-10-25.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "24",
+  "date": "2025-10-24",
+  "filename": "SK-24-2025-10-24.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "594",
+  "date": "2025-10-23",
+  "filename": "KN-594-2025-10-23.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "23",
+  "date": "2025-10-22",
+  "filename": "DL-23-2025-10-22.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "490",
+  "date": "2025-10-21",
+  "filename": "SS-490-2025-10-21.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "25",
+  "date": "2025-10-20",
+  "filename": "BT-25-2025-10-20.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "25",
+  "date": "2025-10-19",
+  "filename": "SM-25-2025-10-19.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "727",
+  "date": "2025-10-18",
+  "filename": "KR-727-2025-10-18.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "23",
+  "date": "2025-10-17",
+  "filename": "SK-23-2025-10-17.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "593",
+  "date": "2025-10-16",
+  "filename": "KN-593-2025-10-16.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "22",
+  "date": "2025-10-15",
+  "filename": "DL-22-2025-10-15.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "489",
+  "date": "2025-10-14",
+  "filename": "SS-489-2025-10-14.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "24",
+  "date": "2025-10-13",
+  "filename": "BT-24-2025-10-13.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "24",
+  "date": "2025-10-12",
+  "filename": "SM-24-2025-10-12.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "726",
+  "date": "2025-10-11",
+  "filename": "KR-726-2025-10-11.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "22",
+  "date": "2025-10-10",
+  "filename": "SK-22-2025-10-10.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "592",
+  "date": "2025-10-09",
+  "filename": "KN-592-2025-10-09.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "21",
+  "date": "2025-10-08",
+  "filename": "DL-21-2025-10-08.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "488",
+  "date": "2025-10-07",
+  "filename": "SS-488-2025-10-07.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "23",
+  "date": "2025-10-06",
+  "filename": "BT-23-2025-10-06.json"
+ },
+ {
+  "code": "MC",
+  "draw_number": "XX",
+  "date": "2025-10-05",
+  "filename": "MC-XX-2025-10-05.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "23",
+  "date": "2025-10-05",
+  "filename": "SM-23-2025-10-05.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "105",
+  "date": "2025-10-04",
+  "filename": "BR-105-2025-10-04.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "725",
+  "date": "2025-10-04",
+  "filename": "KR-725-2025-10-04.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "21",
+  "date": "2025-10-03",
+  "filename": "SK-21-2025-10-03.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "20",
+  "date": "2025-10-01",
+  "filename": "DL-20-2025-10-01.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "487",
+  "date": "2025-09-30",
+  "filename": "SS-487-2025-09-30.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "22",
+  "date": "2025-09-29",
+  "filename": "BT-22-2025-09-29.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "22",
+  "date": "2025-09-28",
+  "filename": "SM-22-2025-09-28.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "20",
+  "date": "2025-09-26",
+  "filename": "SK-20-2025-09-26.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "591",
+  "date": "2025-09-25",
+  "filename": "KN-591-2025-09-25.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "19",
+  "date": "2025-09-24",
+  "filename": "DL-19-2025-09-24.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "486",
+  "date": "2025-09-23",
+  "filename": "SS-486-2025-09-23.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "21",
+  "date": "2025-09-22",
+  "filename": "BT-21-2025-09-22.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "21",
+  "date": "2025-09-21",
+  "filename": "SM-21-2025-09-21.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "724",
+  "date": "2025-09-20",
+  "filename": "KR-724-2025-09-20.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "19",
+  "date": "2025-09-19",
+  "filename": "SK-19-2025-09-19.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "590",
+  "date": "2025-09-18",
+  "filename": "KN-590-2025-09-18.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "18",
+  "date": "2025-09-17",
+  "filename": "DL-18-2025-09-17.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "485",
+  "date": "2025-09-16",
+  "filename": "SS-485-2025-09-16.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "20",
+  "date": "2025-09-15",
+  "filename": "BT-20-2025-09-15.json"
+ },
+ {
+  "code": "MY",
+  "draw_number": "XX",
+  "date": "2025-09-14",
+  "filename": "MY-XX-2025-09-14.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "20",
+  "date": "2025-09-14",
+  "filename": "SM-20-2025-09-14.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "723",
+  "date": "2025-09-13",
+  "filename": "KR-723-2025-09-13.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "18",
+  "date": "2025-09-12",
+  "filename": "SK-18-2025-09-12.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "589",
+  "date": "2025-09-11",
+  "filename": "KN-589-2025-09-11.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "17",
+  "date": "2025-09-10",
+  "filename": "DL-17-2025-09-10.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "484",
+  "date": "2025-09-09",
+  "filename": "SS-484-2025-09-09.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "19",
+  "date": "2025-09-08",
+  "filename": "BT-19-2025-09-08.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "19",
+  "date": "2025-09-07",
+  "filename": "SM-19-2025-09-07.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "722",
+  "date": "2025-09-06",
+  "filename": "KR-722-2025-09-06.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "588",
+  "date": "2025-09-04",
+  "filename": "KN-588-2025-09-04.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "16",
+  "date": "2025-09-03",
+  "filename": "DL-16-2025-09-03.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "483",
+  "date": "2025-09-02",
+  "filename": "SS-483-2025-09-02.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "18",
+  "date": "2025-09-01",
+  "filename": "BT-18-2025-09-01.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "18",
+  "date": "2025-08-31",
+  "filename": "SM-18-2025-08-31.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "721",
+  "date": "2025-08-30",
+  "filename": "KR-721-2025-08-30.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "17",
+  "date": "2025-08-29",
+  "filename": "SK-17-2025-08-29.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "587",
+  "date": "2025-08-28",
+  "filename": "KN-587-2025-08-28.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "15",
+  "date": "2025-08-27",
+  "filename": "DL-15-2025-08-27.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "482",
+  "date": "2025-08-26",
+  "filename": "SS-482-2025-08-26.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "17",
+  "date": "2025-08-25",
+  "filename": "BT-17-2025-08-25.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "17",
+  "date": "2025-08-24",
+  "filename": "SM-17-2025-08-24.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "720",
+  "date": "2025-08-23",
+  "filename": "KR-720-2025-08-23.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "16",
+  "date": "2025-08-22",
+  "filename": "SK-16-2025-08-22.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "586",
+  "date": "2025-08-21",
+  "filename": "KN-586-2025-08-21.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "14",
+  "date": "2025-08-20",
+  "filename": "DL-14-2025-08-20.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "481",
+  "date": "2025-08-19",
+  "filename": "SS-481-2025-08-19.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "16",
+  "date": "2025-08-18",
+  "filename": "BT-16-2025-08-18.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "16",
+  "date": "2025-08-17",
+  "filename": "SM-16-2025-08-17.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "719",
+  "date": "2025-08-16",
+  "filename": "KR-719-2025-08-16.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "585",
+  "date": "2025-08-14",
+  "filename": "KN-585-2025-08-14.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "13",
+  "date": "2025-08-13",
+  "filename": "DL-13-2025-08-13.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "480",
+  "date": "2025-08-12",
+  "filename": "SS-480-2025-08-12.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "15",
+  "date": "2025-08-11",
+  "filename": "BT-15-2025-08-11.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "15",
+  "date": "2025-08-10",
+  "filename": "SM-15-2025-08-10.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "718",
+  "date": "2025-08-09",
+  "filename": "KR-718-2025-08-09.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "15",
+  "date": "2025-08-08",
+  "filename": "SK-15-2025-08-08.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "584",
+  "date": "2025-08-07",
+  "filename": "KN-584-2025-08-07.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "12",
+  "date": "2025-08-06",
+  "filename": "DL-12-2025-08-06.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "479",
+  "date": "2025-08-05",
+  "filename": "SS-479-2025-08-05.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "14",
+  "date": "2025-08-04",
+  "filename": "BT-14-2025-08-04.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "14",
+  "date": "2025-08-03",
+  "filename": "SM-14-2025-08-03.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "717",
+  "date": "2025-08-02",
+  "filename": "KR-717-2025-08-02.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "14",
+  "date": "2025-08-01",
+  "filename": "SK-14-2025-08-01.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "583",
+  "date": "2025-07-31",
+  "filename": "KN-583-2025-07-31.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "11",
+  "date": "2025-07-30",
+  "filename": "DL-11-2025-07-30.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "478",
+  "date": "2025-07-29",
+  "filename": "SS-478-2025-07-29.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "13",
+  "date": "2025-07-28",
+  "filename": "BT-13-2025-07-28.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "13",
+  "date": "2025-07-27",
+  "filename": "SM-13-2025-07-27.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "716",
+  "date": "2025-07-26",
+  "filename": "KR-716-2025-07-26.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "13",
+  "date": "2025-07-25",
+  "filename": "SK-13-2025-07-25.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "582",
+  "date": "2025-07-24",
+  "filename": "KN-582-2025-07-24.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "104",
+  "date": "2025-07-23",
+  "filename": "BR-104-2025-07-23.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "477",
+  "date": "2025-07-22",
+  "filename": "SS-477-2025-07-22.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "12",
+  "date": "2025-07-21",
+  "filename": "BT-12-2025-07-21.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "12",
+  "date": "2025-07-20",
+  "filename": "SM-12-2025-07-20.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "715",
+  "date": "2025-07-19",
+  "filename": "KR-715-2025-07-19.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "12",
+  "date": "2025-07-18",
+  "filename": "SK-12-2025-07-18.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "581",
+  "date": "2025-07-17",
+  "filename": "KN-581-2025-07-17.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "10",
+  "date": "2025-07-16",
+  "filename": "DL-10-2025-07-16.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "476",
+  "date": "2025-07-15",
+  "filename": "SS-476-2025-07-15.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "11",
+  "date": "2025-07-14",
+  "filename": "BT-11-2025-07-14.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "11",
+  "date": "2025-07-14",
+  "filename": "SM-11-2025-07-14.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "11",
+  "date": "2025-07-13",
+  "filename": "SM-11-2025-07-13.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "714",
+  "date": "2025-07-12",
+  "filename": "KR-714-2025-07-12.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "11",
+  "date": "2025-07-11",
+  "filename": "SK-11-2025-07-11.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "9",
+  "date": "2025-07-10",
+  "filename": "DL-9-2025-07-10.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "580",
+  "date": "2025-07-10",
+  "filename": "KN-580-2025-07-10.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "9",
+  "date": "2025-07-09",
+  "filename": "DL-9-2025-07-09.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "475",
+  "date": "2025-07-08",
+  "filename": "SS-475-2025-07-08.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "10",
+  "date": "2025-07-07",
+  "filename": "BT-10-2025-07-07.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "10",
+  "date": "2025-07-06",
+  "filename": "SM-10-2025-07-06.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "713",
+  "date": "2025-07-05",
+  "filename": "KR-713-2025-07-05.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "10",
+  "date": "2025-07-04",
+  "filename": "SK-10-2025-07-04.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "579",
+  "date": "2025-07-03",
+  "filename": "KN-579-2025-07-03.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "8",
+  "date": "2025-07-02",
+  "filename": "DL-8-2025-07-02.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "474",
+  "date": "2025-07-01",
+  "filename": "SS-474-2025-07-01.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "9",
+  "date": "2025-06-30",
+  "filename": "BT-9-2025-06-30.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "9",
+  "date": "2025-06-29",
+  "filename": "SM-9-2025-06-29.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "712",
+  "date": "2025-06-28",
+  "filename": "KR-712-2025-06-28.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "9",
+  "date": "2025-06-27",
+  "filename": "SK-9-2025-06-27.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "578",
+  "date": "2025-06-26",
+  "filename": "KN-578-2025-06-26.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "7",
+  "date": "2025-06-25",
+  "filename": "DL-7-2025-06-25.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "473",
+  "date": "2025-06-24",
+  "filename": "SS-473-2025-06-24.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "8",
+  "date": "2025-06-23",
+  "filename": "BT-8-2025-06-23.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "8",
+  "date": "2025-06-22",
+  "filename": "SM-8-2025-06-22.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "711",
+  "date": "2025-06-21",
+  "filename": "KR-711-2025-06-21.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "8",
+  "date": "2025-06-20",
+  "filename": "SK-8-2025-06-20.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "577",
+  "date": "2025-06-19",
+  "filename": "KN-577-2025-06-19.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "6",
+  "date": "2025-06-18",
+  "filename": "DL-6-2025-06-18.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "472",
+  "date": "2025-06-17",
+  "filename": "SS-472-2025-06-17.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "7",
+  "date": "2025-06-16",
+  "filename": "BT-7-2025-06-16.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "7",
+  "date": "2025-06-15",
+  "filename": "SM-7-2025-06-15.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "710",
+  "date": "2025-06-14",
+  "filename": "KR-710-2025-06-14.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "7",
+  "date": "2025-06-13",
+  "filename": "SK-7-2025-06-13.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "576",
+  "date": "2025-06-12",
+  "filename": "KN-576-2025-06-12.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "5",
+  "date": "2025-06-11",
+  "filename": "DL-5-2025-06-11.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "471",
+  "date": "2025-06-10",
+  "filename": "SS-471-2025-06-10.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "6",
+  "date": "2025-06-09",
+  "filename": "BT-6-2025-06-09.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "6",
+  "date": "2025-06-08",
+  "filename": "SM-6-2025-06-08.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "709",
+  "date": "2025-06-07",
+  "filename": "KR-709-2025-06-07.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "6",
+  "date": "2025-06-06",
+  "filename": "SK-6-2025-06-06.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "575",
+  "date": "2025-06-05",
+  "filename": "KN-575-2025-06-05.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "4",
+  "date": "2025-06-04",
+  "filename": "DL-4-2025-06-04.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "470",
+  "date": "2025-06-03",
+  "filename": "SS-470-2025-06-03.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "5",
+  "date": "2025-06-02",
+  "filename": "BT-5-2025-06-02.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "5",
+  "date": "2025-06-01",
+  "filename": "SM-5-2025-06-01.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "708",
+  "date": "2025-05-31",
+  "filename": "KR-708-2025-05-31.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "5",
+  "date": "2025-05-30",
+  "filename": "SK-5-2025-05-30.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "574",
+  "date": "2025-05-29",
+  "filename": "KN-574-2025-05-29.json"
+ },
+ {
+  "code": "BR",
+  "draw_number": "103",
+  "date": "2025-05-28",
+  "filename": "BR-103-2025-05-28.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "3",
+  "date": "2025-05-28",
+  "filename": "DL-3-2025-05-28.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "469",
+  "date": "2025-05-27",
+  "filename": "SS-469-2025-05-27.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "4",
+  "date": "2025-05-26",
+  "filename": "BT-4-2025-05-26.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "4",
+  "date": "2025-05-25",
+  "filename": "SM-4-2025-05-25.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "4",
+  "date": "2025-05-23",
+  "filename": "SK-4-2025-05-23.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "573",
+  "date": "2025-05-22",
+  "filename": "KN-573-2025-05-22.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "2",
+  "date": "2025-05-21",
+  "filename": "DL-2-2025-05-21.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "468",
+  "date": "2025-05-20",
+  "filename": "SS-468-2025-05-20.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "3",
+  "date": "2025-05-19",
+  "filename": "BT-3-2025-05-19.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "3",
+  "date": "2025-05-18",
+  "filename": "SM-3-2025-05-18.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "706",
+  "date": "2025-05-17",
+  "filename": "KR-706-2025-05-17.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "3",
+  "date": "2025-05-16",
+  "filename": "SK-3-2025-05-16.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "572",
+  "date": "2025-05-15",
+  "filename": "KN-572-2025-05-15.json"
+ },
+ {
+  "code": "DL",
+  "draw_number": "1",
+  "date": "2025-05-14",
+  "filename": "DL-1-2025-05-14.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "467",
+  "date": "2025-05-13",
+  "filename": "SS-467-2025-05-13.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "2",
+  "date": "2025-05-12",
+  "filename": "BT-2-2025-05-12.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "2",
+  "date": "2025-05-11",
+  "filename": "SM-2-2025-05-11.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "705",
+  "date": "2025-05-10",
+  "filename": "KR-705-2025-05-10.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "2",
+  "date": "2025-05-09",
+  "filename": "SK-2-2025-05-09.json"
+ },
+ {
+  "code": "KN",
+  "draw_number": "571",
+  "date": "2025-05-08",
+  "filename": "KN-571-2025-05-08.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "466",
+  "date": "2025-05-06",
+  "filename": "SS-466-2025-05-06.json"
+ },
+ {
+  "code": "BT",
+  "draw_number": "1",
+  "date": "2025-05-05",
+  "filename": "BT-1-2025-05-05.json"
+ },
+ {
+  "code": "SM",
+  "draw_number": "1",
+  "date": "2025-05-04",
+  "filename": "SM-1-2025-05-04.json"
+ },
+ {
+  "code": "KR",
+  "draw_number": "704",
+  "date": "2025-05-03",
+  "filename": "KR-704-2025-05-03.json"
+ },
+ {
+  "code": "SK",
+  "draw_number": "1",
+  "date": "2025-05-02",
+  "filename": "SK-1-2025-05-02.json"
+ },
+ {
+  "code": "FF",
+  "draw_number": "138",
+  "date": "2025-04-30",
+  "filename": "FF-138-2025-04-30.json"
+ },
+ {
+  "code": "SS",
+  "draw_number": "465",
+  "date": "2025-04-29",
+  "filename": "SS-465-2025-04-29.json"
+ }
+]
