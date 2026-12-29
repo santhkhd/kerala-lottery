@@ -9,19 +9,19 @@
 <link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body data-page="lucky">
-<header class="topbar ownbar"><a class="brand" href="index.html" aria-label="Home"><span class="logocircle">🎟️</span><span class="brandname">Kerala Lottery<small>Result Daily</small></span></a><span class="sp"></span>
-<button class="iconbtn" id="themeToggle" aria-label="Dark or light mode">🌙</button>
-<a class="livebtn" href="live.html">● Live</a>
-<button class="iconbtn" id="langToggle" aria-label="Language">🌐</button>
-<button class="hambtn" id="menuBtn" aria-label="Menu">☰</button></header>
+<header class="topbar ownbar"><a class="brand" href="index.html" aria-label="Home"><span class="logocircle"><svg class="svgic logoic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/></svg></span><span class="brandname">Kerala Lottery<small>Result Daily</small></span></a><span class="sp"></span>
+<button class="iconbtn" id="themeToggle" aria-label="Dark or light mode"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></button>
+<a class="livebtn" href="live.html"><span class="livedot"></span>Live</a>
+<button class="iconbtn" id="langToggle" aria-label="Language"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></button>
+<button class="hambtn" id="menuBtn" aria-label="Menu"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <main>
 <p id="error" class="center"></p>
-<p class="luckynote">🎲 <b>Entertainment only.</b> These numbers come from <b>past results</b> — past patterns do <b>not</b> predict the future. Every draw is independent and random, there is no guarantee, and no number is luckier than another. Please do not buy tickets because of this page.</p>
+<p class="luckynote"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg> <b>Entertainment only.</b> These numbers come from <b>past results</b> — past patterns do <b>not</b> predict the future. Every draw is independent and random, there is no guarantee, and no number is luckier than another. Please do not buy tickets because of this page.</p>
 <div class="luckymodes" role="tablist">
-<button class="luckymode on" data-mode="hot"><span class="ic">🔥</span>HOT PICKS</button>
-<button class="luckymode" data-mode="repeats"><span class="ic">🔁</span>REPEATS</button>
-<button class="luckymode" data-mode="cold"><span class="ic">❄️</span>COLD ZERO</button>
-<button class="luckymode" data-mode="random"><span class="ic">🎲</span>RANDOM</button>
+<button class="luckymode on" data-mode="hot"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5-.5-5 0-7Z"/></svg></span>HOT PICKS</button>
+<button class="luckymode" data-mode="repeats"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 11v-1a3 3 0 0 1 3-3h15M7 21l-4-4 4-4"/><path d="M21 13v1a3 3 0 0 1-3 3H3"/></svg></span>REPEATS</button>
+<button class="luckymode" data-mode="cold"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3"/></svg></span>COLD ZERO</button>
+<button class="luckymode" data-mode="random"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg></span>RANDOM</button>
 </div>
 <p class="muted center" id="luckyDesc">Loading past results…</p>
 <h2 class="luckyh">6-Digit Numbers <small>(from 1st, 2nd &amp; 3rd prizes)</small></h2>
@@ -30,17 +30,17 @@
 <h2 class="luckyh">4-Digit Endings <small>(from all prizes)</small></h2>
 <div class="luckybig green" id="lucky4Big">----</div>
 <div class="luckychips" id="lucky4Chips"></div>
-<p class="center"><button class="btn blue" id="luckyAgain" style="display:none">🎲 Generate Again</button></p>
+<p class="center"><button class="btn blue" id="luckyAgain" style="display:none"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg>Generate Again</button></p>
 <div class="luckydashed"><b>ENTERTAINMENT ONLY — NOT A PREDICTION</b><br>
 Based on historical patterns in <span id="luckyDraws">saved</span> past draws. Each Kerala Lottery draw is an independent random event: a number that came often before is <b>not</b> more likely next time, and a cold number is <b>not</b> “due”. There is no guarantee of winning. Never pay anyone for “lucky” or “sure” numbers — that is cheating. Tickets are paper only, from authorised agents; there is no online sale.</div>
 </main>
 <footer>Disclaimer: This is not the official Kerala State Lotteries website and we are not affiliated with the Kerala State Lottery Department.
 Results are for information only — always verify with the official Gazette / result before claiming. Kerala lottery tickets are sold only as paper tickets through authorised agents; there is no online sale.</footer>
 <nav class="bottomnav"><div class="navpill">
-<a href="index.html" data-nav="home"><span class="ic">⌂</span><span>Home</span></a>
-<a href="search.html" data-nav="search"><span class="ic">⌕</span><span>Search</span></a>
-<a href="lucky.html" data-nav="lucky"><span class="ic">⭐</span><span>Lucky</span></a>
-<a href="index.html#recent" data-nav="lotteries"><span class="ic">🎟️</span><span>Lotteries</span></a>
-<a href="stats.html" data-nav="stats"><span class="ic">📊</span><span>Statistics</span></a>
-</div><button class="camfab" id="camBtn" aria-label="Scan ticket">📷</button></nav>
+<a href="index.html" data-nav="home"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span><span>Home</span></a>
+<a href="search.html" data-nav="search"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span><span>Search</span></a>
+<a href="lucky.html" data-nav="lucky"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg></span><span>Lucky</span></a>
+<a href="index.html#recent" data-nav="lotteries"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/></svg></span><span>Lotteries</span></a>
+<a href="stats.html" data-nav="stats"><span class="ic"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg></span><span>Statistics</span></a>
+</div><button class="camfab" id="camBtn" aria-label="Scan ticket"><svg class="svgic camic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button></nav>
 <script src="app.js" defer></script></body></html>
