@@ -17,8 +17,21 @@
 <div class="subbar"><span id="todayLine">Kerala Lottery Result</span><a class="livebtn" href="live.html">● Live</a></div>
 <main>
 <p id="error" class="center"></p>
-<style>.videowrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:0 0 12px;box-shadow:var(--shadow)}.videowrap iframe{width:100%;height:100%;border:0;display:block}.chbtn{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--card)}.chbtn.active{outline:2px solid #ef4444}</style>
-<section class="videowrap"><iframe id="livePlayer" title="Live channel player" src="https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></section>
+<style>.videowrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:0 0 12px;box-shadow:var(--shadow)}.videowrap iframe{width:100%;height:100%;border:0;display:block}.chbtn{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--card)}.chbtn.active{outline:2px solid #ef4444}
+.playoverlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b2a5b,#071633);color:#fff;border:0;width:100%;cursor:pointer;font:inherit}
+.playoverlay .bigplay{width:84px;height:84px;border-radius:50%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.playoverlay b{font-size:20px}.playoverlay span{opacity:.85}
+.spin{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
+.spin .ring{width:46px;height:46px;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.fallback{display:none;text-align:center;padding:14px}.fallback.show{display:block}</style>
+<section class="videowrap">
+<iframe id="livePlayer" title="Live channel player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<button type="button" class="playoverlay" id="playOverlay" onclick="startPlayer()"><span class="bigplay">▶</span><b>Kaumudy TV Live</b><span>Tap to play live channel</span></button>
+<div class="spin" id="playerSpin"><div class="ring"></div><span>Loading live channel…</span></div>
+</section>
+<div class="card fallback" id="playerFallback"><p><b>Player loading slow / not showing?</b><br><span class="muted">Tap play again, or watch on YouTube.</span></p>
+<p><button type="button" class="btn blue" onclick="startPlayer(true)">▶ Play Again</button>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@Kaumudy/live">Open Kaumudy YouTube Live</a></p></div>
 <section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
 <p class="muted">Tap a channel to watch it in the player above. External feeds belong to their channels, not to us.</p>
 <div id="feedCards">
@@ -29,7 +42,20 @@
 <a class="card pdfcard" target="_blank" rel="noopener" href="https://statelottery.kerala.gov.in/index.php/lottery-result-view"><div class="info"><b>🏛️ Official Website</b><br><span class="muted">statelottery.kerala.gov.in</span></div><span class="btn blue">Open</span></a>
 </div>
 <p class="muted">Disclaimer: LIVE BROADCAST — video feeds are provided by external channels. We are not responsible for broadcast content or accuracy. Always verify results with the official Gazette.</p></section>
-<script>function switchCh(btn,src){var f=document.getElementById('livePlayer');if(f)f.src=src;document.querySelectorAll('[data-ch]').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}</script>
+<script>
+var KAUMUDY='https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072';
+var currentSrc=KAUMUDY,loadTimer=null;
+function loadPlayer(src){
+  var f=document.getElementById('livePlayer'),ov=document.getElementById('playOverlay'),sp=document.getElementById('playerSpin'),fb=document.getElementById('playerFallback');
+  currentSrc=src;if(ov)ov.style.display='none';if(fb)fb.classList.remove('show');if(sp)sp.style.display='flex';
+  clearTimeout(loadTimer);
+  f.onload=function(){setTimeout(function(){if(sp)sp.style.display='none';},1200);};
+  f.src=src;
+  loadTimer=setTimeout(function(){if(sp)sp.style.display='none';if(fb)fb.classList.add('show');},8000);
+}
+function startPlayer(retry){loadPlayer(currentSrc+(retry?(currentSrc.indexOf('?')>-1?'&':'?')+'r='+Date.now():''));}
+function switchCh(btn,src){document.querySelectorAll('[data-ch]').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');loadPlayer(src);window.scrollTo({top:0,behavior:'smooth'});}
+</script>
 
 <section class="card hero"><div class="draw">🔴 Live Draw</div><div class="date">Kerala Lottery • Daily 3:00 PM IST</div><p><span class="live">● LIVE CENTER</span></p></section>
 <section class="card hero" id="liveHero">Loading live status…</section>
