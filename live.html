@@ -30,16 +30,16 @@
 <button type="button" class="playoverlay" id="playOverlay" onclick="startPlayer()"><span class="bigplay">▶</span><b>Kaumudy TV Live</b><span>Tap to play live channel</span></button>
 <div class="spin" id="playerSpin"><div class="ring"></div><span>Loading live channel…</span></div>
 </section>
-<div class="card fallback" id="playerFallback"><p><b>Player loading slow / not showing?</b><br><span class="muted">Tap play again, or watch on YouTube.</span></p>
+<div class="card fallback" id="playerFallback"><p><b>Player loading slow / not showing?</b><br><span class="muted">Tap play again, or try another channel below — all play inside this page.</span></p>
 <p><button type="button" class="btn blue" onclick="startPlayer(true)">▶ Play Again</button>
-<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@Kaumudy/live">Open Kaumudy YouTube Live</a></p></div>
+<button type="button" class="btn" onclick="switchCh(null,'https://www.youtube.com/embed/live_stream?channel=UCTojB9v5tkn3UyiUsx8cE3g&autoplay=1')">▶ Kaumudy YouTube Live</button></p></div>
 <section class="card"><h2><span class="live">● LIVE CENTER</span></h2>
 <p class="muted">Tap a channel to watch it in the player above. External feeds belong to their channels, not to us.</p>
 <div id="feedCards">
 <button type="button" class="card pdfcard chbtn active" data-ch onclick="switchCh(this,'https://bradmax.com/client/embed-player/4e1bf55c403a5ce8290565ca431d65524a36f2db_7239?mediaUrl=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fplaylist.m3u8&title=kaumudytv%2Flive&id=3072')"><div class="info"><b>📺 Kaumudy TV (Live)</b><br><span class="muted">Direct Feed — plays here</span></div><span class="btn blue">▶ Play</span></button>
 <button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UCnEvxaWfVL91XIYuyQRO5QA&autoplay=1')"><div class="info"><b>📺 Kairali News</b><br><span class="muted">TV Broadcaster — Live Stream, plays here</span></div><span class="btn blue">▶ Play</span></button>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@Kaumudy/live"><div class="info"><b>▶️ Kaumudy TV (YouTube)</b><br><span class="muted">Open in YouTube App</span></div><span class="btn blue">Open</span></a>
-<a class="card pdfcard" target="_blank" rel="noopener" href="https://www.youtube.com/@KeralaLotteryLiveResult"><div class="info"><b>▶️ Kerala Lottery Live</b><br><span class="muted">Live Result Channel</span></div><span class="btn blue">Open</span></a>
+<button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UCTojB9v5tkn3UyiUsx8cE3g&autoplay=1')"><div class="info"><b>▶️ Kaumudy TV (YouTube)</b><br><span class="muted">YouTube Live — plays here</span></div><span class="btn blue">▶ Play</span></button>
+<button type="button" class="card pdfcard chbtn" data-ch onclick="switchCh(this,'https://www.youtube.com/embed/live_stream?channel=UC7UfA3VcUEh9i3gPNmM7VmA&autoplay=1')"><div class="info"><b>▶️ Kerala Lottery Live</b><br><span class="muted">Live Result Channel — plays here</span></div><span class="btn blue">▶ Play</span></button>
 <a class="card pdfcard" target="_blank" rel="noopener" href="https://statelottery.kerala.gov.in/index.php/lottery-result-view"><div class="info"><b>🏛️ Official Website</b><br><span class="muted">statelottery.kerala.gov.in</span></div><span class="btn blue">Open</span></a>
 </div>
 <p class="muted">Disclaimer: LIVE BROADCAST — video feeds are provided by external channels. We are not responsible for broadcast content or accuracy. Always verify results with the official Gazette.</p></section>
