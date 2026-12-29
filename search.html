@@ -17,12 +17,43 @@
 <button class="hambtn" id="menuBtn" aria-label="Menu"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <div class="subbar"><span id="todayLine">Kerala Lottery Result</span></div>
 <main>
-<section class="card"><h2><svg class="svgic hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>Search Any Ticket</h2>
-<p class="muted">Enter last 4 digits, 6 digits, or full ticket (example SM 307296). We search all saved draws, newest first.</p>
-<input type="text" id="ticketInput" placeholder="SM 307296" maxlength="10">
-<p class="center"><button class="btn blue" id="searchBtn">Search All Draws</button></p>
-<div class="msg" id="checkMsg"></div></section>
-<section class="card"><h2>Recent Draws</h2><div class="grid" id="recentGrid"></div></section>
+<section class="card searchcard">
+<div class="segtabs" role="tablist">
+<button class="segtab on" id="tabSingle" role="tab">▦ Single Search</button>
+<button class="segtab" id="tabBatch" role="tab">▤ Batch Search</button>
+</div>
+<div id="singlePane">
+<label class="flabel" for="ticketInput">Ticket Number <span class="ml">(ലോട്ടറി നമ്പർ)</span></label>
+<div class="ticketrow">
+<div class="ticketfield">
+<input type="text" id="ticketInput" placeholder="e.g. MJ 136429" maxlength="10" autocomplete="off">
+<button class="fieldbtn mic" id="micBtn" aria-label="Voice input" title="Voice input">🎤</button>
+<button class="fieldbtn star" id="favBtn" aria-label="Save favourite" title="Save favourite">☆</button>
+</div>
+<button class="cambtn" id="scanBtn" aria-label="Scan ticket barcode">📷</button>
+</div>
+<div class="favrow" id="favRow"></div>
+<label class="flabel" for="drawDate">Draw Date Filter <span class="ml">(തീയതി തിരഞ്ഞെടുക്കുക)</span></label>
+<div class="daterow">
+<div class="datefield"><span class="cal">📅</span><input type="date" id="drawDate"><span class="datelabel" id="dateLabel"></span>
+<button class="fieldbtn" id="clearDate" aria-label="Clear date, search all draws">✕</button></div>
+</div>
+<p class="muted small" id="dateHint">Showing latest draw. Clear ✕ to search <b>All Draws</b>.</p>
+<div class="orline"><span>OR SELECT RECENT DRAW</span></div>
+<div class="recenthead"><div><b>Recent Published Draws</b><br><span class="ml muted">(സമീപകാല നറുക്കെടുപ്പുകൾ):</span></div>
+<div class="arrows"><button id="carPrev" aria-label="Previous draws">‹</button><button id="carNext" aria-label="Next draws">›</button></div></div>
+<div class="carousel" id="recentCarousel"></div>
+<p class="center"><button class="btn blue bigsearch" id="searchBtn">🔍 Search</button></p>
+</div>
+<div id="batchPane" hidden>
+<label class="flabel" for="batchInput">Batch Tickets <span class="ml">(ഒന്നിലധികം നമ്പറുകൾ)</span></label>
+<textarea id="batchInput" rows="6" placeholder="One ticket per line, e.g.&#10;SM 307296&#10;MJ 136429&#10;7296"></textarea>
+<p class="muted small">Each number is checked in the selected draw above, or all draws if date is cleared.</p>
+<p class="center"><button class="btn blue bigsearch" id="batchBtn">🔍 Check All Tickets</button></p>
+</div>
+<div class="msg" id="checkMsg"></div>
+<div id="searchResults"></div>
+</section>
 </main>
 <footer>Disclaimer: This is not the official Kerala State Lotteries website and we are not affiliated with the Kerala State Lottery Department.
 Results are for information only — always verify with the official Gazette / result before claiming. Kerala lottery tickets are sold only as paper tickets through authorised agents; there is no online sale.</footer>

@@ -138,23 +138,107 @@ async function resultPage(){
 }
 async function searchPage(){
   const manifest=await getJSON("result_manifest.json").catch(()=>[]);
-  $("#recentGrid").innerHTML=manifest.slice(0,6).map((m,i)=>drawCard(m,i===0)).join("");
-  const run=async()=>{
-    const q=$("#ticketInput").value.toUpperCase().replace(/[^A-Z0-9]/g,""),m=$("#checkMsg");
-    if(!/^([A-Z]{2}\d{6}|\d{6}|\d{4})$/.test(q)){m.className="msg lose";m.textContent="Enter last 4 digits, 6 digits, or full ticket.";return;}
-    m.className="msg win";m.textContent="Searching all draws…";
-    const bundle=await loadBundle();
+  const bundle=await loadBundle().catch(()=>null);
+  let selected=manifest[0]||null; // default latest draw
+  const dateIn=$("#drawDate"),dateLabel=$("#dateLabel"),hint=$("#dateHint");
+  const niceDate=d=>{if(!d)return"All Draws";const dt=new Date(d+"T00:00:00");return dt.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});};
+  function syncDate(){
+    if(selected){dateIn.value=selected.date;dateLabel.textContent=niceDate(selected.date);
+      hint.innerHTML=`Checking <b>${nameOf(selected.code)} ${selected.code}-${selected.draw_number}</b> (${fmtDate(selected.date)}). Clear ✕ for <b>All Draws</b>.`;}
+    else{dateIn.value="";dateLabel.textContent="All Draws";
+      hint.innerHTML="Searching <b>All Draws</b> (newest first). Pick a date or recent draw to check one draw.";}
+    $$("#recentCarousel .rcard").forEach(c=>c.classList.toggle("sel",!!selected&&c.dataset.file===selected.filename));
+  }
+  // recent carousel
+  $("#recentCarousel").innerHTML=manifest.slice(0,14).map((m,i)=>
+    `<button class="rcard${i===0?" first":""}" data-file="${m.filename}">
+      <span class="rname">${nameOf(m.code)}</span><span class="rcode">${m.code}</span>
+      <span class="rdate">${fmtDate(m.date)}</span><span class="rnum">${m.code}-${m.draw_number}</span></button>`).join("");
+  $("#recentCarousel").addEventListener("click",e=>{const c=e.target.closest(".rcard");if(!c)return;
+    selected=manifest.find(m=>m.filename===c.dataset.file)||null;syncDate();});
+  const car=$("#recentCarousel");
+  $("#carPrev").addEventListener("click",()=>car.scrollBy({left:-240,behavior:"smooth"}));
+  $("#carNext").addEventListener("click",()=>car.scrollBy({left:240,behavior:"smooth"}));
+  dateIn.addEventListener("change",()=>{
+    if(!dateIn.value){selected=null;}
+    else{selected=manifest.find(m=>m.date===dateIn.value)||null;
+      if(!selected)hint.innerHTML=`No saved draw on ${niceDate(dateIn.value)}. Searching <b>All Draws</b>.`;}
+    syncDate();});
+  $("#clearDate").addEventListener("click",()=>{selected=null;syncDate();});
+  syncDate();
+  // tabs
+  const setTab=batch=>{$("#tabSingle").classList.toggle("on",!batch);$("#tabBatch").classList.toggle("on",batch);
+    $("#singlePane").hidden=batch;$("#batchPane").hidden=!batch;};
+  $("#tabSingle").addEventListener("click",()=>setTab(false));
+  $("#tabBatch").addEventListener("click",()=>setTab(true));
+  // camera -> existing barcode scanner
+  $("#scanBtn").addEventListener("click",()=>{const c=$("#camBtn");if(c)c.click();});
+  // favourites
+  const favKey="favTickets";
+  const getFavs=()=>{try{return JSON.parse(localStorage.getItem(favKey)||"[]");}catch(e){return[];}};
+  function renderFavs(){const f=getFavs();
+    $("#favRow").innerHTML=f.length?`<span class="muted small">★ Favourites:</span> `+f.map(x=>`<button class="favchip" data-fav="${x}">${x}</button>`).join(" "):"";
+    $("#favBtn").textContent=f.includes($("#ticketInput").value.trim().toUpperCase())?"★":"☆";
+    $("#favBtn").classList.toggle("on",f.includes($("#ticketInput").value.trim().toUpperCase()));}
+  $("#favRow").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b){$("#ticketInput").value=b.dataset.fav;renderFavs();}});
+  $("#favBtn").addEventListener("click",()=>{const v=$("#ticketInput").value.trim().toUpperCase();if(!v)return;
+    let f=getFavs();f=f.includes(v)?f.filter(x=>x!==v):[v,...f].slice(0,8);
+    localStorage.setItem(favKey,JSON.stringify(f));renderFavs();});
+  $("#ticketInput").addEventListener("input",renderFavs);renderFavs();
+  // voice input
+  $("#micBtn").addEventListener("click",()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#checkMsg");
+    if(!SR){m.className="msg lose";m.textContent="Voice input is not supported in this browser. Please type the number.";return;}
+    const rec=new SR();rec.lang="en-IN";rec.interimResults=false;
+    $("#micBtn").classList.add("listening");m.className="msg win";m.textContent="🎤 Listening… say your ticket number";
+    rec.onresult=e=>{const t=e.results[0][0].transcript.toUpperCase();
+      const num=t.replace(/[^A-Z0-9]/g,"");$("#ticketInput").value=num.slice(0,8);renderFavs();};
+    rec.onerror=()=>{m.className="msg lose";m.textContent="Could not hear. Please try again or type the number.";};
+    rec.onend=()=>$("#micBtn").classList.remove("listening");
+    try{rec.start();}catch(e){$("#micBtn").classList.remove("listening");}
+  });
+  // checking
+  function checkOne(q){
+    if(!bundle)return{error:"Data not loaded. Refresh."};
+    if(selected){const d=bundle.draws[selected.filename];
+      if(!d)return{error:"Selected draw data missing."};
+      const r=checkTicket(d,q);return{...r,draw:selected};}
     const order={};manifest.forEach((mm,i)=>order[mm.filename]=i);
     const hits=[];
     for(const fn of Object.keys(bundle.draws).sort((a,b)=>(order[a]??9999)-(order[b]??9999))){
       const r=checkTicket(bundle.draws[fn],q);
-      if(r.ok&&r.win)hits.push([fn,r]);
-      if(hits.length>=40)break;
-    }
-    if(!hits.length){m.className="msg lose";m.textContent="😔 No winning match found in saved draws.";return;}
-    m.className="msg win";m.innerHTML="🎉 Found "+hits.length+" match(es):<br>"+hits.slice(0,30).map(h=>`<a href="result.html?file=${encodeURIComponent(h[0])}">${h[0].replace(".json","")}</a> – ${h[1].label} (${fmtAmt(h[1].amount)})`).join("<br>");};
-  $("#searchBtn").addEventListener("click",run);
-  $("#ticketInput").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+      if(r.ok&&r.win)hits.push({fn,r,meta:manifest.find(m=>m.filename===fn)});
+      if(hits.length>=40)break;}
+    return{hits};
+  }
+  function resultHTML(q,res){
+    if(res.error)return`<div class="rescard lose"><b>${q}</b><br>${res.error}</div>`;
+    if(res.draw){const d=res.draw;
+      if(!res.ok)return`<div class="rescard lose"><b>${q}</b><br>${res.error}</div>`;
+      return res.win
+        ?`<div class="rescard win"><div class="restitle">🎉 Congratulations! Winning Ticket</div><b>${q}</b> won <b>${res.label} (${fmtAmt(res.amount)})</b><br>${nameOf(d.code)} ${d.code}-${d.draw_number} • ${fmtDate(d.date)}<br><a href="result.html?file=${encodeURIComponent(d.filename)}">View Full Result</a></div>`
+        :`<div class="rescard lose"><div class="restitle">😔 Not a Winning Ticket</div><b>${q}</b> did not win in ${nameOf(d.code)} ${d.code}-${d.draw_number} (${fmtDate(d.date)}).</div>`;}
+    if(!res.hits||!res.hits.length)return`<div class="rescard lose"><div class="restitle">😔 No Winning Match</div><b>${q}</b> — no win found in saved draws.</div>`;
+    return`<div class="rescard win"><div class="restitle">🎉 ${res.hits.length} Winning Match(es) for ${q}</div>`+
+      res.hits.slice(0,30).map(h=>`<div class="hitrow"><a href="result.html?file=${encodeURIComponent(h.fn)}">${h.meta?nameOf(h.meta.code)+" "+h.meta.code+"-"+h.meta.draw_number:h.fn.replace(".json","")}</a> <span class="muted">${h.meta?fmtDate(h.meta.date):""}</span><br><b>${h.r.label} (${fmtAmt(h.r.amount)})</b></div>`).join("")+"</div>";
+  }
+  const valid=q=>/^([A-Z]{2}\d{6}|\d{6}|\d{4})$/.test(q);
+  function runSingle(){
+    const raw=$("#ticketInput").value,q=raw.toUpperCase().replace(/[^A-Z0-9]/g,""),m=$("#checkMsg");
+    if(!valid(q)){m.className="msg lose";m.textContent="Enter last 4 digits, 6 digits, or full ticket like MJ 136429.";$("#searchResults").innerHTML="";return;}
+    m.className="";m.textContent="";$("#searchResults").innerHTML=resultHTML(q,checkOne(q));
+  }
+  function runBatch(){
+    const lines=$("#batchInput").value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).slice(0,50);
+    const m=$("#checkMsg");
+    if(!lines.length){m.className="msg lose";m.textContent="Enter at least one ticket number, one per line.";return;}
+    m.className="";m.textContent="";
+    $("#searchResults").innerHTML=lines.map(line=>{const q=line.toUpperCase().replace(/[^A-Z0-9]/g,"");
+      return valid(q)?resultHTML(q,checkOne(q)):`<div class="rescard lose"><b>${line}</b><br>Invalid number. Use 4 digits, 6 digits, or full ticket.</div>`;}).join("");
+  }
+  $("#searchBtn").addEventListener("click",runSingle);
+  $("#batchBtn").addEventListener("click",runBatch);
+  $("#ticketInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSingle();});
 }
 async function downloadsPage(){
   const list=await getJSON("pdf_data.json").catch(()=>[]);
