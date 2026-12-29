@@ -325,7 +325,7 @@ function chromeInit(){
   const wrap=document.createElement("div");
   wrap.innerHTML=`
   <div class="scrim" id="scrim"></div>
-  <aside class="drawer" id="drawer"><button class="x" id="drawerX" style="float:right;background:var(--chip);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer">✕</button>
+  <aside class="drawer" id="drawer"><button class="x drawerx" id="drawerX">✕</button>
   <h2>${icon("ticket","hic")}Menu</h2>
   <a href="index.html">${icon("home")} Home <span>›</span></a>
   <a href="live.html"><span class="livedot"></span> Live Draw <span>›</span></a>
@@ -363,7 +363,7 @@ function chromeInit(){
   <input type="text" id="scanNum" placeholder="SM 307296 / 307296 / 7296" maxlength="10">
   <p class="center"><button class="btn blue" id="scanCheck">Check in Latest Draw</button></p>
   <div class="msg" id="scanMsg"></div>
-  <p style="color:#94a3b8">Photo/video stays on your phone — nothing is uploaded.</p></div>
+  <p class="scanmuted">Photo/video stays on your phone — nothing is uploaded.</p></div>
   </div></div>
   <div class="modalwrap" id="installModal"><div class="modal"><button class="x" data-close>✕</button>
   <h2>${icon("phone","hic")}Download App</h2><div id="installBody"></div></div></div>`;

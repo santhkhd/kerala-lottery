@@ -335,3 +335,50 @@ body{padding-bottom:76px}
 [data-theme=dark] .rescard.lose{background:#2e0a0a;color:#fca5a5}
 .restitle{font-weight:900;font-size:18px;margin-bottom:6px}
 .hitrow{padding:8px 0;border-top:1px solid #22c55e55;text-align:left}
+
+/* ===== Uniform design system (all pages, 30 Dec audit) ===== */
+:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;--radius:20px;--radius-s:14px;--pad:18px 16px;--gap:14px;--head:#082f49;--head2:#0369a1;--accent:#0c4a6e;--shadow:0 6px 22px #0f20441a;--border:#d7e2f2}
+[data-theme=dark]{--border:#26365c;--shadow:0 6px 22px #0007}
+body{font-family:var(--font);font-size:16px;line-height:1.5;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font-family:var(--font)}
+h1,h2,h3{color:var(--text);font-family:var(--font)}
+h2{font-size:19px;font-weight:900;letter-spacing:-.2px;margin:2px 0 14px;display:flex;align-items:center;gap:0}
+h2.center{justify-content:center;text-align:center}
+h3{font-size:16px;font-weight:900}
+.luckyh{color:var(--text);font-size:19px;margin:20px 0 10px}
+[data-theme=dark] .luckyh{color:var(--text)}
+main{max-width:620px;margin:0 auto;padding:12px 12px 24px}
+.card,.searchcard,.prize,.pdfcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--pad);margin:0 0 var(--gap);box-shadow:var(--shadow)}
+.hero{border-radius:var(--radius);margin-bottom:var(--gap)}
+.btn{font-family:var(--font);font-size:15px;font-weight:900;min-height:48px;padding:12px 20px;border-radius:999px}
+.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}
+.chip,.tierchips span,.favchip,.luckychips span{font-family:var(--font);border-radius:999px}
+.chip{font-size:14px;font-weight:800;padding:9px 16px}
+input[type=text],input[type=date],textarea,#batchInput{font-family:var(--font);border-radius:var(--radius-s)}
+.flabel{font-size:16px}
+.muted,footer,details p{color:var(--muted);font-size:14px;line-height:1.55}
+footer{font-size:13px}
+.fact,.drawcard,.rcard,.luckymode,.luckynote,.luckydashed,.rescard,.bubble{border-radius:var(--radius-s)}
+.fact{background:var(--chip);border:1px solid var(--border)}
+.drawcard{border-radius:18px;box-shadow:var(--shadow)}
+.luckymode{border-radius:18px;box-shadow:var(--shadow);font-size:15px}
+.segtab{font-size:15px}
+.segtab.on{background:linear-gradient(145deg,var(--head2),var(--head))}
+.rcard.first,.rcard.sel{background:linear-gradient(150deg,var(--head2),var(--head))}
+.drawerx{float:right;background:var(--chip);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
+.scanmuted{color:#94a3b8}
+/* Live player (moved from live.html inline style) */
+.videowrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden;margin:0 0 var(--gap);box-shadow:var(--shadow)}
+.videowrap iframe,.videowrap video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.videowrap video{object-fit:contain}
+.chbtn{width:100%;text-align:left;cursor:pointer;color:inherit;background:var(--card)}
+.chbtn.active{outline:2px solid var(--red)}
+.playoverlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--head),#071633);color:#fff;border:0;width:100%;cursor:pointer}
+.playoverlay .bigplay{width:84px;height:84px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px #0008}
+.playoverlay b{font-size:20px}.playoverlay span{opacity:.85}
+.spin{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#0009;color:#fff;pointer-events:none}
+.spin .ring{width:46px;height:46px;border:5px solid #ffffff4d;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fallback{display:none;text-align:center;padding:4px 8px 10px;font-size:13px;color:var(--muted)}
+.fallback.show{display:block}
+.fallback button{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;text-decoration:underline;padding:2px}
