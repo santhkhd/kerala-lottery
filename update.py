@@ -155,6 +155,56 @@ def is_bumper(data):
         return False
 
 
+def normalize_prize_amounts(data):
+    """Weekly draws always use the standard prize amounts.
+
+    Sources sometimes publish wrong amounts (e.g. DL-84 on 2026-12-30
+    came from the API with 2nd Prize Rs.25,00,000 and consolation
+    Rs.8,000; correct is Rs.30,00,000 / Rs.5,000). For non-bumper
+    draws override every known tier amount with prize_amounts.
+    Bumper draws keep source amounts (they vary). Winner numbers are
+    never touched. Returns True if any amount changed."""
+    if not data or is_bumper(data):
+        return False
+    # Bundle entries carry draw_code instead of lottery_code.
+    code = str(data.get("lottery_code") or
+               str(data.get("draw_code") or "").split("-")[0]).upper()
+    if code in BUMPER_CODES:
+        return False
+    changed = False
+    for tier, amount in prize_amounts.items():
+        prize = (data.get("prizes") or {}).get(tier)
+        if isinstance(prize, dict) and prize.get("amount") != amount:
+            prize["amount"] = amount
+            changed = True
+    return changed
+
+
+def correct_recent_bundle_amounts(dates):
+    """Fix wrong weekly amounts already saved for the given dates.
+
+    Runs at the start of every update so an existing complete draw
+    (which the rest of main() may skip as already saved, or refuse to
+    overwrite with a partial) still gets its amounts corrected on
+    re-run. Amounts only; numbers untouched. Only the given recent
+    dates are touched, never the whole history."""
+    if not os.path.exists("data_bundle.json"):
+        return
+    try:
+        bundle = json.load(open("data_bundle.json", encoding="utf-8"))
+    except Exception as e:
+        log.warning("Amount correction: could not read bundle: %s", e)
+        return
+    changed = []
+    for filename, draw in (bundle.get("draws") or {}).items():
+        if draw.get("draw_date") in dates and normalize_prize_amounts(draw):
+            changed.append(filename)
+    if changed:
+        with open("data_bundle.json", "w", encoding="utf-8") as f:
+            json.dump(bundle, f, separators=(",", ":"), ensure_ascii=False)
+        log.info("Corrected weekly prize amounts in %s", changed)
+
+
 def _cleaned_winners(data, tier):
     winners = ((data.get("prizes") or {}).get(tier) or {}).get("winners") or []
     return [re.sub(r"\(.*?\)", "", str(w)).strip().upper() for w in winners if str(w).strip()]
@@ -307,7 +357,8 @@ def build_partial(candidates, today):
         sig, reps = chosen
         src = reps[0][1]
         prizes[tier] = {"amount": (src["prizes"][tier].get("amount")
-                                   or (0 if is_bumper(src) else prize_amounts.get(tier, 0))),
+                                   if is_bumper(src) or tier not in prize_amounts
+                                   else prize_amounts[tier]),
                         "label": src["prizes"][tier].get("label") or standard_labels.get(tier, tier.replace("_", " ").title()),
                         "winners": tier_winners(src, tier)}
         confirmed_by[tier] = [n for n, _ in reps]
@@ -479,8 +530,9 @@ def parse_api_data(data):
             else [val] if val else []
         )
 
-        # Amount from the source whenever it gives one (bumper amounts
-        # differ); weekly standard amounts are only a fallback.
+        # Amount from the source for now; normalize_prize_amounts()
+        # below forces standard amounts for weekly draws and keeps
+        # source amounts only for bumper draws.
         amt_val = std_amounts.get(api_key, 0)
         if isinstance(val, dict) and val.get("amount"):
             try:
@@ -508,7 +560,7 @@ def parse_api_data(data):
             "winners": winners
         }
 
-    return {
+    result = {
         "lottery_name": draw_name,
         "draw_number": draw_number,
         "lottery_code": lottery_code,
@@ -516,6 +568,8 @@ def parse_api_data(data):
         "prizes": final_prizes,
         "source": "API"
     }
+    normalize_prize_amounts(result)
+    return result
 
 # ==========================================
 # WEB FALLBACK
@@ -686,7 +740,7 @@ def fetch_web_data():
         if not prizes:
             return None
 
-        return {
+        result = {
             "lottery_name": draw_name,
             "draw_number": draw_number,
             "lottery_code": lottery_code,
@@ -694,6 +748,8 @@ def fetch_web_data():
             "prizes": prizes,
             "source": "WEB"
         }
+        normalize_prize_amounts(result)
+        return result
 
     except Exception as e:
         print(f"Fallback Error: {e}")
@@ -804,9 +860,11 @@ def parse_result_page(html_text, url):
         page_text)
     lottery_name = (bumper_m.group(0) if bumper_m
                     else names.get(code_m.group(1), "KERALA LOTTERY"))
-    return {"lottery_name": lottery_name,
-            "draw_number": code_m.group(2), "lottery_code": code_m.group(1),
-            "draw_date": draw_date, "prizes": prizes, "source": url}
+    result = {"lottery_name": lottery_name,
+              "draw_number": code_m.group(2), "lottery_code": code_m.group(1),
+              "draw_date": draw_date, "prizes": prizes, "source": url}
+    normalize_prize_amounts(result)
+    return result
 
 
 def fetch_web_source(name, home_url, today, accept_dates=None):
@@ -905,6 +963,11 @@ def save_data(data):
     }
     if data.get("confirmed_by"):
         output["confirmed_by"] = data["confirmed_by"]
+    # Weekly amounts are always the standard ones, whatever the
+    # source said; bumper amounts stay as published by the source.
+    output["lottery_code"] = data.get("lottery_code")
+    normalize_prize_amounts(output)
+    del output["lottery_code"]
 
     filename = (
         f"{data['lottery_code']}-"
@@ -931,6 +994,9 @@ def save_data(data):
                 output["prizes"][tier] = prize
         output["available_tiers"] = ([t for t in TIER_ORDER if t in output["prizes"]]
                                       + sorted(set(output["prizes"]) - set(TIER_ORDER)))
+        output["lottery_code"] = data.get("lottery_code")
+        normalize_prize_amounts(output)
+        del output["lottery_code"]
     bundle.setdefault("draws", {})[filename] = output
     latest_fn = bundle.get("latest")
     latest_date = (bundle["draws"].get(latest_fn) or {}).get("draw_date", "")
@@ -968,6 +1034,9 @@ def main():
     # have been postponed to today or published late); today's draw
     # always takes preference when both appear.
     accept_dates = {today, yesterday}
+    # Even if today's/yesterday's draw is already saved complete and
+    # gets skipped below, wrong weekly amounts in it are corrected.
+    correct_recent_bundle_amounts(accept_dates)
 
     # Collect every source once: API, optional fallback API, web sites.
     # Complete results keep the old strict rules; if no complete result

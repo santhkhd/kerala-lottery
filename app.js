@@ -38,8 +38,11 @@ function tierLabel(data,t){
 }
 function tierAmount(data,t){
   const p=(data&&data.prizes&&data.prizes[t])||{};
-  if(p.amount)return p.amount;
-  return isBumperDraw(data)?0:(TIER_AMOUNTS[t]||0);
+  // Weekly draws always show the standard amounts (sources sometimes
+  // publish wrong ones, e.g. 2nd Prize Rs.25,00,000 instead of
+  // Rs.30,00,000); bumper draws keep their source amounts.
+  if(!isBumperDraw(data)&&TIER_AMOUNTS[t])return TIER_AMOUNTS[t];
+  return p.amount||0;
 }
 function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;const v=(I18N[lang]&&I18N[lang][k])||I18N.en[k];if(v)e.textContent=v;});document.documentElement.lang=lang;const l=$("#langBtn");if(l)l.innerHTML=icon("globe")+" "+(LANGS.find(x=>x[0]===lang)||LANGS[0])[1]+" <span>›</span>";}
 /* Language popup: globe button (and drawer language row) opens a small
