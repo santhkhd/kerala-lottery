@@ -327,17 +327,71 @@ async function searchPage(){
     let f=getFavs();f=f.includes(v)?f.filter(x=>x!==v):[v,...f].slice(0,8);
     localStorage.setItem(favKey,JSON.stringify(f));renderFavs();});
   $("#ticketInput").addEventListener("input",renderFavs);renderFavs();
-  // voice input
-  $("#micBtn").addEventListener("click",()=>{
+  // voice input (mic) — robust: spoken digit-words, clear error reasons,
+  // mic-permission request first, auto-search when a number is heard
+  function spokenToTicket(text){
+    const digitWords={zero:"0",oh:"0",o:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",
+      "പൂജ്യം":"0","ഒന്ന്":"1","രണ്ട്":"2","മൂന്ന്":"3","നാല്":"4","അഞ്ച്":"5","ആറ്":"6","ഏഴ്":"7","എട്ട്":"8","ഒമ്പത്":"9"};
+    const letterWords={ay:"A",bee:"B",see:"C",dee:"D",ee:"E",ef:"F",gee:"G",aitch:"H",eye:"I",jay:"J",kay:"K",el:"L",em:"M",en:"N",pee:"P",queue:"Q",ar:"R",ess:"S",tee:"T",you:"U",vee:"V",doubleyou:"W",ex:"X",why:"Y",zee:"Z",zed:"Z"};
+    let out="";
+    for(const raw of String(text).toLowerCase().replace(/[-,]/g," ").split(/\s+/)){
+      if(!raw)continue;
+      if(digitWords[raw]!==undefined){out+=digitWords[raw];continue;}
+      if(letterWords[raw]){out+=letterWords[raw];continue;}
+      out+=raw.replace(/[^a-z0-9]/g,"").toUpperCase();
+    }
+    return out.slice(0,8);
+  }
+  $("#micBtn").addEventListener("click",async()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#checkMsg");
-    if(!SR){m.className="msg lose";m.textContent="Voice input is not supported in this browser. Please type the number.";return;}
-    const rec=new SR();rec.lang="en-IN";rec.interimResults=false;
-    $("#micBtn").classList.add("listening");m.className="msg win";m.innerHTML=icon("mic","msgic")+" Listening… say your ticket number";
-    rec.onresult=e=>{const t=e.results[0][0].transcript.toUpperCase();
-      const num=t.replace(/[^A-Z0-9]/g,"");$("#ticketInput").value=num.slice(0,8);renderFavs();};
-    rec.onerror=()=>{m.className="msg lose";m.textContent="Could not hear. Please try again or type the number.";};
-    rec.onend=()=>$("#micBtn").classList.remove("listening");
-    try{rec.start();}catch(e){$("#micBtn").classList.remove("listening");}
+    if(!SR){m.className="msg lose";
+      m.textContent="Voice input ഈ browser-ൽ support ഇല്ല. Site Chrome browser-ൽ തുറന്ന് mic ഉപയോഗിക്കുക, അല്ലെങ്കിൽ നമ്പർ type ചെയ്യുക. (Voice input is not supported in this browser — please open the site in Chrome or type the number.)";return;}
+    // Ask for mic permission first so the browser shows its permission prompt
+    try{
+      if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        stream.getTracks().forEach(t=>t.stop());
+      }
+    }catch(e){
+      m.className="msg lose";
+      m.textContent="Mic permission കിട്ടിയില്ല. Browser-ന്റെ site settings-ൽ Microphone Allow ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. (Microphone permission was denied — allow the microphone in browser site settings and try again.)";return;
+    }
+    const rec=new SR();rec.lang="en-IN";rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+    $("#micBtn").classList.add("listening");m.className="msg win";
+    m.innerHTML=icon("mic","msgic")+" Listening… ടിക്കറ്റ് നമ്പർ പറയൂ (say your ticket number, e.g. S M three zero seven two nine six)";
+    let heard="";
+    rec.onresult=e=>{
+      let transcript="";
+      for(const r of e.results)transcript+=r[0].transcript+" ";
+      heard=spokenToTicket(transcript);
+      if(heard)$("#ticketInput").value=heard;
+      renderFavs();
+    };
+    rec.onerror=e=>{
+      const reasons={
+        "not-allowed":"Mic permission കിട്ടിയില്ല. Browser site settings-ൽ Microphone Allow ചെയ്യുക.",
+        "service-not-allowed":"Voice service ഈ browser-ൽ അനുവദിച്ചിട്ടില്ല. Site Chrome-ൽ തുറക്കുക.",
+        "audio-capture":"Mic കണ്ടെത്താനായില്ല. Phone mic മറ്റൊരു app ഉപയോഗിക്കുന്നുണ്ടോ എന്ന് നോക്കുക.",
+        "network":"Voice recognition-ന് internet വേണം. Connection പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+        "no-speech":"ശബ്ദം കേട്ടില്ല. Mic-ന് അടുത്ത് നിന്ന് നമ്പർ വീണ്ടും പറയുക.",
+        "aborted":"Voice input നിർത്തി. വീണ്ടും mic തൊടുക."
+      };
+      m.className="msg lose";
+      m.textContent=(reasons[e.error]||"Could not hear. Please try again or type the number.")+" ("+(e.error||"error")+")";
+    };
+    rec.onend=()=>{
+      $("#micBtn").classList.remove("listening");
+      if(heard&&heard.replace(/[^0-9]/g,"").length>=4){
+        m.className="msg win";m.textContent="കേട്ട നമ്പർ: "+heard+" — Search ചെയ്യുന്നു…";
+        const b=$("#searchBtn");if(b)b.click();
+      }else if(heard){
+        m.className="msg lose";m.textContent="കേട്ടത്: "+heard+" — മുഴുവൻ നമ്പർ കിട്ടിയില്ല, വീണ്ടും പറയുക അല്ലെങ്കിൽ type ചെയ്യുക.";
+      }
+    };
+    try{rec.start();}catch(e){
+      $("#micBtn").classList.remove("listening");m.className="msg lose";
+      m.textContent="Mic തുടങ്ങാനായില്ല. ഒരു നിമിഷം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക. (Could not start the microphone — try again.)";
+    }
   });
   // checking
   function checkOne(q){
