@@ -4,7 +4,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0b0033;font-family:"Noto Sans Malayalam","Noto Sans",sans-serif;overflow:hidden}
-#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px;margin:0 auto;overflow:hidden;
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px;margin:0;overflow:hidden;
  background:linear-gradient(120deg,#1a2fb8 0%,#5b1bb8 45%,#b81b8f 100%);color:#fff;
  border:10px solid #f5c542}
 #stage:before,#stage:after{content:"";position:absolute;border:6px solid rgba(255,255,255,.14);border-radius:50%}
@@ -194,13 +194,9 @@ async function load(){
  }catch(e){render();}
 }
 load();setInterval(load,30000);
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
- document.getElementById("stage").style.transform=`scale(${s})`;
- document.getElementById("stage").style.transformOrigin="top center";}
-addEventListener("resize",fit);fit();
-</script>
-<script>
-function fitStage(){var st=document.getElementById('stage');var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.left=((innerWidth-1920*k)/2)+'px';st.style.top=((innerHeight-1080*k)/2)+'px';}
-addEventListener('resize',fitStage);addEventListener('orientationchange',function(){setTimeout(fitStage,300)});fitStage();
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById("stage");
+ st.style.transform=`scale(${s})`;st.style.transformOrigin="0 0";
+ st.style.left=((innerWidth-1920*s)/2)+"px";st.style.top=((innerHeight-1080*s)/2)+"px";}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));fit();
 </script>
 </body></html>
