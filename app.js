@@ -5,14 +5,18 @@ function icon(n,c){return `<svg class="svgic ${c||''}" viewBox="0 0 24 24" fill=
 
 const NAMES={BT:"Bhagyathara",SS:"Sthree Sakthi",DL:"Dhanalekshmi",KN:"Karunya Plus",SK:"Suvarna Keralam",KR:"Karunya",SM:"Samrudhi",BR:"Bumper",VB:"Vishu Bumper",FF:"Fifty Fifty"};
 const ML={BT:"ഭാഗ്യതാര",SS:"സ്ത്രീശക്തി",DL:"ധനലക്ഷ്മി",KN:"കാരുണ്യ പ്ലസ്",SK:"സുവർണ കേരളം",KR:"കാരുണ്യ",SM:"സമൃദ്ധി",BR:"ബമ്പർ",VB:"വിഷു ബമ്പർ",FF:"ഫിഫ്റ്റി ഫിഫ്റ്റി"};
+const TA={BT:"பாக்கியதாரா",SS:"ஸ்திரீ சக்தி",DL:"தனலட்சுமி",KN:"கருண்யா பிளஸ்",SK:"சுவர்ண கேரளம்",KR:"கருண்யா",SM:"சம்ருத்தி",BR:"பம்பர்",VB:"விஷு பம்பர்",FF:"ஃபிஃப்டி ஃபிஃப்டி"};
 const BUMPER=new Set(["BR","VB","MC","MY","RK"]);
 const WEEK=[["SM","Sunday"],["BT","Monday"],["SS","Tuesday"],["DL","Wednesday"],["KN","Thursday"],["SK","Friday"],["KR","Saturday"]];
 const I18N={en:{results:"Results",live:"Live",search:"Search",downloads:"Download",view:"View Full Result",check:"Check Ticket",recent:"Recent Results",schedule:"Weekly Schedule",claim:"How to Claim Prize",faq:"FAQ",upcoming:"Next Draw",watchlive:"Watch Live Draw Status",countdown:"Draw starts in"},
-ml:{results:"ഫലങ്ങൾ",live:"ലൈവ്",search:"തിരയുക",downloads:"ഡൗൺലോഡ്",view:"പൂർണ്ണ ഫലം കാണുക",check:"ടിക്കറ്റ് പരിശോധിക്കുക",recent:"സമീപകാല ഫലങ്ങൾ",schedule:"ആഴ്ച ഷെഡ്യൂൾ",claim:"സമ്മാനം എങ്ങനെ ക്ലെയിം ചെയ്യാം",faq:"ചോദ്യങ്ങൾ",upcoming:"അടുത്ത നറുക്കെടുപ്പ്",watchlive:"ലൈവ് നറുക്കെടുപ്പ് കാണുക",countdown:"നറുക്കെടുപ്പിന് ബാക്കി"}};
-let lang=(typeof localStorage!=="undefined"&&localStorage.getItem("lang"))||"en";
+ml:{results:"ഫലങ്ങൾ",live:"ലൈവ്",search:"തിരയുക",downloads:"ഡൗൺലോഡ്",view:"പൂർണ്ണ ഫലം കാണുക",check:"ടിക്കറ്റ് പരിശോധിക്കുക",recent:"സമീപകാല ഫലങ്ങൾ",schedule:"ആഴ്ച ഷെഡ്യൂൾ",claim:"സമ്മാനം എങ്ങനെ ക്ലെയിം ചെയ്യാം",faq:"ചോദ്യങ്ങൾ",upcoming:"അടുത്ത നറുക്കെടുപ്പ്",watchlive:"ലൈവ് നറുക്കെടുപ്പ് കാണുക",countdown:"നറുക്കെടുപ്പിന് ബാക്കി"},
+ta:{results:"முடிவுகள்",live:"நேரலை",search:"தேடு",downloads:"பதிவிறக்கம்",view:"முழு முடிவைக் காண்க",check:"டிக்கெட்டைச் சரிபார்க்கவும்",recent:"சமீபத்திய முடிவுகள்",schedule:"வார அட்டவணை",claim:"பரிசை எப்படிப் பெறுவது",faq:"கேள்விகள்",upcoming:"அடுத்த குலுக்கல்",watchlive:"நேரலை குலுக்கலைக் காண்க",countdown:"குலுக்கல் தொடங்க இன்னும்"}};
+const LANGS=[["en","English"],["ml","മലയാളം"],["ta","தமிழ்"]];
+let lang="ml";try{const _sl=localStorage.getItem("lang");if(["en","ml","ta"].includes(_sl))lang=_sl;}catch(e){}
 function titleCase(t){return String(t||"").toLowerCase().replace(/\b\w/g,ch=>ch.toUpperCase());}
 function nameOf(c,data){
   if(lang==="ml"&&ML[c])return ML[c];
+  if(lang==="ta"&&TA[c])return TA[c];
   const src=data&&data.lottery_name;
   if(src&&(/BUMPER/i.test(src)||!NAMES[c]))return titleCase(src);
   return NAMES[c]||(src?titleCase(src):c);
@@ -37,7 +41,30 @@ function tierAmount(data,t){
   if(p.amount)return p.amount;
   return isBumperDraw(data)?0:(TIER_AMOUNTS[t]||0);
 }
-function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(I18N[lang][k])e.textContent=I18N[lang][k];});document.documentElement.lang=lang==="ml"?"ml":"en";const l=$("#langBtn");if(l)l.innerHTML=(icon("globe")+(lang==="ml"?" English":" മലയാളം"))+" <span>›</span>";}
+function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;const v=(I18N[lang]&&I18N[lang][k])||I18N.en[k];if(v)e.textContent=v;});document.documentElement.lang=lang;const l=$("#langBtn");if(l)l.innerHTML=icon("globe")+" "+(LANGS.find(x=>x[0]===lang)||LANGS[0])[1]+" <span>›</span>";}
+/* Language popup: globe button (and drawer language row) opens a small
+   menu with English / Malayalam / Tamil. Default language is English;
+   a saved choice is remembered. */
+function closeLangPopup(){const p=$("#langPopup");if(p)p.remove();document.removeEventListener("click",langPopupOutside,true);document.removeEventListener("keydown",langPopupKey);}
+function langPopupOutside(e){const p=$("#langPopup");if(p&&!p.contains(e.target))closeLangPopup();}
+function langPopupKey(e){if(e.key==="Escape")closeLangPopup();}
+function openLangPopup(anchor){
+  if($("#langPopup")){closeLangPopup();return;}
+  const p=document.createElement("div");p.id="langPopup";p.className="langpopup";p.setAttribute("role","menu");
+  p.innerHTML=LANGS.map(([code,label])=>`<button type="button" class="langopt${code===lang?" on":""}" data-setlang="${code}" role="menuitemradio" aria-checked="${code===lang}"><span>${label}</span>${code===lang?icon("check","msgic"):""}</button>`).join("");
+  document.body.appendChild(p);
+  const r=anchor?anchor.getBoundingClientRect():{right:innerWidth-12,bottom:70};
+  p.style.top=Math.min(r.bottom+8,innerHeight-p.offsetHeight-12)+"px";
+  p.style.left=Math.max(12,Math.min(r.right-p.offsetWidth,innerWidth-p.offsetWidth-12))+"px";
+  p.addEventListener("click",e=>{
+    const b=e.target.closest("[data-setlang]");if(!b)return;
+    const code=b.dataset.setlang;closeLangPopup();
+    if(code===lang)return;
+    lang=code;try{localStorage.setItem("lang",lang);}catch(err){}
+    location.reload();
+  });
+  setTimeout(()=>{document.addEventListener("click",langPopupOutside,true);document.addEventListener("keydown",langPopupKey);},0);
+}
 function fmtAmt(n){return "₹"+Number(n||0).toLocaleString("en-IN")+"/-";}
 function fmtDate(d){if(!d)return"";const[y,m,dd]=d.split("-");return `${dd}/${m}/${y}`;}
 function clean(w){return String(w).replace(/\(.*?\)/g,"").trim().toUpperCase();}
@@ -108,12 +135,12 @@ function headerInit(){
   if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";
   if(t)t.innerHTML=(document.documentElement.dataset.theme==="dark"?icon("sun")+" Light Mode":icon("moon")+" Dark Mode")+" <span>›</span>";
   t&&t.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";localStorage.setItem("theme",d?"light":"dark");t.innerHTML=(d?icon("moon")+" Dark Mode":icon("sun")+" Light Mode")+" <span>›</span>";});
-  l&&l.addEventListener("click",()=>{lang=lang==="en"?"ml":"en";localStorage.setItem("lang",lang);location.reload();});
+  l&&l.addEventListener("click",()=>openLangPopup(l));
   const now=istNow(),tl=$("#todayLine");
-  if(tl)tl.textContent=now.toLocaleDateString(lang==="ml"?"ml-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  if(tl)tl.textContent=now.toLocaleDateString(lang==="ml"?"ml-IN":lang==="ta"?"ta-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const tt=$("#themeToggle"),lt=$("#langToggle");
   tt&&tt.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";localStorage.setItem("theme",d?"light":"dark");});
-  lt&&lt.addEventListener("click",()=>{lang=lang==="en"?"ml":"en";localStorage.setItem("lang",lang);location.reload();});
+  lt&&lt.addEventListener("click",()=>openLangPopup(lt));
   const page=document.body.dataset.page;
   $$(".bottomnav a").forEach(a=>{if(a.dataset.nav===page||(page==="result"&&a.dataset.nav==="home"))a.classList.add("on");});
   applyLang();
@@ -218,7 +245,7 @@ async function homePage(){
     order.map(i=>{const[c,d]=WEEK[i];return `<tr${i===n.now.getDay()?' class="today"':""}><td>${d}</td><td><a href="#recent" data-filter="${c}">${nameOf(c)}</a></td><td>${c}</td><td>₹1 Crore</td><td>${i===n.now.getDay()?"● Today":""}</td></tr>`;}).join("");
   let manifest=await getJSON("result_manifest.json");
   const codes=["ALL","BUMPER",...new Set(manifest.map(m=>m.code).filter(c=>!BUMPER.has(c)))];
-  $("#filters").innerHTML=codes.map((c,i)=>`<button class="chip${c==="BUMPER"?" bumperchip":""}${i===0?" on":""}" data-c="${c}">${c==="ALL"?(lang==="ml"?"എല്ലാം":"All Results"):c==="BUMPER"?icon("star")+" Bumper":nameOf(c)}</button>`).join("");
+  $("#filters").innerHTML=codes.map((c,i)=>`<button class="chip${c==="BUMPER"?" bumperchip":""}${i===0?" on":""}" data-c="${c}">${c==="ALL"?(lang==="ml"?"എല്ലാം":lang==="ta"?"எல்லாம்":"All Results"):c==="BUMPER"?icon("star")+" Bumper":nameOf(c)}</button>`).join("");
   let filter="ALL",shown=0;const PAGE=24;
   const filtered=()=>manifest.filter(m=>filter==="ALL"||(filter==="BUMPER"?BUMPER.has(m.code):m.code===filter));
   function render(){const list=filtered();
@@ -356,16 +383,10 @@ async function searchPage(){
     }
     return out.slice(0,8);
   }
-  // voice language: Malayalam by default, English/Tamil selectable, remembered
-  let voiceLang="ml-IN";
-  try{const saved=localStorage.getItem("voiceLang");if(["ml-IN","en-IN","ta-IN"].includes(saved))voiceLang=saved;}catch(e){}
-  const syncVoiceLang=()=>document.querySelectorAll("[data-voicelang]").forEach(b=>b.classList.toggle("on",b.dataset.voicelang===voiceLang));
-  document.querySelectorAll("[data-voicelang]").forEach(b=>b.addEventListener("click",()=>{
-    voiceLang=b.dataset.voicelang;
-    try{localStorage.setItem("voiceLang",voiceLang);}catch(e){}
-    syncVoiceLang();
-  }));
-  syncVoiceLang();
+  // No visible voice-language selector: recognition defaults to Malayalam
+  // (ml-IN); spokenToTicket above still parses English/Malayalam/Tamil
+  // digit-words and letter-words from whatever the recognizer returns.
+  const voiceLang="ml-IN";
   $("#micBtn").addEventListener("click",async()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#checkMsg");
     if(!SR){m.className="msg lose";
@@ -381,9 +402,8 @@ async function searchPage(){
       m.textContent="Mic permission കിട്ടിയില്ല. Browser-ന്റെ site settings-ൽ Microphone Allow ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. (Microphone permission was denied — allow the microphone in browser site settings and try again.)";return;
     }
     const rec=new SR();rec.lang=voiceLang;rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
-    const examples={"ml-IN":"എസ് എം മൂന്ന് പൂജ്യം ഏഴ് രണ്ട് ഒമ്പത് ആറ്","en-IN":"S M three zero seven two nine six","ta-IN":"எஸ் எம் மூன்று பூஜ்ஜியம் ஏழு இரண்டு ஒன்பது ஆறு"};
     $("#micBtn").classList.add("listening");m.className="msg win";
-    m.innerHTML=icon("mic","msgic")+" Listening… ടിക്കറ്റ് നമ്പർ പറയൂ (e.g. "+examples[voiceLang]+")";
+    m.innerHTML=icon("mic","msgic")+" കേൾക്കുന്നു… ടിക്കറ്റ് നമ്പർ പറയൂ (ഉദാ: എസ് എം മൂന്ന് പൂജ്യം ഏഴ് രണ്ട് ഒമ്പത് ആറ്)";
     let heard="";
     rec.onresult=e=>{
       let transcript="";
