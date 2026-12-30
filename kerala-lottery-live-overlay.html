@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8">
+<title>Kerala Lottery Result Daily — Live Overlay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0033;font-family:"Noto Sans Malayalam","Noto Sans",sans-serif;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;margin:0 auto;overflow:hidden;
+ background:linear-gradient(120deg,#1a2fb8 0%,#5b1bb8 45%,#b81b8f 100%);color:#fff;
+ border:10px solid #f5c542}
+#stage:before,#stage:after{content:"";position:absolute;border:6px solid rgba(255,255,255,.14);border-radius:50%}
+#stage:before{width:560px;height:560px;left:-240px;top:-240px}
+#stage:after{width:680px;height:680px;right:-300px;bottom:-340px}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:28px;padding:26px 44px 10px}
+.pill{display:inline-block;margin-bottom:8px;background:#d90429;color:#fff;font-weight:800;font-size:30px;padding:8px 26px;border-radius:999px;white-space:nowrap}
+#lotName{font-size:104px;font-weight:900;color:#ffe600;line-height:1.05;text-shadow:4px 4px 0 rgba(0,0,0,.35);white-space:nowrap}
+#codeBadge{background:#d90429;border:5px solid #f5c542;color:#fff;font-weight:900;font-size:58px;
+ padding:6px 30px;border-radius:20px;white-space:nowrap}
+.headRight{margin-left:auto;text-align:right}
+#clock{font-size:52px;font-weight:900}
+#dateBar{font-size:40px;font-weight:800;color:#ffe600;white-space:nowrap}
+.liveDot{display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff2e2e;margin-right:10px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+#main{position:relative;z-index:2;height:745px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 60px;text-align:center}
+.prizeLabel{font-size:64px;font-weight:900;color:#fff}
+.prizeAmount{font-size:54px;font-weight:900;color:#ffe600;margin:4px 0 26px}
+.bigNum{background:#fff;color:#b3001b;font-weight:900;font-size:250px;line-height:1.12;
+ padding:26px 70px;border-radius:36px;border:8px solid #f5c542;letter-spacing:4px;white-space:nowrap}
+.place{font-size:44px;font-weight:800;margin-top:24px;color:#ffe600}
+.chips{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:1760px}
+.chip{background:#fff;color:#160a5e;font-weight:900;border-radius:18px;border:5px solid #f5c542;padding:12px 26px}
+.chip.lg{font-size:84px}.chip.md{font-size:62px}.chip.sm{font-size:52px;padding:8px 20px}
+.waitBig{font-size:120px;font-weight:900;color:#ffe600;line-height:1.2}
+.waitSub{font-size:58px;font-weight:800;margin-top:18px}
+#countdown{font-size:150px;font-weight:900;background:#fff;color:#b3001b;border:8px solid #f5c542;
+ border-radius:32px;padding:10px 60px;margin-top:36px;letter-spacing:6px}
+.rows{width:1680px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:#160a5e;
+ border-radius:16px;padding:5px 30px;border-left:16px solid #f5c542;text-align:left}
+.row .rl{font-size:36px;font-weight:900;min-width:430px}
+.row .ra{font-size:34px;font-weight:800;color:#b3001b;min-width:300px}
+.row .rn{font-size:44px;font-weight:900;letter-spacing:2px}
+.row.waiting{opacity:.75}.row.waiting .rn{color:#666;font-size:36px}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+ padding:10px 44px;font-size:27px;font-weight:700}
+#ticker{color:#ffe600}
+</style></head><body>
+<div id="stage">
+ <header>
+  <div>
+   <span class="pill">കേരള ലോട്ടറി • KERALA LOTTERY</span>
+   <div id="lotName">ധനലക്ഷ്മി</div>
+  </div>
+  <div id="codeBadge">DL-84</div>
+  <div class="headRight">
+   <div id="clock"><span class="liveDot"></span><span id="clockTxt">--:--:--</span></div>
+   <div id="dateBar">30-12-2026</div>
+  </div>
+ </header>
+ <div id="main"></div>
+ <footer>
+  <div id="ticker">Kerala Lottery Result Daily</div>
+  <div>സമ്മാനം ഉറപ്പാക്കുന്നതിന് മുമ്പ് കേരള ഗവൺമെന്റ് ഗസറ്റിലെ ഔദ്യോഗിക ഫലവുമായി പരിശോധിക്കുക</div>
+ </footer>
+</div>
+<script>
+const DEMO_DRAW={"lottery_name": "DHANALEKSHMI", "draw_number": "84", "draw_date": "2026-12-30", "venue": "GORKY BHAVAN NEAR BAKERY JUNCTION THIRUVANANTHAPURAM", "prizes": {"1st_prize": {"amount": 10000000, "label": "1st Prize", "winners": ["DT 275799 (CHITTUR)"]}, "consolation_prize": {"amount": 5000, "label": "Consolation Prize", "winners": ["DN 275799", "DO 275799", "DP 275799", "DR 275799", "DS 275799", "DU 275799", "DV 275799", "DW 275799", "DX 275799", "DY 275799", "DZ 275799"]}, "2nd_prize": {"amount": 2500000, "label": "2nd Prize", "winners": ["DS 696038"]}, "3rd_prize": {"amount": 500000, "label": "3rd Prize", "winners": ["DV 312847"]}, "4th_prize": {"amount": 5000, "label": "4th Prize", "winners": ["0674", "1057", "2489", "3139", "3305", "3356", "3687", "3947", "4156", "5002", "5147", "5414", "6533", "7668", "8064", "8659", "9049", "9171", "9563"]}, "5th_prize": {"amount": 2000, "label": "5th Prize", "winners": ["0652", "2011", "3349", "5618", "7428", "9260"]}, "6th_prize": {"amount": 1000, "label": "6th Prize", "winners": ["0331", "0382", "0829", "1096", "1831", "2102", "2152", "3140", "3823", "4527", "4936", "5205", "5479", "5534", "6194", "6505", "6648", "6878", "7073", "7118", "7694", "7933", "8952", "9641", "9856"]}, "7th_prize": {"amount": 500, "label": "7th Prize", "winners": ["0039", "0269", "0582", "0641", "0670", "0736", "0935", "1013", "1031", "1051", "1072", "1137", "1220", "1385", "1631", "1848", "1904", "1965", "2574", "2669", "2678", "2723", "2835", "3023", "3076", "3570", "3635", "3642", "3989", "4021", "4243", "4309", "4506", "4753", "4776", "5141", "5163", "5304", "5378", "5557", "5583", "5629", "5633", "5710", "5773", "5818", "6170", "6195", "6235", "6336", "6557", "6580", "6689", "6694", "6816", "6820", "7124", "7335", "7672", "7854", "7941", "8139", "8202", "8248", "8362", "8411", "8748", "8806", "9097", "9140", "9247", "9616", "9629", "9653", "9779", "9895"]}, "8th_prize": {"amount": 200, "label": "8th Prize", "winners": ["0142", "0241", "0302", "0327", "0410", "0493", "0591", "0645", "0655", "0689", "0744", "0795", "0847", "0975", "1156", "1251", "1457", "1510", "1525", "1603", "1669", "1814", "1854", "1896", "2061", "2115", "2252", "2291", "2363", "2406", "2480", "2656", "2742", "2922", "2928", "3293", "3344", "3531", "3749", "3841", "3913", "3982", "3994", "4167", "4178", "4274", "4331", "4665", "4756", "4784", "4914", "5099", "5441", "5510", "5646", "5738", "6124", "6304", "6445", "6768", "6822", "6928", "6972", "7074", "7121", "7141", "7426", "7551", "7837", "7838", "8003", "8073", "8113", "8198", "8262", "8466", "8701", "8789", "8862", "8890", "9092", "9107", "9148", "9170", "9218", "9257", "9356", "9546", "9552", "9600", "9621", "9695", "9781", "9917", "9983", "9989"]}, "9th_prize": {"amount": 100, "label": "9th Prize", "winners": ["0050", "0174", "0190", "0194", "0281", "0374", "0440", "0467", "0486", "0520", "0557", "0576", "0657", "0671", "0731", "0737", "0819", "0835", "0996", "1162", "1163", "1433", "1456", "1466", "1524", "1679", "1689", "1715", "1741", "1860", "1878", "1930", "2009", "2015", "2117", "2143", "2155", "2245", "2290", "2484", "2513", "2528", "2604", "2614", "2618", "2651", "2693", "2719", "2733", "2785", "2976", "3068", "3274", "3321", "3388", "3463", "3524", "3589", "3648", "3694", "3740", "3915", "3924", "3933", "3962", "4037", "4051", "4254", "4266", "4312", "4365", "4466", "4562", "4572", "4577", "4619", "4834", "4868", "4890", "5066", "5146", "5228", "5340", "5344", "5371", "5604", "5790", "5848", "5862", "5932", "6002", "6089", "6147", "6161", "6210", "6366", "6504", "6605", "6799", "6839", "7266", "7297", "7400", "7538", "7541", "7693", "7753", "7904", "7971", "8135", "8141", "8156", "8245", "8377", "8384", "8398", "8421", "8501", "8502", "8527", "8535", "8536", "8644", "8683", "8755", "8837", "8967", "9047", "9109", "9110", "9136", "9376", "9450", "9690", "9718", "9722", "9809", "9847"]}}, "draw_code": "DL-84", "downloadLink": "", "status": "complete", "available_tiers": ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize", "4th_prize", "5th_prize", "6th_prize", "7th_prize", "8th_prize", "9th_prize"], "updated_at_ist": "2026-12-30 16:14:11 IST"};
+const BUNDLE_URL=new URLSearchParams(location.search).get("bundle")||"https://santhkhd.github.io/kerala-lottery/data_bundle.json";
+const NAMES={"BHAGYATHARA":"ഭാഗ്യതാര","STHREE SAKTHI":"സ്ത്രീശക്തി","DHANALEKSHMI":"ധനലക്ഷ്മി",
+ "DHANALAKSHMI":"ധനലക്ഷ്മി","KARUNYA PLUS":"കാരുണ്യ പ്ലസ്","SUVARNA KERALAM":"സുവർണ കേരളം",
+ "KARUNYA":"കാരുണ്യ","SAMRUDHI":"സമൃദ്ധി","SAMRUDHI (SM)":"സമൃദ്ധി"};
+const ROTATION=[["സമൃദ്ധി","SM"],["ഭാഗ്യതാര","BT"],["സ്ത്രീശക്തി","SS"],["ധനലക്ഷ്മി","DL"],
+ ["കാരുണ്യ പ്ലസ്","KN"],["സുവർണ കേരളം","SK"],["കാരുണ്യ","KR"]]; // Sun..Sat
+const TIERS=[["1st_prize","ഒന്നാം സമ്മാനം"],["consolation_prize","സമാശ്വാസ സമ്മാനം"],
+ ["2nd_prize","രണ്ടാം സമ്മാനം"],["3rd_prize","മൂന്നാം സമ്മാനം"],["4th_prize","നാലാം സമ്മാനം"],
+ ["5th_prize","അഞ്ചാം സമ്മാനം"],["6th_prize","ആറാം സമ്മാനം"],["7th_prize","ഏഴാം സമ്മാനം"],
+ ["8th_prize","എട്ടാം സമ്മാനം"],["9th_prize","ഒമ്പതാം സമ്മാനം"]];
+const q=new URLSearchParams(location.search);
+const demo=q.get("demo"), freeze=q.get("screen");
+let draw=null, screenIdx=0, pageIdx=0, lastTierCount=-1, demoStart=Date.now();
+
+function istNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}))}
+function fmtDate(iso){const[a,b,c]=iso.split("-");return c+"-"+b+"-"+a}
+function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function tiersPresent(d){return d?TIERS.filter(([k])=>d.prizes&&d.prizes[k]&&d.prizes[k].winners&&d.prizes[k].winners.length):[]}
+function isFull(d){return tiersPresent(d).length>=TIERS.length}
+
+function setHeader(name,code,dateIso){
+ document.getElementById("lotName").textContent=name;
+ document.getElementById("codeBadge").textContent=code||"";
+ document.getElementById("codeBadge").style.display=code?"":"none";
+ document.getElementById("dateBar").textContent=dateIso?fmtDate(dateIso):"";
+}
+function tickClock(){
+ const n=istNow();
+ document.getElementById("clockTxt").textContent=
+  n.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).toUpperCase()+" IST";
+}
+setInterval(tickClock,500);tickClock();
+
+function waitingHTML(){
+ let cd;
+ if(demo==="waiting"){const left=Math.max(0,15*60-Math.floor((Date.now()-demoStart)/1000));
+  cd=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");}
+ else{const n=istNow(),t=new Date(n);t.setHours(15,0,0,0);
+  const left=Math.floor((t-n)/1000);
+  cd=left>0?String(Math.floor(left/3600)).padStart(2,"0")+":"+String(Math.floor(left%3600/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"";}
+ return `<div class="waitBig">നറുക്കെടുപ്പ് ഉടൻ ആരംഭിക്കും</div>
+  <div class="waitSub">Draw will start soon • നറുക്കെടുപ്പ് സമയം: 3:00 PM</div>`+
+  (cd?`<div id="countdown">${cd}</div>`:`<div class="waitSub">ഫലം വരുന്ന മുറയ്ക്ക് ഇവിടെ കാണിക്കും</div>`);
+}
+function prizeHTML(key,label){
+ const p=draw.prizes[key],w=p.winners;
+ let body="";
+ if(w.length===1){
+   const m=String(w[0]).match(/^(.*?)(?:\s*\(([^)]+)\))?$/);
+   body=`<div class="bigNum">${esc(m[1])}</div>`+(m[2]?`<div class="place">📍 ${esc(m[2])}</div>`:"");
+ }else{
+   const per=w.length<=12?12:(w.length<=30?30:48);
+   const pages=Math.ceil(w.length/per),pg=pageIdx%pages;
+   const slice=w.slice(pg*per,(pg+1)*per);
+   const cls=w.length<=12?"lg":(w.length<=30?"md":"sm");
+   body=`<div class="chips">${slice.map(x=>`<div class="chip ${cls}">${esc(x)}</div>`).join("")}</div>`+
+    (pages>1?`<div class="place">${pg+1} / ${pages}</div>`:"");
+ }
+ return `<div class="prizeLabel">${label}</div><div class="prizeAmount">${inr(p.amount)}</div>${body}`;
+}
+function summaryHTML(partial){
+ const rows=TIERS.map(([k,label])=>{
+  const p=draw&&draw.prizes?draw.prizes[k]:null;
+  const has=p&&p.winners&&p.winners.length;
+  const nums=has?(p.winners.length<=2?p.winners.join("   "):p.winners.length+" നമ്പറുകൾ"):"കാത്തിരിക്കുന്നു…";
+  return `<div class="row${has?"":" waiting"}"><div class="rl">${label}</div>
+   <div class="ra">${has?inr(p.amount):""}</div><div class="rn">${esc(nums)}</div></div>`;
+ }).join("");
+ return `<div class="prizeLabel" style="font-size:44px;margin-bottom:10px">${partial?"ഇതുവരെ വന്ന ഫലം":"മുഴുവൻ ഫലം"}</div>
+  <div class="rows">${rows}</div>`;
+}
+function screens(){
+ if(!draw||tiersPresent(draw).length===0)return["waiting"];
+ if(!isFull(draw))return["summary-partial"];
+ return [...TIERS.map(([k])=>k),"summary"];
+}
+function render(){
+ const main=document.getElementById("main");
+ if(draw){
+   const ml=NAMES[(draw.lottery_name||"").toUpperCase()]||draw.lottery_name||"കേരള ലോട്ടറി";
+   setHeader(ml,draw.draw_code,draw.draw_date);
+ }else{
+   const n=istNow(),[nm,cd]=ROTATION[n.getDay()];
+   setHeader(nm,cd,n.toISOString().slice(0,10));
+ }
+ const list=screens();
+ let cur=freeze&&list.includes(freeze)?freeze:list[screenIdx%list.length];
+ if(cur==="waiting")main.innerHTML=waitingHTML();
+ else if(cur==="summary")main.innerHTML=summaryHTML(false);
+ else if(cur==="summary-partial")main.innerHTML=summaryHTML(true);
+ else{const t=TIERS.find(([k])=>k===cur);main.innerHTML=prizeHTML(t[0],t[1]);}
+ const present=tiersPresent(draw);
+ document.getElementById("ticker").textContent=
+  "Kerala Lottery Result Daily"+(present.length&&present[0][0]==="1st_prize"
+   ?"  •  ഒന്നാം സമ്മാനം: "+draw.prizes["1st_prize"].winners[0]:"");
+}
+setInterval(()=>{ // advance cycle: long lists page every 6s, screens every 12s
+ if(freeze)return;
+ const list=screens(),cur=list[screenIdx%list.length];
+ if(cur&&draw&&draw.prizes&&draw.prizes[cur]&&draw.prizes[cur].winners.length>48){
+   pageIdx++;
+   if(pageIdx>=Math.ceil(draw.prizes[cur].winners.length/48)){pageIdx=0;screenIdx++;}
+ }else screenIdx++;
+ render();
+},12000);
+setInterval(()=>{if(!freeze&&screens()[screenIdx%screens().length]==="waiting")render()},1000);
+
+async function load(){
+ if(demo){
+   draw=JSON.parse(JSON.stringify(DEMO_DRAW));
+   if(demo==="waiting")draw.prizes={};
+   if(demo==="partial"){const keep={};["1st_prize","consolation_prize","2nd_prize","3rd_prize"]
+     .forEach(k=>keep[k]=draw.prizes[k]);draw.prizes=keep;}
+   render();return;
+ }
+ try{
+   const r=await fetch(BUNDLE_URL+"?v="+Date.now(),{cache:"no-store"});
+   const b=await r.json();
+   const want=q.get("date")||istNow().toISOString().slice(0,10);
+   const same=Object.values(b.draws).filter(d=>d.draw_date===want);
+   const found=same.length?same[same.length-1]:null;
+   const before=tiersPresent(draw).length;
+   draw=found;
+   const after=tiersPresent(draw).length;
+   if(after!==before){screenIdx=0;pageIdx=0;} // new tier arrived: restart from 1st/summary
+   render();
+ }catch(e){render();}
+}
+load();setInterval(load,30000);
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
+ document.getElementById("stage").style.transform=`scale(${s})`;
+ document.getElementById("stage").style.transformOrigin="top center";}
+addEventListener("resize",fit);fit();
+</script></body></html>
