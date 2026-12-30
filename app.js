@@ -72,7 +72,26 @@ function drawCard(m,isNew){
   <div class="top">${bumper?icon("trophy")+" ":""}${nameOf(m.code)}<span class="code">${m.code}-${m.draw_number}</span></div>
   <div class="bot">${fmtDate(m.date)}</div></a>`;
 }
-function heroHTML(latest){
+/* Official Gazette/result PDF: pdf_data.json maps draw_no+date -> drawserial.
+   Serial increases by 1 per day (verified exact from 14/02/2026 onward;
+   earlier entries have skipped days, so only compute serials from that date). */
+let _pdfPromise=null;
+function loadPdfData(){if(!_pdfPromise)_pdfPromise=getJSON("pdf_data.json").catch(()=>[]);return _pdfPromise;}
+function officialResultURL(drawCode,drawDate,pdfList){
+  if(!drawCode||!drawDate)return null;
+  const dmy=fmtDate(drawDate);
+  const hit=(pdfList||[]).find(r=>r.draw_no===drawCode&&r.date===dmy);
+  if(hit&&hit.drawserial)return "https://result.keralalotteries.com/viewlotisresult.php?drawserial="+hit.drawserial;
+  const base=Date.UTC(2026,11,29),t=Date.parse(drawDate+"T00:00:00Z");
+  if(isNaN(t)||t<Date.UTC(2026,1,14))return null; // computed serial unreliable before this
+  const serial=75487+Math.round((t-base)/86400000);
+  if(serial<75000||serial>80000)return null;
+  return "https://result.keralalotteries.com/viewlotisresult.php?drawserial="+serial;
+}
+function officialBtnHTML(url,label){
+  return url?`<a class="btn alt officialpdf" target="_blank" rel="noopener" href="${url}">${icon("file")} ${label||"Official PDF / Gazette Result"}</a>`:"";
+}
+function heroHTML(latest,pdfList){
   const code=(latest.draw_code||"").split("-")[0];
   const p1=(latest.prizes||{})["1st_prize"]||{},p2=(latest.prizes||{})["2nd_prize"]||{};
   const first=clean((p1.winners||[])[0]||""),second=clean((p2.winners||[])[0]||"");
@@ -84,7 +103,8 @@ function heroHTML(latest){
   <div class="win">${first}</div>
   ${second?`<div class="sub">2nd Prize ${fmtAmt(p2.amount)} – <b>${second}</b></div>`:""}
   <a class="btn" href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}" data-i="view">View Full Result</a>
-  <a class="btn alt" href="#checker" data-i="check">Check Ticket</a>`;
+  <a class="btn alt" href="#checker" data-i="check">Check Ticket</a>
+  ${officialBtnHTML(officialResultURL(latest.draw_code,latest.draw_date,pdfList),"Official PDF")}`;
 }
 function nextDrawInfo(){
   const now=istNow(),mins=now.getHours()*60+now.getMinutes();
@@ -94,7 +114,7 @@ function nextDrawInfo(){
 }
 async function homePage(){
   const latest=await getDraw("latest.json");
-  $("#hero").innerHTML=heroHTML(latest);
+  $("#hero").innerHTML=heroHTML(latest,await loadPdfData());
   $("#checkerSlot").innerHTML=checkerHTML();wireChecker(latest);applyLang();
   const n=nextDrawInfo();
   $("#nextDraw").innerHTML=`<span class="live"><span class="livedot"></span>${n.add?"NEXT":"TODAY"}</span> <b>${nameOf(n.dc)} (${n.dc})</b> – ${n.dn}, 3:00 PM IST, Gorky Bhavan, Thiruvananthapuram. Full result usually by about 4:00 PM.`;
@@ -128,6 +148,9 @@ async function resultPage(){
   $("#heroWin").textContent=clean((p1.winners||[])[0]||"");
   $("#checkerSlot").innerHTML=checkerHTML();wireChecker(data);
   $("#prizes").innerHTML=prizeCards(data);applyLang();
+  const offUrl=officialResultURL(data.draw_code,data.draw_date,await loadPdfData());
+  const offSlot=$("#officialSlot");
+  if(offSlot)offSlot.innerHTML=offUrl?officialBtnHTML(offUrl):`<a class="btn alt officialpdf" href="downloads.html">${icon("file")} Official Result PDFs</a>`;
   const share=$("#shareBtn");
   share&&share.addEventListener("click",async()=>{
     const text=`${NAMES[code]||data.lottery_name} ${data.draw_code} (${fmtDate(data.draw_date)}) 1st Prize: ${clean((p1.winners||[])[0]||"")} – Full result: ${location.href}`;
@@ -544,9 +567,26 @@ async function luckyPage(){
     repeats:"6-digit numbers that won a top prize more than once in saved draws, and the most repeated 4-digit endings.",
     cold:"Numbers seen least often (ending in zero shown first). A cold number is not “due” — every draw starts fresh.",
     random:"Pure random numbers from your phone. Same chance as any other number — entertainment only."};
+  let currentMode="hot";
+  function hideNumbers(){
+    $("#luckyNumbers").hidden=true;
+    $("#luckyShow").style.display="";
+    $("#lucky6Big").textContent="------";$("#lucky6Chips").innerHTML="";
+    $("#lucky4Big").textContent="----";$("#lucky4Chips").innerHTML="";
+    $("#luckyAgain").style.display="none";
+  }
+  function selectMode(mode){
+    currentMode=mode;
+    $$(".luckymode").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+    $("#luckyDesc").textContent=DESCS[mode]+" Tap “Show Lucky Numbers” to see them.";
+    hideNumbers();
+  }
   function show(mode){
+    currentMode=mode;
     $$(".luckymode").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
     $("#luckyDesc").textContent=DESCS[mode];
+    $("#luckyNumbers").hidden=false;
+    $("#luckyShow").style.display="none";
     $("#luckyAgain").style.display=mode==="random"?"":"none";
     let s6,s4;
     if(mode==="hot"){s6=[...sixAll].sort(desc).slice(0,13);s4=[...fourAll].sort(desc).slice(0,13);}
@@ -562,7 +602,8 @@ async function luckyPage(){
     $("#lucky4Big").textContent=s4.length?s4[0][0]:"----";
     $("#lucky4Chips").innerHTML=s4.slice(1).map(chip).join("");
   }
-  $$(".luckymode").forEach(b=>b.addEventListener("click",()=>show(b.dataset.mode)));
+  $$(".luckymode").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
+  $("#luckyShow").addEventListener("click",()=>show(currentMode));
   $("#luckyAgain").addEventListener("click",()=>show("random"));
-  show("hot");
+  selectMode("hot");
 }

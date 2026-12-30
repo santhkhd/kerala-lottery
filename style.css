@@ -421,3 +421,7 @@ footer{font-size:13px}
 .scanwarn{max-width:100%;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal}
 .scanwarn.show{display:block}
 .msg,.bubble{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
+
+#luckyShow{font-size:17px;padding:14px 28px}
+#luckyNumbers[hidden]{display:none}
+.officialpdf{text-decoration:none}
