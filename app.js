@@ -331,8 +331,11 @@ async function searchPage(){
   // mic-permission request first, auto-search when a number is heard
   function spokenToTicket(text){
     const digitWords={zero:"0",oh:"0",o:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",
-      "പൂജ്യം":"0","ഒന്ന്":"1","രണ്ട്":"2","മൂന്ന്":"3","നാല്":"4","അഞ്ച്":"5","ആറ്":"6","ഏഴ്":"7","എട്ട്":"8","ഒമ്പത്":"9"};
-    const letterWords={ay:"A",bee:"B",see:"C",dee:"D",ee:"E",ef:"F",gee:"G",aitch:"H",eye:"I",jay:"J",kay:"K",el:"L",em:"M",en:"N",pee:"P",queue:"Q",ar:"R",ess:"S",tee:"T",you:"U",vee:"V",doubleyou:"W",ex:"X",why:"Y",zee:"Z",zed:"Z"};
+      "പൂജ്യം":"0","ശൂന്യം":"0","ഒന്ന്":"1","ഒന്നു":"1","രണ്ട്":"2","രണ്ടു":"2","മൂന്ന്":"3","മൂന്നു":"3","നാല്":"4","നാലു":"4","അഞ്ച്":"5","അഞ്ചു":"5","ആറ്":"6","ആറു":"6","ഏഴ്":"7","ഏഴു":"7","എട്ട്":"8","എട്ടു":"8","ഒമ്പത്":"9","ഒൻപത്":"9",
+      "பூஜ்ஜியம்":"0","சுழியம்":"0","ஒன்று":"1","இரண்டு":"2","மூன்று":"3","நான்கு":"4","ஐந்து":"5","ஆறு":"6","ஏழு":"7","எட்டு":"8","ஒன்பது":"9"};
+    const letterWords={ay:"A",bee:"B",see:"C",dee:"D",ee:"E",ef:"F",gee:"G",aitch:"H",eye:"I",jay:"J",kay:"K",el:"L",em:"M",en:"N",pee:"P",queue:"Q",ar:"R",ess:"S",tee:"T",you:"U",vee:"V",doubleyou:"W",ex:"X",why:"Y",zee:"Z",zed:"Z",
+      "എ":"A","ബി":"B","സി":"C","ഡി":"D","ഇ":"E","എഫ്":"F","ജി":"G","എച്ച്":"H","ഐ":"I","ജെ":"J","കെ":"K","എൽ":"L","എം":"M","എൻ":"N","ഒ":"O","പി":"P","ക്യു":"Q","ക്യൂ":"Q","ആർ":"R","എസ്":"S","ടി":"T","യു":"U","വി":"V","ഡബ്ല്യു":"W","ഡബ്ല്യൂ":"W","എക്സ്":"X","വൈ":"Y","സെഡ്":"Z",
+      "ஏ":"A","பி":"B","சி":"C","டி":"D","இ":"E","எஃப்":"F","ஜி":"G","எச்":"H","ஐ":"I","ஜே":"J","கே":"K","எல்":"L","எம்":"M","என்":"N","ஓ":"O","பீ":"P","க்யூ":"Q","ஆர்":"R","எஸ்":"S","டீ":"T","யு":"U","வி":"V","டபிள்யூ":"W","எக்ஸ்":"X","ஒய்":"Y","ஜெட்":"Z"};
     let out="";
     for(const raw of String(text).toLowerCase().replace(/[-,]/g," ").split(/\s+/)){
       if(!raw)continue;
@@ -342,6 +345,16 @@ async function searchPage(){
     }
     return out.slice(0,8);
   }
+  // voice language: Malayalam by default, English/Tamil selectable, remembered
+  let voiceLang="ml-IN";
+  try{const saved=localStorage.getItem("voiceLang");if(["ml-IN","en-IN","ta-IN"].includes(saved))voiceLang=saved;}catch(e){}
+  const syncVoiceLang=()=>document.querySelectorAll("[data-voicelang]").forEach(b=>b.classList.toggle("on",b.dataset.voicelang===voiceLang));
+  document.querySelectorAll("[data-voicelang]").forEach(b=>b.addEventListener("click",()=>{
+    voiceLang=b.dataset.voicelang;
+    try{localStorage.setItem("voiceLang",voiceLang);}catch(e){}
+    syncVoiceLang();
+  }));
+  syncVoiceLang();
   $("#micBtn").addEventListener("click",async()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#checkMsg");
     if(!SR){m.className="msg lose";
@@ -356,9 +369,10 @@ async function searchPage(){
       m.className="msg lose";
       m.textContent="Mic permission കിട്ടിയില്ല. Browser-ന്റെ site settings-ൽ Microphone Allow ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. (Microphone permission was denied — allow the microphone in browser site settings and try again.)";return;
     }
-    const rec=new SR();rec.lang="en-IN";rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+    const rec=new SR();rec.lang=voiceLang;rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+    const examples={"ml-IN":"എസ് എം മൂന്ന് പൂജ്യം ഏഴ് രണ്ട് ഒമ്പത് ആറ്","en-IN":"S M three zero seven two nine six","ta-IN":"எஸ் எம் மூன்று பூஜ்ஜியம் ஏழு இரண்டு ஒன்பது ஆறு"};
     $("#micBtn").classList.add("listening");m.className="msg win";
-    m.innerHTML=icon("mic","msgic")+" Listening… ടിക്കറ്റ് നമ്പർ പറയൂ (say your ticket number, e.g. S M three zero seven two nine six)";
+    m.innerHTML=icon("mic","msgic")+" Listening… ടിക്കറ്റ് നമ്പർ പറയൂ (e.g. "+examples[voiceLang]+")";
     let heard="";
     rec.onresult=e=>{
       let transcript="";
