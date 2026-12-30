@@ -25,9 +25,15 @@ def load_draws():
             if fn == "latest.json" or not fn.endswith(".json"):
                 continue
             try:
-                draws[fn] = json.load(open(os.path.join("note", fn), encoding="utf-8"))
+                note_draw = json.load(open(os.path.join("note", fn), encoding="utf-8"))
             except Exception:
                 continue
+            # A live-partial note must never overwrite a complete bundle draw.
+            existing = draws.get(fn) or {}
+            if (note_draw.get("status") == "live-partial"
+                    and existing and (existing.get("status") or "complete") == "complete"):
+                continue
+            draws[fn] = note_draw
     return draws
 
 def main():
@@ -38,7 +44,8 @@ def main():
         if not m:
             continue
         manifest.append({"code": m.group(1), "draw_number": m.group(2),
-                         "date": m.group(3), "filename": fn})
+                         "date": m.group(3), "filename": fn,
+                         "status": (draws[fn].get("status") or "complete")})
         data = draws[fn]
         for tier in TIERS:
             p = (data.get("prizes") or {}).get(tier) or {}

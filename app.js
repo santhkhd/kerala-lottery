@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const ICONS={home:`<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>`,search:`<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>`,star:`<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>`,ticket:`<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>`,camera:`<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>`,moon:`<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>`,sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,globe:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,download:`<path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/>`,flame:`<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5-.5-5 0-7Z"/>`,repeat:`<path d="m17 3 4 4-4 4"/><path d="M3 11v-1a3 3 0 0 1 3-3h15M7 21l-4-4 4-4"/><path d="M21 13v1a3 3 0 0 1-3 3H3"/>`,snow:`<path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3"/>`,dice:`<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>`,trophy:`<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/>`,clock:`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,file:`<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/>`,pin:`<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>`,building:`<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6Z"/>`,alert:`<path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5v.5"/>`,tv:`<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>`,play:`<path d="M7 4.5v15l13-7.5Z"/>`,share:`<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>`,spark:`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>`,phone:`<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/>`,check:`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/>`,x:`<path d="M5 5l14 14M19 5L5 19"/>`,zap:`<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>`,barcode:`<path d="M4 5v14M8 5v14M11 5v14M15 5v14M17 5v14M20 5v14"/>`,mic:`<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>`,calendar:`<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>`,layers:`<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>`,list:`<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>`,chevL:`<path d="m14.5 5.5-6 6.5 6 6.5"/>`,chevR:`<path d="m9.5 5.5 6 6.5-6 6.5"/>`,lock:`<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>`,dots:`<path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>`,shareUp:`<path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v8h14v-8"/>`,frown:`<circle cx="12" cy="12" r="9"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>`,party:`<path d="m5 21 3.5-9L18 8.5 8.5 12Z"/><path d="M15 3v2M20 6l-1.5 1.5M19 11h2"/>`};
+const ICONS={home:`<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>`,search:`<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>`,star:`<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>`,ticket:`<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>`,camera:`<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>`,moon:`<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>`,sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,globe:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,download:`<path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/>`,flame:`<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5-.5-5 0-7Z"/>`,repeat:`<path d="m17 3 4 4-4 4"/><path d="M3 11v-1a3 3 0 0 1 3-3h15M7 21l-4-4 4-4"/><path d="M21 13v1a3 3 0 0 1-3 3H3"/>`,snow:`<path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3"/>`,dice:`<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>`,trophy:`<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/>`,clock:`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,file:`<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/>`,pin:`<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>`,building:`<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6Z"/>`,alert:`<path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5v.5"/>`,tv:`<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>`,play:`<path d="M7 4.5v15l13-7.5Z"/>`,share:`<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>`,spark:`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>`,phone:`<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/>`,check:`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/>`,x:`<path d="M5 5l14 14M19 5L5 19"/>`,zap:`<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>`,barcode:`<path d="M4 5v14M8 5v14M11 5v14M15 5v14M17 5v14M20 5v14"/>`,mic:`<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>`,calendar:`<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>`,layers:`<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>`,list:`<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>`,chevL:`<path d="m14.5 5.5-6 6.5 6 6.5"/>`,chevR:`<path d="m9.5 5.5 6 6.5-6 6.5"/>`,lock:`<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>`,dots:`<path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>`,shareUp:`<path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v8h14v-8"/>`,frown:`<circle cx="12" cy="12" r="9"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>`,party:`<path d="m5 21 3.5-9L18 8.5 8.5 12Z"/><path d="M15 3v2M20 6l-1.5 1.5M19 11h2"/>`,refresh:`<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>`};
 function icon(n,c){return `<svg class="svgic ${c||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;}
 
 const NAMES={BT:"Bhagyathara",SS:"Sthree Sakthi",DL:"Dhanalekshmi",KN:"Karunya Plus",SK:"Suvarna Keralam",KR:"Karunya",SM:"Samrudhi",BR:"Bumper",VB:"Vishu Bumper",FF:"Fifty Fifty"};
@@ -10,7 +10,33 @@ const WEEK=[["SM","Sunday"],["BT","Monday"],["SS","Tuesday"],["DL","Wednesday"],
 const I18N={en:{results:"Results",live:"Live",search:"Search",downloads:"Download",view:"View Full Result",check:"Check Ticket",recent:"Recent Results",schedule:"Weekly Schedule",claim:"How to Claim Prize",faq:"FAQ",upcoming:"Next Draw",watchlive:"Watch Live Draw Status",countdown:"Draw starts in"},
 ml:{results:"ഫലങ്ങൾ",live:"ലൈവ്",search:"തിരയുക",downloads:"ഡൗൺലോഡ്",view:"പൂർണ്ണ ഫലം കാണുക",check:"ടിക്കറ്റ് പരിശോധിക്കുക",recent:"സമീപകാല ഫലങ്ങൾ",schedule:"ആഴ്ച ഷെഡ്യൂൾ",claim:"സമ്മാനം എങ്ങനെ ക്ലെയിം ചെയ്യാം",faq:"ചോദ്യങ്ങൾ",upcoming:"അടുത്ത നറുക്കെടുപ്പ്",watchlive:"ലൈവ് നറുക്കെടുപ്പ് കാണുക",countdown:"നറുക്കെടുപ്പിന് ബാക്കി"}};
 let lang=(typeof localStorage!=="undefined"&&localStorage.getItem("lang"))||"en";
-const nameOf=c=>lang==="ml"&&ML[c]?ML[c]:(NAMES[c]||c);
+function titleCase(t){return String(t||"").toLowerCase().replace(/\b\w/g,ch=>ch.toUpperCase());}
+function nameOf(c,data){
+  if(lang==="ml"&&ML[c])return ML[c];
+  const src=data&&data.lottery_name;
+  if(src&&(/BUMPER/i.test(src)||!NAMES[c]))return titleCase(src);
+  return NAMES[c]||(src?titleCase(src):c);
+}
+function isBumperDraw(data){
+  if(!data)return false;
+  const code=(data.draw_code||"").split("-")[0];
+  const amt=((data.prizes||{})["1st_prize"]||{}).amount||0;
+  return BUMPER.has(code)||/BUMPER/i.test(data.lottery_name||"")||amt>10000000;
+}
+function tierKeys(data){
+  const present=Object.keys((data&&data.prizes)||{});
+  return [...TIER_ORDER.filter(t=>present.includes(t)||isPartial(data)),
+          ...present.filter(t=>!TIER_ORDER.includes(t)).sort()];
+}
+function tierLabel(data,t){
+  const p=(data&&data.prizes&&data.prizes[t])||{};
+  return p.label||TIER_LABELS[t]||titleCase(t.replace(/_/g," "));
+}
+function tierAmount(data,t){
+  const p=(data&&data.prizes&&data.prizes[t])||{};
+  if(p.amount)return p.amount;
+  return isBumperDraw(data)?0:(TIER_AMOUNTS[t]||0);
+}
 function applyLang(){$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(I18N[lang][k])e.textContent=I18N[lang][k];});document.documentElement.lang=lang==="ml"?"ml":"en";const l=$("#langBtn");if(l)l.innerHTML=(icon("globe")+(lang==="ml"?" English":" മലയാളം"))+" <span>›</span>";}
 function fmtAmt(n){return "₹"+Number(n||0).toLocaleString("en-IN")+"/-";}
 function fmtDate(d){if(!d)return"";const[y,m,dd]=d.split("-");return `${dd}/${m}/${y}`;}
@@ -21,16 +47,59 @@ const TIER_ORDER=["1st_prize","consolation_prize","2nd_prize","3rd_prize","4th_p
 function checkTicket(data,input){
   const q=String(input||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(!/^([A-Z]{2}\d{6}|\d{6}|\d{4})$/.test(q))return{ok:false,error:"Enter last 4 digits, 6 digits, or full ticket like SM 307296"};
-  for(const tier of TIER_ORDER){const p=(data.prizes||{})[tier];if(!p)continue;
+  for(const tier of tierKeys(data)){const p=(data.prizes||{})[tier];if(!p)continue;
     for(const w of p.winners||[]){const c=clean(w).replace(/\s+/g,"");const digits=c.replace(/\D/g,"");
       const hit=q.length===8?c===q:q.length===6?digits===q:digits.slice(-4)===q;
-      if(hit)return{ok:true,win:true,tier,label:p.label||tier,amount:p.amount,winner:clean(w)};}}
+      if(hit)return{ok:true,win:true,tier,label:tierLabel(data,tier),amount:tierAmount(data,tier),winner:clean(w)};}}
   return{ok:true,win:false};
 }
 if(typeof module!=="undefined")module.exports={checkTicket};
+const TIER_LABELS={"1st_prize":"1st Prize","consolation_prize":"Consolation Prize","2nd_prize":"2nd Prize","3rd_prize":"3rd Prize","4th_prize":"4th Prize","5th_prize":"5th Prize","6th_prize":"6th Prize","7th_prize":"7th Prize","8th_prize":"8th Prize","9th_prize":"9th Prize"};
+const TIER_AMOUNTS={"1st_prize":10000000,"consolation_prize":5000,"2nd_prize":3000000,"3rd_prize":500000,"4th_prize":5000,"5th_prize":2000,"6th_prize":1000,"7th_prize":500,"8th_prize":200,"9th_prize":100};
+function isPartial(data){return !!data&&data.status==="live-partial";}
+function tierWinners(data,tier){const p=data&&data.prizes&&data.prizes[tier];return (p&&p.winners)||[];}
+function inDrawWindow(){const n=istNow(),mins=n.getHours()*60+n.getMinutes();return mins>=14*60+55&&mins<=17*60;}
+function liveTiersHTML(data){
+  // Every tier in draw order: number(s) if published, else Waiting...
+  const keys=data?tierKeys(data):TIER_ORDER;
+  return `<div class="livetiers">`+keys.map(t=>{
+    const w=tierWinners(data,t);
+    const label=tierLabel(data,t),amt=tierAmount(data,t)?fmtAmt(tierAmount(data,t)):"";
+    if(!w.length)return `<div class="livetier waiting"><span class="lt-label">${label} <small>${amt}</small></span><span class="lt-wait"><span class="livedot"></span>Waiting…</span></div>`;
+    const shown=w.slice(0,12).map(x=>clean(x)).join("  ");
+    const more=w.length>12?` <small>+${w.length-12} more</small>`:"";
+    return `<div class="livetier done"><span class="lt-label">${label} <small>${amt}</small></span><span class="lt-num">${shown}${more}</span></div>`;
+  }).join("")+"</div>";
+}
+function refreshBarHTML(){
+  return `<div class="refreshbar"><button type="button" class="btn blue refreshbtn" id="liveRefreshBtn">${icon("refresh")} Refresh</button>
+  <span class="lastchecked" id="lastChecked">Last checked —</span></div>
+  <p class="muted center refreshnote">During the draw (2:55–5:00 PM IST) this updates itself every minute. Tap Refresh anytime to check now.</p>`;
+}
+function stampChecked(){
+  const el=$("#lastChecked");if(!el)return;
+  const n=istNow(),pad=v=>String(v).padStart(2,"0");
+  el.textContent=`Last checked ${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())} IST`;
+}
+/* Manual Refresh button + 60s auto-refresh in draw window (or while
+   today's result is still live-partial). onFresh(bundle) re-renders. */
+function wireLiveRefresh(onFresh,shouldAuto){
+  const btn=$("#liveRefreshBtn");if(!btn)return;
+  let busy=false;
+  async function refresh(manual){
+    if(busy)return;busy=true;btn.disabled=true;btn.classList.add("spinning");
+    try{const b=await loadBundle(true);await onFresh(b);stampChecked();}
+    catch(e){const el=$("#lastChecked");if(el)el.textContent="Refresh failed — check internet, tap Refresh again.";}
+    busy=false;btn.disabled=false;btn.classList.remove("spinning");
+  }
+  btn.addEventListener("click",()=>refresh(true));
+  stampChecked();
+  setInterval(()=>{if(inDrawWindow()||(shouldAuto&&shouldAuto()))refresh(false);},60000);
+  return refresh;
+}
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json();}
 let _bundlePromise=null;
-function loadBundle(fresh){if(fresh||!_bundlePromise)_bundlePromise=getJSON("data_bundle.json");return _bundlePromise;}
+function loadBundle(fresh){if(fresh||!_bundlePromise)_bundlePromise=getJSON("data_bundle.json"+(fresh?"?t="+Date.now():""));return _bundlePromise;}
 async function getDraw(file){const b=await loadBundle();
   const key=(!file||file==="latest.json")?b.latest:file;
   const d=b.draws[key];if(!d)throw new Error("draw not found: "+key);return d;}
@@ -49,11 +118,23 @@ function headerInit(){
   $$(".bottomnav a").forEach(a=>{if(a.dataset.nav===page||(page==="result"&&a.dataset.nav==="home"))a.classList.add("on");});
   applyLang();
 }
-function prizeCards(data){
-  return TIER_ORDER.filter(t=>data.prizes&&data.prizes[t]&&data.prizes[t].winners&&data.prizes[t].winners.length).map(t=>{
-    const p=data.prizes[t],big=(t==="1st_prize"||t==="2nd_prize"||t==="3rd_prize");
-    return `<section class="card prize${t==="consolation_prize"?" cons":""}"><h3>${p.label||t} – ${fmtAmt(p.amount)}</h3><div class="nums">${p.winners.map(w=>`<div class="num${big?" big":""}">${clean(w)}</div>`).join("")}</div></section>`;
+function prizeCards(data,showWaiting){
+  const keys=showWaiting?tierKeys(data):tierKeys(data).filter(t=>tierWinners(data,t).length);
+  return keys.map(t=>{
+    const w=tierWinners(data,t);
+    const big=(t==="1st_prize"||t==="2nd_prize"||t==="3rd_prize");
+    const amt=tierAmount(data,t)?" – "+fmtAmt(tierAmount(data,t)):"";
+    if(!w.length)return `<section class="card prize waitingcard"><h3>${tierLabel(data,t)}${amt}</h3><p class="center muted"><span class="livedot"></span> Waiting… this prize is not published yet.</p></section>`;
+    return `<section class="card prize${t==="consolation_prize"?" cons":""}"><h3>${tierLabel(data,t)}${amt}</h3><div class="nums">${w.map(x=>`<div class="num${big?" big":""}">${clean(x)}</div>`).join("")}</div></section>`;
   }).join("");
+}
+function partialNoteHTML(data){
+  if(!isPartial(data))return "";
+  const got=tierKeys(data).filter(t=>tierWinners(data,t).length).map(t=>tierLabel(data,t)).join(", ");
+  return `<section class="card partialnote"><b><span class="livedot"></span> Live result updating…</b><br>
+  Published so far: <b>${got||"—"}</b>. Remaining prizes will appear here as they are drawn.
+  Ticket checking below works on the published prizes; if your number is not there yet, check again after the full result.
+  ${data.updated_at_ist?`<br><span class="muted">Numbers updated ${data.updated_at_ist}. Verify with the official Gazette before claiming.</span>`:""}</section>`;
 }
 function checkerHTML(){return `<section class="card" id="checker"><h2 data-i="check">Check Ticket</h2>
 <input type="text" id="ticketInput" placeholder="SM 307296 / 307296 / 7296" maxlength="10">
@@ -62,13 +143,15 @@ function wireChecker(data){const b=$("#checkBtn");if(!b)return;
   const run=()=>{const r=checkTicket(data,$("#ticketInput").value),m=$("#checkMsg");
     if(!r.ok){m.className="msg lose";m.textContent=r.error;return;}
     if(r.win){m.className="msg win";m.innerHTML=icon("trophy","msgic")+` Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) – ${r.winner}`;}
-    else{m.className="msg lose";m.innerHTML=icon("frown","msgic")+" Better luck next time. This number did not win in this draw.";}};
+    else{m.className="msg lose";m.innerHTML=icon("frown","msgic")+(isPartial(data)
+      ?" Not in the published prizes yet. Remaining prizes are still coming — check again after the full result."
+      :" Better luck next time. This number did not win in this draw.");}};
   b.addEventListener("click",run);
   $("#ticketInput").addEventListener("keydown",e=>{if(e.key==="Enter")run();});}
 function drawCard(m,isNew){
   const bumper=BUMPER.has(m.code);
   return `<a class="drawcard${bumper?" bumper":""}" href="result.html?file=${encodeURIComponent(m.filename)}">
-  ${isNew?'<span class="newtag">NEW</span>':""}
+  ${m.status==="live-partial"?'<span class="newtag livetag">LIVE</span>':isNew?'<span class="newtag">NEW</span>':""}
   <div class="top">${bumper?icon("trophy")+" ":""}${nameOf(m.code)}<span class="code">${m.code}-${m.draw_number}</span></div>
   <div class="bot">${fmtDate(m.date)}</div></a>`;
 }
@@ -96,12 +179,14 @@ function heroHTML(latest,pdfList){
   const p1=(latest.prizes||{})["1st_prize"]||{},p2=(latest.prizes||{})["2nd_prize"]||{};
   const first=clean((p1.winners||[])[0]||""),second=clean((p2.winners||[])[0]||"");
   const isToday=latest.draw_date===istDateStr(istNow());
-  return `${isToday?'<span class="newtag">NEW</span>':""}
-  <div class="draw">${nameOf(code)} ${latest.draw_code||""}</div>
+  const partial=isPartial(latest);
+  return `${partial?'<span class="newtag livetag">LIVE</span>':isToday?'<span class="newtag">NEW</span>':""}
+  <div class="draw">${nameOf(code,latest)} ${latest.draw_code||""}${partial?' <span class="livepill"><span class="livedot"></span>LIVE UPDATING</span>':""}</div>
   <div class="date">${fmtDate(latest.draw_date)} • Gorky Bhavan, Thiruvananthapuram</div>
-  <div class="amt">${icon("trophy")} 1st Prize ${fmtAmt(p1.amount)}</div>
-  <div class="win">${first}</div>
-  ${second?`<div class="sub">2nd Prize ${fmtAmt(p2.amount)} – <b>${second}</b></div>`:""}
+  <div class="amt">${icon("trophy")} 1st Prize ${tierAmount(latest,"1st_prize")?fmtAmt(tierAmount(latest,"1st_prize")):""}</div>
+  <div class="win">${first||'<span class="waitingwin">Waiting…</span>'}</div>
+  ${second?`<div class="sub">2nd Prize ${tierAmount(latest,"2nd_prize")?fmtAmt(tierAmount(latest,"2nd_prize")):""} – <b>${tierWinners(latest,"2nd_prize").map(w=>clean(w)).join(", ")}</b></div>`:""}
+  ${partial||(isToday&&inDrawWindow())?liveTiersHTML(latest):""}
   <a class="btn" href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}" data-i="view">View Full Result</a>
   <a class="btn alt" href="#checker" data-i="check">Check Ticket</a>
   ${officialBtnHTML(officialResultURL(latest.draw_code,latest.draw_date,pdfList),"Official PDF")}`;
@@ -113,16 +198,25 @@ function nextDrawInfo(){
   return{now,mins,add,nd,dc,dn,todayCode:WEEK[now.getDay()][0],todayName:WEEK[now.getDay()][1]};
 }
 async function homePage(){
-  const latest=await getDraw("latest.json");
-  $("#hero").innerHTML=heroHTML(latest,await loadPdfData());
-  $("#checkerSlot").innerHTML=checkerHTML();wireChecker(latest);applyLang();
+  let latest=await getDraw("latest.json");
+  const pdfList=await loadPdfData();
+  function renderHero(){
+    const keep=($("#ticketInput")||{}).value||"";
+    $("#hero").innerHTML=heroHTML(latest,pdfList);
+    $("#checkerSlot").innerHTML=checkerHTML();wireChecker(latest);
+    if(keep)$("#ticketInput").value=keep;
+    applyLang();
+  }
+  renderHero();
+  const slot=$("#liveRefreshSlot");
+  if(slot)slot.innerHTML=refreshBarHTML();
   const n=nextDrawInfo();
   $("#nextDraw").innerHTML=`<span class="live"><span class="livedot"></span>${n.add?"NEXT":"TODAY"}</span> <b>${nameOf(n.dc)} (${n.dc})</b> – ${n.dn}, 3:00 PM IST, Gorky Bhavan, Thiruvananthapuram. Full result usually by about 4:00 PM.`;
   // schedule table, highlight today, tap name filters grid
   const order=[1,2,3,4,5,6,0];
   $("#schedTable").innerHTML="<tr><th>Day</th><th>Lottery</th><th>Code</th><th>1st Prize</th><th></th></tr>"+
     order.map(i=>{const[c,d]=WEEK[i];return `<tr${i===n.now.getDay()?' class="today"':""}><td>${d}</td><td><a href="#recent" data-filter="${c}">${nameOf(c)}</a></td><td>${c}</td><td>₹1 Crore</td><td>${i===n.now.getDay()?"● Today":""}</td></tr>`;}).join("");
-  const manifest=await getJSON("result_manifest.json");
+  let manifest=await getJSON("result_manifest.json");
   const codes=["ALL","BUMPER",...new Set(manifest.map(m=>m.code).filter(c=>!BUMPER.has(c)))];
   $("#filters").innerHTML=codes.map((c,i)=>`<button class="chip${c==="BUMPER"?" bumperchip":""}${i===0?" on":""}" data-c="${c}">${c==="ALL"?(lang==="ml"?"എല്ലാം":"All Results"):c==="BUMPER"?icon("star")+" Bumper":nameOf(c)}</button>`).join("");
   let filter="ALL",shown=0;const PAGE=24;
@@ -135,29 +229,54 @@ async function homePage(){
   $("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setFilter(b.dataset.c);});
   $("#schedTable").addEventListener("click",e=>{const a=e.target.closest("[data-filter]");if(a)setFilter(a.dataset.filter);});
   $("#moreBtn").addEventListener("click",()=>{shown+=PAGE;render();});
+  wireLiveRefresh(async b=>{
+    const fresh=b.draws[b.latest];
+    if(fresh)latest=fresh;
+    renderHero();
+    try{manifest=await getJSON("result_manifest.json?t="+Date.now());render();}catch(e){}
+  },()=>isPartial(latest)&&latest.draw_date===istDateStr(istNow()));
 }
 async function resultPage(){
   const file=new URLSearchParams(location.search).get("file")||"latest.json";
-  const data=await getDraw(file);
-  const code=(data.draw_code||"").split("-")[0];
-  document.title=`${NAMES[code]||data.lottery_name} ${data.draw_code} Result ${fmtDate(data.draw_date)} | Kerala Lottery Result`;
-  $("#title").textContent=`${nameOf(code)} ${data.draw_code||""}`;
-  $("#subtitle").textContent=fmtDate(data.draw_date)+" • Gorky Bhavan, Thiruvananthapuram";
-  const p1=(data.prizes||{})["1st_prize"]||{};
-  $("#heroAmt").innerHTML=icon("trophy")+" 1st Prize "+fmtAmt(p1.amount);
-  $("#heroWin").textContent=clean((p1.winners||[])[0]||"");
-  $("#checkerSlot").innerHTML=checkerHTML();wireChecker(data);
-  $("#prizes").innerHTML=prizeCards(data);applyLang();
-  const offUrl=officialResultURL(data.draw_code,data.draw_date,await loadPdfData());
-  const offSlot=$("#officialSlot");
-  if(offSlot)offSlot.innerHTML=offUrl?officialBtnHTML(offUrl):`<a class="btn alt officialpdf" href="downloads.html">${icon("file")} Official Result PDFs</a>`;
+  let data=await getDraw(file);
+  const pdfList=await loadPdfData();
+  function render(){
+    const code=(data.draw_code||"").split("-")[0];
+    const partial=isPartial(data);
+    document.title=`${nameOf(code,data)} ${data.draw_code} Result ${fmtDate(data.draw_date)} | Kerala Lottery Result`;
+    $("#title").innerHTML=`${nameOf(code,data)} ${data.draw_code||""}`+(partial?' <span class="livepill"><span class="livedot"></span>LIVE UPDATING</span>':"");
+    $("#subtitle").textContent=fmtDate(data.draw_date)+" • Gorky Bhavan, Thiruvananthapuram";
+    const amt=tierAmount(data,"1st_prize");
+    $("#heroAmt").innerHTML=icon("trophy")+" 1st Prize "+(amt?fmtAmt(amt):"");
+    const first=clean(tierWinners(data,"1st_prize")[0]||"");
+    $("#heroWin").innerHTML=first||'<span class="waitingwin">Waiting…</span>';
+    const keep=($("#ticketInput")||{}).value||"";
+    $("#checkerSlot").innerHTML=checkerHTML();wireChecker(data);
+    if(keep)$("#ticketInput").value=keep;
+    $("#prizes").innerHTML=partialNoteHTML(data)+prizeCards(data,partial);
+    applyLang();
+    const offUrl=officialResultURL(data.draw_code,data.draw_date,pdfList);
+    const offSlot=$("#officialSlot");
+    if(offSlot)offSlot.innerHTML=offUrl?officialBtnHTML(offUrl):`<a class="btn alt officialpdf" href="downloads.html">${icon("file")} Official Result PDFs</a>`;
+    const slot=$("#liveRefreshSlot");
+    if(slot&&!slot.innerHTML&&(partial||data.draw_date===istDateStr(istNow())||inDrawWindow()))
+      slot.innerHTML=refreshBarHTML();
+  }
+  render();
   const share=$("#shareBtn");
   share&&share.addEventListener("click",async()=>{
-    const text=`${NAMES[code]||data.lottery_name} ${data.draw_code} (${fmtDate(data.draw_date)}) 1st Prize: ${clean((p1.winners||[])[0]||"")} – Full result: ${location.href}`;
+    const code=(data.draw_code||"").split("-")[0];
+    const first=clean(tierWinners(data,"1st_prize")[0]||"Waiting…");
+    const text=`${nameOf(code,data)} ${data.draw_code} (${fmtDate(data.draw_date)}) 1st Prize: ${first} – ${isPartial(data)?"Live result updating: ":"Full result: "}${location.href}`;
     if(navigator.share){try{await navigator.share({title:document.title,text,url:location.href});}catch(e){}}
     else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");});
   const manifest=await getJSON("result_manifest.json");
   $("#moreGrid").innerHTML=manifest.filter(m=>m.filename!==file).slice(0,6).map(m=>drawCard(m,false)).join("");
+  wireLiveRefresh(async b=>{
+    const key=file==="latest.json"?b.latest:file;
+    if(b.draws[key])data=b.draws[key];
+    render();
+  },()=>isPartial(data));
 }
 async function searchPage(){
   const manifest=await getJSON("result_manifest.json").catch(()=>[]);
@@ -238,9 +357,10 @@ async function searchPage(){
     if(res.error)return`<div class="rescard lose"><b>${q}</b><br>${res.error}</div>`;
     if(res.draw){const d=res.draw;
       if(!res.ok)return`<div class="rescard lose"><b>${q}</b><br>${res.error}</div>`;
+      const partialDraw=bundle&&bundle.draws[d.filename]&&isPartial(bundle.draws[d.filename]);
       return res.win
-        ?`<div class="rescard win"><div class="restitle">${icon("trophy","msgic")} Congratulations! Winning Ticket</div><b>${q}</b> won <b>${res.label} (${fmtAmt(res.amount)})</b><br>${nameOf(d.code)} ${d.code}-${d.draw_number} • ${fmtDate(d.date)}<br><a href="result.html?file=${encodeURIComponent(d.filename)}">View Full Result</a></div>`
-        :`<div class="rescard lose"><div class="restitle">${icon("frown","msgic")} Not a Winning Ticket</div><b>${q}</b> did not win in ${nameOf(d.code)} ${d.code}-${d.draw_number} (${fmtDate(d.date)}).</div>`;}
+        ?`<div class="rescard win"><div class="restitle">${icon("trophy","msgic")} Congratulations! Winning Ticket</div><b>${q}</b> won <b>${res.label} (${fmtAmt(res.amount)})</b><br>${nameOf(d.code)} ${d.code}-${d.draw_number} • ${fmtDate(d.date)}<br><a href="result.html?file=${encodeURIComponent(d.filename)}">View Result</a></div>`
+        :`<div class="rescard lose"><div class="restitle">${icon("frown","msgic")} ${partialDraw?"Not in Published Prizes Yet":"Not a Winning Ticket"}</div><b>${q}</b> ${partialDraw?"is not in the prizes published so far for":"did not win in"} ${nameOf(d.code)} ${d.code}-${d.draw_number} (${fmtDate(d.date)}).${partialDraw?" Remaining prizes are still coming — check again later.":""}</div>`;}
     if(!res.hits||!res.hits.length)return`<div class="rescard lose"><div class="restitle">${icon("frown","msgic")} No Winning Match</div><b>${q}</b> — no win found in saved draws.</div>`;
     return`<div class="rescard win"><div class="restitle">${icon("trophy","msgic")} ${res.hits.length} Winning Match(es) for ${q}</div>`+
       res.hits.slice(0,30).map(h=>`<div class="hitrow"><a href="result.html?file=${encodeURIComponent(h.fn)}">${h.meta?nameOf(h.meta.code)+" "+h.meta.code+"-"+h.meta.draw_number:h.fn.replace(".json","")}</a> <span class="muted">${h.meta?fmtDate(h.meta.date):""}</span><br><b>${h.r.label} (${fmtAmt(h.r.amount)})</b></div>`).join("")+"</div>";
@@ -275,53 +395,83 @@ async function downloadsPage(){
 }
 async function livePage(){
   let latest=await getDraw("latest.json");
+  const slot=$("#liveRefreshSlot");
+  if(slot)slot.innerHTML=refreshBarHTML();
   function render(){
     const n=nextDrawInfo(),todayStr=istDateStr(n.now);
+    // Source date/code/name are authoritative: a postponed draw or a
+    // bumper draw today may not match the usual weekday schedule.
     const hasToday=latest.draw_date===todayStr;
+    const partial=isPartial(latest);
     const code=(latest.draw_code||"").split("-")[0];
+    const first=clean(tierWinners(latest,"1st_prize")[0]||"");
+    const firstAmt=tierAmount(latest,"1st_prize");
     let hero,feed=[],showCount=false;
-    if(hasToday){
+    if(hasToday&&partial){
+      hero=`<span class="newtag livetag">LIVE</span><div class="draw"><span class="livedot big"></span>Live Result Updating</div>
+      <div class="date">${nameOf(code,latest)} ${latest.draw_code} • ${fmtDate(latest.draw_date)}</div>
+      <div class="amt">${icon("trophy")} 1st Prize ${firstAmt?fmtAmt(firstAmt):""}</div>
+      <div class="win">${first||'<span class="waitingwin">Waiting…</span>'}</div>
+      ${liveTiersHTML(latest)}
+      <a class="btn" href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">View Live Result</a>
+      <a class="btn alt" href="#checker">Check Ticket</a>`;
+      feed=[["red",`<b>Live now.</b> ${nameOf(code,latest)} ${latest.draw_code} prizes are appearing below as they are drawn.`],
+            ["gold",first?`<b>1st Prize:</b> ${first}${firstAmt?" ("+fmtAmt(firstAmt)+")":""}`:"<b>1st Prize:</b> Waiting…"],
+            ["green","This page refreshes itself every minute. You can also tap Refresh above."]];
+      $("#todayWinners").innerHTML=partialNoteHTML(latest)+prizeCards(latest,true);
+    }else if(hasToday){
       hero=`<span class="newtag">NEW</span><div class="draw">${icon("check")} Today's Result Published</div>
-      <div class="date">${nameOf(code)} ${latest.draw_code} • ${fmtDate(latest.draw_date)}</div>
-      <div class="amt">${icon("trophy")} 1st Prize ${fmtAmt(latest.prizes["1st_prize"].amount)}</div>
-      <div class="win">${clean(latest.prizes["1st_prize"].winners[0])}</div>
+      <div class="date">${nameOf(code,latest)} ${latest.draw_code} • ${fmtDate(latest.draw_date)}</div>
+      <div class="amt">${icon("trophy")} 1st Prize ${firstAmt?fmtAmt(firstAmt):""}</div>
+      <div class="win">${first}</div>
       <a class="btn" href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">View Full Result</a>
       <a class="btn alt" href="#checker">Check Ticket</a>`;
-      feed=[["green",`<b>Result published.</b> ${nameOf(code)} ${latest.draw_code} full winning numbers are below.`],
-            ["gold",`<b>1st Prize:</b> ${clean(latest.prizes["1st_prize"].winners[0])} (${fmtAmt(latest.prizes["1st_prize"].amount)})`],
-            ["",`Next draw: <b>${nameOf(n.dc)}</b> ${n.add?"tomorrow":"today"} 3:00 PM IST.`]];
+      feed=[["green",`<b>Result published.</b> ${nameOf(code,latest)} ${latest.draw_code} full winning numbers are below.`],
+            ["gold",`<b>1st Prize:</b> ${first}${firstAmt?" ("+fmtAmt(firstAmt)+")":""}`],
+            ["",`Next draw usually: <b>${nameOf(n.dc)}</b> ${n.add?"tomorrow":"today"} 3:00 PM IST (schedule can change on bumper/postponed days).`]];
       $("#todayWinners").innerHTML=prizeCards(latest);
+    }else if(partial){
+      // Postponed/late draw still updating under its source date.
+      hero=`<span class="newtag livetag">LIVE</span><div class="draw"><span class="livedot big"></span>Live Result Updating</div>
+      <div class="date">${nameOf(code,latest)} ${latest.draw_code} • ${fmtDate(latest.draw_date)}</div>
+      <div class="amt">${icon("trophy")} 1st Prize ${firstAmt?fmtAmt(firstAmt):""}</div>
+      <div class="win">${first||'<span class="waitingwin">Waiting…</span>'}</div>
+      ${liveTiersHTML(latest)}
+      <a class="btn alt" href="#checker">Check Ticket</a>`;
+      feed=[["red",`<b>Updating.</b> ${nameOf(code,latest)} ${latest.draw_code} (${fmtDate(latest.draw_date)}) is still being published — remaining prizes will appear here.`]];
+      $("#todayWinners").innerHTML=partialNoteHTML(latest)+prizeCards(latest,true);
     }else if(n.mins<15*60){
       showCount=true;
       hero=`<div class="draw"><span class="livedot big"></span>Live Draw Today</div>
-      <div class="date">${nameOf(n.todayCode)} (${n.todayCode}) • ${n.todayName} • 3:00 PM IST</div>
-      <div class="amt">${icon("trophy")} 1st Prize ₹1,00,00,000/-</div>
-      <div class="sub">Draw at Gorky Bhavan, Thiruvananthapuram.<br>Keep this page open — result appears here automatically.</div>
-      <a class="btn alt" href="index.html">Yesterday's Result</a>`;
-      feed=[["red",`<b>Waiting for draw.</b> ${nameOf(n.todayCode)} draw starts today 3:00 PM IST.`],
-            ["",`Latest published result: <a href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">${nameOf(code)} ${latest.draw_code}</a> (${fmtDate(latest.draw_date)}), 1st Prize ${clean(latest.prizes["1st_prize"].winners[0])}.`],
-            ["gold","Ticket price ₹50. Check your ticket below after the result."]];
-      $("#todayWinners").innerHTML='<p class="muted">Today\'s winners will appear here after the 3:00 PM draw.</p>';
+      <div class="date">Usually ${nameOf(n.todayCode)} (${n.todayCode}) • ${n.todayName} • 3:00 PM IST</div>
+      <div class="amt">${icon("trophy")} Draw at 3:00 PM IST</div>
+      <div class="sub">Gorky Bhavan, Thiruvananthapuram. Bumper or postponed draws can change the lottery/amount — the actual draw name and prizes will show here from the result itself.<br>Keep this page open — prizes appear here as they are drawn.</div>
+      <a class="btn alt" href="index.html">Latest Published Result</a>`;
+      feed=[["red",`<b>Waiting for draw.</b> Today's draw starts 3:00 PM IST (usually ${nameOf(n.todayCode)}).`],
+            ["",`Latest published result: <a href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">${nameOf(code,latest)} ${latest.draw_code}</a> (${fmtDate(latest.draw_date)})${first?", 1st Prize "+first:""}.`],
+            ["gold","Check your ticket below after prizes start appearing."]];
+      $("#todayWinners").innerHTML=liveTiersHTML(null);
     }else{
       hero=`<div class="draw"><span class="livedot big"></span>Draw In Progress</div>
-      <div class="date">${nameOf(n.todayCode)} (${n.todayCode}) • ${n.todayName}</div>
+      <div class="date">Usually ${nameOf(n.todayCode)} (${n.todayCode}) • ${n.todayName}</div>
       <div class="amt">Numbers are being drawn…</div>
-      <div class="sub">Full result usually by about 4:00 PM IST.<br>This page checks every minute and updates itself.</div>
+      <div class="sub">Prizes appear here as soon as each is confirmed — 1st, consolation, 2nd, 3rd, then the rest.<br>This page refreshes itself every minute; tap Refresh to check now.</div>
       <a class="btn alt" href="index.html">Latest Published Result</a>`;
-      feed=[["red",`<b>Live now.</b> ${nameOf(n.todayCode)} draw started at 3:00 PM IST at Gorky Bhavan.`],
-            ["",`Waiting for full numbers. Last published: <a href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">${nameOf(code)} ${latest.draw_code}</a> (${fmtDate(latest.draw_date)}).`],
-            ["green","As soon as the full result is confirmed, winners and ticket checker appear on this page."]];
-      $("#todayWinners").innerHTML='<p class="muted">Updating… winners will appear here as soon as the full result is published.</p>';
+      feed=[["red",`<b>Live now.</b> Today's draw started at 3:00 PM IST at Gorky Bhavan.`],
+            ["",`Waiting for confirmed numbers. Last published: <a href="result.html?file=${encodeURIComponent(latest.draw_code+"-"+latest.draw_date+".json")}">${nameOf(code,latest)} ${latest.draw_code}</a> (${fmtDate(latest.draw_date)}).`],
+            ["green","As soon as a prize is confirmed, it appears below and the ticket checker works on published prizes."]];
+      $("#todayWinners").innerHTML=liveTiersHTML(null);
     }
     $("#liveHero").innerHTML=hero;
     $("#liveFeed").innerHTML=feed.map(f=>`<div class="feeditem"><span class="dot ${f[0]}"></span><div>${f[1]}</div></div>`).join("");
     $("#countCard").style.display=showCount?"":"none";
-    if(showCount)$("#countNote").textContent=`${nameOf(n.todayCode)} draw today 3:00 PM IST, Gorky Bhavan, Thiruvananthapuram.`;
-    if(!$("#checkerSlot").innerHTML){$("#checkerSlot").innerHTML=checkerHTML();applyLang();}
-    wireChecker(latest);
+    if(showCount)$("#countNote").textContent=`Today's draw 3:00 PM IST, Gorky Bhavan, Thiruvananthapuram.`;
+    const keep=($("#ticketInput")||{}).value||"";
+    $("#checkerSlot").innerHTML=checkerHTML();wireChecker(latest);
+    if(keep)$("#ticketInput").value=keep;
+    applyLang();
   }
   render();applyLang();
-  // countdown every second; re-check data every 60s during 3-5:30pm or until today's result lands
   setInterval(()=>{
     const n=nextDrawInfo();
     if(n.mins<15*60&&latest.draw_date!==istDateStr(n.now)){
@@ -331,11 +481,11 @@ async function livePage(){
       const el=$("#countdown");if(el)el.textContent=`${h}:${mi}:${se}`;
     }
   },1000);
-  setInterval(async()=>{
-    try{const b=await loadBundle(true);const fresh=b.draws[b.latest];
-      if(fresh&&(fresh.draw_date!==latest.draw_date||fresh.draw_code!==latest.draw_code)){latest=fresh;}
-      render();}catch(e){}
-  },60000);
+  wireLiveRefresh(async b=>{
+    const fresh=b.draws[b.latest];
+    if(fresh)latest=fresh;
+    render();
+  },()=>isPartial(latest));
 }
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{chromeInit();headerInit();const p=document.body.dataset.page;
   ({home:homePage,result:resultPage,search:searchPage,downloads:downloadsPage,live:livePage,stats:statsPage,lucky:luckyPage}[p]||(()=>{}))().catch(e=>{console.error(e);const el=$("#error");if(el)el.textContent="Could not load data. Please refresh.";});});
@@ -401,7 +551,8 @@ function chromeInit(){
   // Ask AI
   const QA=[
     ["Today's result?",async()=>{const d=await getDraw("latest.json");const c=(d.draw_code||"").split("-")[0];
-      return `Latest: <b>${nameOf(c)} ${d.draw_code}</b> (${fmtDate(d.draw_date)}), 1st Prize <b>${clean(d.prizes["1st_prize"].winners[0])}</b>. <a href="result.html?file=${encodeURIComponent(d.draw_code+"-"+d.draw_date+".json")}">Full result</a>`;}],
+      const first=clean(tierWinners(d,"1st_prize")[0]||"Waiting…");
+      return `Latest: <b>${nameOf(c,d)} ${d.draw_code}</b> (${fmtDate(d.draw_date)})${isPartial(d)?" — live, still updating":""}, 1st Prize <b>${first}</b>. <a href="result.html?file=${encodeURIComponent(d.draw_code+"-"+d.draw_date+".json")}">Result</a>`;}],
     ["What time is the result?",async()=>{const n=nextDrawInfo();
       return `Draw is every day <b>3:00 PM IST</b> at Gorky Bhavan, Thiruvananthapuram. Full numbers usually by about 4:00 PM. Next: <b>${nameOf(n.dc)}</b> ${n.add?"tomorrow":"today"}. See the <a href="live.html">Live page</a>.`;}],
     ["How do I check my ticket?",async()=>"Use the <b>Check Ticket</b> box on the home page, tap the camera button to scan your ticket, or use <a href=\"search.html\">Search</a> to check all saved draws."],
@@ -513,7 +664,7 @@ function barRows(rows,gold){
 }
 async function statsPage(){
   const bundle=await loadBundle();
-  const draws=Object.values(bundle.draws).sort((a,b)=>(b.draw_date||"").localeCompare(a.draw_date||""));
+  const draws=Object.values(bundle.draws).filter(d=>!isPartial(d)).sort((a,b)=>(b.draw_date||"").localeCompare(a.draw_date||""));
   $("#statTotal").textContent=draws.length+" draws saved";
   $("#statRange").textContent=draws.length?fmtDate(draws[draws.length-1].draw_date)+" to "+fmtDate(draws[0].draw_date):"";
   const last4=new Map(),digits=Array(10).fill(0),ending=Array(10).fill(0),byLot=new Map(),district=new Map();
@@ -545,7 +696,7 @@ async function statsPage(){
 /* ---- Lucky Hub (entertainment only; past patterns do not predict) ---- */
 async function luckyPage(){
   const bundle=await loadBundle();
-  const draws=Object.values(bundle.draws);
+  const draws=Object.values(bundle.draws).filter(d=>!isPartial(d));
   $("#luckyDraws").textContent=draws.length;
   const six=new Map(),four=new Map();
   const bump=(m,k)=>m.set(k,(m.get(k)||0)+1);

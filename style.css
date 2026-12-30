@@ -441,3 +441,26 @@ footer{font-size:13px}
 .arrows .svgic{width:20px;height:20px}
 .msgic{width:19px;height:19px;vertical-align:-4px;margin-right:2px}
 .x .svgic,.scanround .svgic{width:20px;height:20px}
+
+/* ===== Live partial result + refresh (30 Dec) ===== */
+.refreshbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0 2px}
+.refreshbtn{display:inline-flex;align-items:center;gap:7px}
+.refreshbtn .svgic{width:18px;height:18px}
+.refreshbtn.spinning .svgic{animation:refreshspin .8s linear infinite}
+@keyframes refreshspin{to{transform:rotate(360deg)}}
+.lastchecked{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.refreshnote{font-size:12.5px;margin:2px 0 8px}
+.livetiers{margin:12px auto 6px;max-width:520px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.livetier{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff1c;border:1px solid #ffffff33;border-radius:12px;padding:8px 12px}
+.livetier .lt-label{font-weight:800;font-size:14px;white-space:nowrap}
+.livetier .lt-label small{opacity:.75;font-weight:600}
+.livetier .lt-num{font-weight:900;font-variant-numeric:tabular-nums;text-align:right;word-break:break-word}
+.livetier.waiting{opacity:.75}
+.livetier .lt-wait{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-style:italic}
+.hero .livetier{color:#fff}
+.partialnote{border:2px solid var(--red);line-height:1.55}
+.waitingcard{opacity:.8}
+.waitingwin{font-size:.55em;font-style:italic;opacity:.9}
+.livepill{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;vertical-align:middle;letter-spacing:.4px}
+.newtag.livetag{background:var(--red)}
+.drawcard .newtag.livetag{position:absolute}

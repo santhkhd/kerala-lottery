@@ -5,7 +5,8 @@ import re
 import urllib3
 import time
 import logging
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+import html as _html
 from bs4 import BeautifulSoup, Tag
 from typing import Optional, Dict, Any
 
@@ -30,64 +31,30 @@ HEADERS = {
 # HELPERS
 # ==========================================
 def get_today_date_str():
-    return datetime.now().strftime("%Y-%m-%d")
+    # IST always (GitHub runners are UTC; draw day is Indian date)
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
 
 
 def extract_amount_from_label(label: str) -> Optional[int]:
-
+    """Prize amount from a heading like '1st Prize Rs.12 Crore',
+    '2nd Prize Rs.30,00,000/-' or '9th Prize Rs.300/-'. Crore/Lakh are
+    checked before the plain Rs. number, otherwise 'Rs.12 Crore'
+    would be misread as Rs.12."""
     if not label:
         return None
-
-    cleaned = re.sub(r'[\s,\-/\\]', '', label)
-
-    # Rs.120000000
-    m_rs = re.search(
-        r'(?:Rs|Rs\.|Rs:)\s*[:\.]?\s*(\d+)',
-        cleaned,
-        re.I
-    )
-
-    if m_rs:
-        try:
-            return int(m_rs.group(1))
-        except:
-            pass
-
-    # 12 Crore
-    m_crore = re.search(
-        r'(\d+(?:\.\d+)?)\s*(?:Crore|Crores|Cr)',
-        label,
-        re.I
-    )
-
-    if m_crore:
-        try:
-            return int(float(m_crore.group(1)) * 10000000)
-        except:
-            pass
-
-    # 10 Lakh
-    m_lakh = re.search(
-        r'(\d+(?:\.\d+)?)\s*(?:Lakh|Lakhs|L)',
-        label,
-        re.I
-    )
-
-    if m_lakh:
-        try:
-            return int(float(m_lakh.group(1)) * 100000)
-        except:
-            pass
-
-    # Generic large number
-    m_generic = re.search(r'\b(\d{3,10})\b', cleaned)
-
-    if m_generic:
-        try:
-            return int(m_generic.group(1))
-        except:
-            pass
-
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:Crore|Crores|Cr)\b", label, re.I)
+    if m:
+        return int(float(m.group(1)) * 10000000)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:Lakh|Lakhs)\b", label, re.I)
+    if m:
+        return int(float(m.group(1)) * 100000)
+    cleaned = re.sub(r"[\s,\-/\\]", "", label)
+    m = re.search(r"(?:Rs|₹)\.?\s*(\d{3,10})", cleaned, re.I)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"\b(\d{3,10})\b", cleaned)
+    if m:
+        return int(m.group(1))
     return None
 
 
@@ -168,20 +135,42 @@ def fetch_with_retries(url, attempts=3):
     return None
 
 
+BUMPER_CODES = {"BR", "VB", "MC", "MY", "RK", "ON", "XM"}
+
+
+def is_bumper(data):
+    """Bumper draws have different amounts/counts (e.g. 1st Rs.12-30 crore,
+    several 2nd/3rd winners, only 4 consolation, huge lower tiers, and
+    sometimes no 9th prize). Detect from source data, never from weekday."""
+    if not data:
+        return False
+    if str(data.get("lottery_code") or "").upper() in BUMPER_CODES:
+        return True
+    if "BUMPER" in str(data.get("lottery_name") or "").upper():
+        return True
+    amount = ((data.get("prizes") or {}).get("1st_prize") or {}).get("amount") or 0
+    try:
+        return int(re.sub(r"\D", "", str(amount)) or 0) > 10000000
+    except Exception:
+        return False
+
+
+def _cleaned_winners(data, tier):
+    winners = ((data.get("prizes") or {}).get(tier) or {}).get("winners") or []
+    return [re.sub(r"\(.*?\)", "", str(w)).strip().upper() for w in winners if str(w).strip()]
+
+
 def is_complete(data):
-    """Refuse partial/wrong results: all tiers, sane counts, unique numbers."""
+    """Refuse partial/wrong results. Weekly: strict counts. Bumper: top
+    tiers present, most tiers present, and a large lower tier (so a
+    half-published bumper is not mistaken for complete), with amounts
+    and counts taken from the source, not weekly assumptions."""
     if not data or not data.get("prizes"):
         return False
     prizes = data["prizes"]
-    need = {"1st_prize":1,"consolation_prize":5,"2nd_prize":1,"3rd_prize":1,
-            "4th_prize":10,"5th_prize":3,"6th_prize":10,"7th_prize":20,
-            "8th_prize":20,"9th_prize":50}
-    for tier, minimum in need.items():
-        winners = (prizes.get(tier) or {}).get("winners") or []
-        cleaned = [re.sub(r"\(.*?\)","",str(w)).strip().upper() for w in winners]
-        if len(cleaned) < minimum:
-            log.warning("Incomplete: %s has %s winners (need %s)", tier, len(cleaned), minimum)
-            return False
+    # format + uniqueness for every tier the source gives (incl. extra tiers)
+    for tier in prizes:
+        cleaned = _cleaned_winners(data, tier)
         if len(set(cleaned)) != len(cleaned):
             log.warning("Invalid: duplicate numbers in %s", tier)
             return False
@@ -189,12 +178,163 @@ def is_complete(data):
             if not re.match(r"^([A-Z]{2} ?\d{6}|\d{4})$", w):
                 log.warning("Invalid number format in %s: %s", tier, w)
                 return False
+    if is_bumper(data):
+        if len(_cleaned_winners(data, "1st_prize")) != 1:
+            return False
+        for tier in ("consolation_prize", "2nd_prize", "3rd_prize"):
+            if len(_cleaned_winners(data, tier)) < 1:
+                log.warning("Incomplete bumper: %s missing", tier)
+                return False
+        present = [t for t in prizes if _cleaned_winners(data, t)]
+        total = sum(len(_cleaned_winners(data, t)) for t in present)
+        big_lower = any(len(_cleaned_winners(data, t)) >= 50
+                        for t in ("7th_prize", "8th_prize", "9th_prize", "10th_prize"))
+        if len(present) < 7 or not (big_lower or total >= 200):
+            log.warning("Incomplete bumper: %s tiers, %s winners", len(present), total)
+            return False
+        return True
+    need = {"1st_prize":1,"consolation_prize":5,"2nd_prize":1,"3rd_prize":1,
+            "4th_prize":10,"5th_prize":3,"6th_prize":10,"7th_prize":20,
+            "8th_prize":20,"9th_prize":50}
+    for tier, minimum in need.items():
+        if len(_cleaned_winners(data, tier)) < minimum:
+            log.warning("Incomplete: %s has %s winners (need %s)",
+                        tier, len(_cleaned_winners(data, tier)), minimum)
+            return False
     return True
 
 
 def first_prize_digits(data):
     w = ((data.get("prizes") or {}).get("1st_prize") or {}).get("winners") or [""]
     return re.sub(r"\D", "", str(w[0]))[-6:]
+
+
+# ==========================================
+# LIVE PARTIAL RESULTS
+# ==========================================
+# During the draw, top tiers appear before the full list. A tier is
+# published early only when it is well-formed AND confirmed: either the
+# structured API reports it with no other source disagreeing, or >=2
+# independent sources agree on the exact winner set. Lower tiers are
+# published early only once they reach their complete minimum count.
+COMPLETE_MIN = {"1st_prize": 1, "consolation_prize": 5, "2nd_prize": 1,
+                "3rd_prize": 1, "4th_prize": 10, "5th_prize": 3,
+                "6th_prize": 10, "7th_prize": 20, "8th_prize": 20,
+                "9th_prize": 50}
+TOP_TIERS = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize"]
+
+
+def _clean_winner(w):
+    return re.sub(r"\(.*?\)", "", str(w)).strip().upper()
+
+
+def tier_winners(data, tier):
+    return [_clean_winner(w) for w in
+            ((data.get("prizes") or {}).get(tier) or {}).get("winners") or []]
+
+
+def tier_is_valid(data, tier):
+    """Well-formed tier with enough winners to publish on its own."""
+    winners = [w for w in tier_winners(data, tier) if w]
+    if not winners:
+        return False
+    if is_bumper(data):
+        # 1st is a single ticket; consolation/2nd/3rd may have several.
+        if tier == "1st_prize" and len(winners) != 1:
+            return False
+    elif tier in TOP_TIERS:
+        if tier == "consolation_prize":
+            if len(winners) < 5:
+                return False
+        elif len(winners) != 1:
+            return False
+    elif tier in COMPLETE_MIN and len(winners) < COMPLETE_MIN[tier]:
+        return False
+    if len(set(winners)) != len(winners):
+        return False
+    pattern = r"^[A-Z]{2} ?\d{6}$" if tier in TOP_TIERS else r"^([A-Z]{2} ?\d{6}|\d{4})$"
+    return all(re.match(pattern, w) for w in winners)
+
+
+def tier_signature(data, tier):
+    """Comparable winner set, ignoring locations/spacing/order."""
+    return frozenset(re.sub(r"\s+", "", w) for w in tier_winners(data, tier) if w)
+
+
+def build_partial(candidates, today):
+    """Merge confirmed tiers from [(source_name, data), ...] for today.
+
+    Returns a partial draw dict (status live-partial) or None. A tier is
+    included only if >=2 sources agree on it exactly, or the API reports
+    it and no other source reports a different value for that tier.
+    """
+    todays = [(n, d) for n, d in candidates
+              if d and d.get("draw_date") == today and d.get("prizes")]
+    if not todays:
+        return None
+    # All sources must be talking about the same draw code; drop outliers
+    # (e.g. a stale page for a different draw with today's date in slug).
+    codes = {}
+    for name, d in todays:
+        codes.setdefault(f"{d.get('lottery_code')}-{d.get('draw_number')}", []).append((name, d))
+    code, group = max(codes.items(), key=lambda kv: len(kv[1]))
+    if len(codes) > 1:
+        log.warning("Partial: sources split across draw codes %s; using %s",
+                    list(codes), code)
+    prizes, confirmed_by = {}, {}
+    all_tiers = list(TIER_ORDER) + sorted(
+        {t for _, d in group for t in (d.get("prizes") or {})} - set(TIER_ORDER))
+    for tier in all_tiers:
+        reports = [(n, d) for n, d in group if tier_is_valid(d, tier)]
+        if not reports:
+            continue
+        by_sig = {}
+        for name, d in reports:
+            by_sig.setdefault(tier_signature(d, tier), []).append((name, d))
+        # Prefer a signature backed by >=2 sources; else API-only if the
+        # API is the sole reporter (nobody disagrees).
+        chosen = None
+        for sig, reps in by_sig.items():
+            if len(reps) >= 2:
+                chosen = (sig, reps)
+                break
+        if chosen is None and len(by_sig) == 1 and reports[0][0] == "API":
+            chosen = (next(iter(by_sig)), reports)
+        if chosen is None:
+            log.warning("Partial: %s not confirmed (%s source(s), %s distinct "
+                        "value(s)); holding it back", tier, len(reports), len(by_sig))
+            continue
+        sig, reps = chosen
+        src = reps[0][1]
+        prizes[tier] = {"amount": (src["prizes"][tier].get("amount")
+                                   or (0 if is_bumper(src) else prize_amounts.get(tier, 0))),
+                        "label": src["prizes"][tier].get("label") or standard_labels.get(tier, tier.replace("_", " ").title()),
+                        "winners": tier_winners(src, tier)}
+        confirmed_by[tier] = [n for n, _ in reps]
+    if not prizes:
+        return None
+    # Consolation digits must match the 1st prize digits; if both are
+    # present and they disagree, something is wrong - hold consolation.
+    if "1st_prize" in prizes and "consolation_prize" in prizes:
+        first_digits = re.sub(r"\D", "", prizes["1st_prize"]["winners"][0])[-6:]
+        if any(re.sub(r"\D", "", w)[-6:] != first_digits
+               for w in prizes["consolation_prize"]["winners"]):
+            log.warning("Partial: consolation digits != 1st prize digits; "
+                        "holding consolation back")
+            del prizes["consolation_prize"]
+            confirmed_by.pop("consolation_prize", None)
+    if not prizes:
+        return None
+    base = group[0][1]
+    return {"lottery_name": base["lottery_name"],
+            "draw_number": base["draw_number"],
+            "lottery_code": base["lottery_code"],
+            "draw_date": today,
+            "prizes": prizes,
+            "source": "live-partial",
+            "status": "live-partial",
+            "available_tiers": [t for t in all_tiers if t in prizes],
+            "confirmed_by": confirmed_by}
 
 
 # ==========================================
@@ -319,16 +459,18 @@ def parse_api_data(data):
         if api_key in ["1st", "first"]:
             continue
 
+        norm_key = str(api_key).strip().lower().replace(" ", "_")
         my_key = (
             "consolation_prize"
-            if api_key == "consolation"
-            else f"{api_key}_prize"
+            if norm_key == "consolation"
+            else norm_key if norm_key.endswith("_prize")
+            else f"{norm_key}_prize"
         )
 
         label = (
             "Consolation Prize"
-            if api_key == "consolation"
-            else f"{api_key.capitalize()} Prize"
+            if norm_key == "consolation"
+            else f"{str(api_key).strip().capitalize()} Prize"
         )
 
         winners = (
@@ -337,8 +479,15 @@ def parse_api_data(data):
             else [val] if val else []
         )
 
+        # Amount from the source whenever it gives one (bumper amounts
+        # differ); weekly standard amounts are only a fallback.
         amt_val = std_amounts.get(api_key, 0)
-
+        if isinstance(val, dict) and val.get("amount"):
+            try:
+                amt_val = int(re.sub(r"[^\d]", "", str(val["amount"])))
+            except Exception:
+                pass
+            val = val.get("winners") or val.get("numbers") or []
         if api_key in amounts_map:
 
             try:
@@ -551,6 +700,186 @@ def fetch_web_data():
         return None
 
 
+
+# ==========================================
+# WEBSITE FALLBACK SOURCES (2+ must agree)
+# ==========================================
+# Reputable public result sites checked 2026-12-30:
+#  - keralalotteries.net  (Blogger; slug ...-result-ss-552-today-29-12-2026.html)
+#  - kllotteryresult.com  (slug /sthree-sakthi-ss-552-today-result-december-29-2026)
+# Both list prizes as "1st Prize ..." headings followed by numbers, so one
+# defensive text parser handles both. Goodreturns/OnManorama lottery URLs
+# returned 404 when checked, so they are not used.
+WEB_SOURCES = [
+    ("keralalotteries.net", "https://www.keralalotteries.net/"),
+    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),
+]
+TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
+              "4th_prize", "5th_prize", "6th_prize", "7th_prize",
+              "8th_prize", "9th_prize"]
+TIER_HEADING = re.compile(
+    r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|Consolation|Special)\s+Prize\b", re.I)
+STOP_MARKERS = ("advertisement", "repeated numbers", "prize structure",
+                "result yesterday", "live updates", "----")
+
+
+def _page_lines(html_text):
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_text, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", "\n", t)
+    t = _html.unescape(t).replace("\xa0", " ")
+    return [l.strip() for l in t.splitlines() if l.strip()]
+
+
+def parse_result_page(html_text, url):
+    """Parse a result page into the same shape as parse_api_data, or None."""
+    lines = _page_lines(html_text)
+    # locate first heading line for each tier, in page order
+    heads = []
+    seen = set()
+    for i, line in enumerate(lines):
+        m = TIER_HEADING.match(line)
+        if m:
+            key = ("consolation_prize" if m.group(1).lower() == "consolation"
+                   else f"{m.group(1).lower()}_prize")
+            if key not in seen:
+                seen.add(key)
+                heads.append((i, key))
+    # Accept a partial page: headings present must be an in-order subset of
+    # TIER_ORDER (live pages add tiers as they are drawn). Completeness is
+    # judged later by is_complete()/tier_is_valid(), not here.
+    keys = [k for _, k in heads]
+    known = [k for k in keys if k in TIER_ORDER]
+    if not keys or known != [t for t in TIER_ORDER if t in known]:
+        log.warning("Fallback parse: tier headings missing/out of order in %s", url)
+        return None
+    prizes = {}
+    for idx, (start, key) in enumerate(heads):
+        end = heads[idx + 1][0] if idx + 1 < len(heads) else len(lines)
+        section = []
+        for line in lines[start + 1:end]:
+            if any(marker in line.lower() for marker in STOP_MARKERS):
+                break
+            section.append(line)
+        text = " ".join(section)
+        if key in ("1st_prize", "consolation_prize", "2nd_prize", "3rd_prize"):
+            winners = list(dict.fromkeys(
+                f"{a} {b}" for a, b in re.findall(r"\b([A-Z]{2})\s*(\d{6})\b", text)))
+            if key == "1st_prize":
+                winners = winners[:1]
+        else:
+            # last-4 numbers only; ignore amounts/dates (not standalone 4-digit
+            # tokens in these sections) and dedupe repeated endings
+            winners = list(dict.fromkeys(re.findall(r"(?<!\d)(\d{4})(?!\d)", text)))
+        heading_amount = extract_amount_from_label(lines[start])
+        prizes[key] = {"amount": heading_amount or prize_amounts.get(key, 0),
+                       "label": standard_labels.get(key, key.replace("_", " ").title()),
+                       "winners": winners}
+    # draw code + date from URL slug (both sites embed them), else page text
+    code_m = re.search(r"\b([A-Z]{2})-(\d{2,4})\b", url.upper())
+    date_m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
+    if date_m:
+        draw_date = f"{date_m.group(3)}-{date_m.group(2)}-{date_m.group(1)}"
+    else:
+        # slug like ...-december-29-2026
+        months = {m: i + 1 for i, m in enumerate(
+            ["january", "february", "march", "april", "may", "june", "july",
+             "august", "september", "october", "november", "december"])}
+        wm = re.search(r"(january|february|march|april|may|june|july|august|"
+                       r"september|october|november|december)-(\d{1,2})-(\d{4})",
+                       url.lower())
+        if not wm:
+            log.warning("Fallback parse: date not found for %s", url)
+            return None
+        draw_date = f"{wm.group(3)}-{months[wm.group(1)]:02d}-{int(wm.group(2)):02d}"
+    if not code_m:
+        log.warning("Fallback parse: code not found for %s", url)
+        return None
+    names = {"BT": "BHAGYATHARA", "SS": "STHREE SAKTHI", "DL": "DHANALEKSHMI",
+             "KN": "KARUNYA PLUS", "SK": "SUVARNA KERALAM", "KR": "KARUNYA",
+             "SM": "SAMRUDHI", "FF": "FIFTY FIFTY", "BR": "BUMPER",
+             "VB": "VISHU BUMPER"}
+    page_text = " ".join(lines).upper()
+    bumper_m = re.search(
+        r"(CHRISTMAS NEW YEAR|THIRUVONAM|POOJA|MONSOON|SUMMER|VISHU)\s+BUMPER",
+        page_text)
+    lottery_name = (bumper_m.group(0) if bumper_m
+                    else names.get(code_m.group(1), "KERALA LOTTERY"))
+    return {"lottery_name": lottery_name,
+            "draw_number": code_m.group(2), "lottery_code": code_m.group(1),
+            "draw_date": draw_date, "prizes": prizes, "source": url}
+
+
+def fetch_web_source(name, home_url, today, accept_dates=None):
+    """Find today's result link on a source homepage and parse it."""
+    try:
+        home = requests.get(home_url, headers=HEADERS, timeout=30)
+        home.raise_for_status()
+        y, mo, d = today.split("-")
+        date_variants = [f"{d}-{mo}-{y}", f"{d}/{mo}/{y}"]
+        links = re.findall(r'href="([^"]+)"', home.text)
+        candidates = []
+        for href in links:
+            low = href.lower()
+            if "result" not in low:
+                continue
+            if any(v in href for v in date_variants) or "today" in low:
+                full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
+                if full not in candidates:
+                    candidates.append(full)
+        for link in candidates[:4]:
+            page = requests.get(link, headers=HEADERS, timeout=30)
+            if page.status_code != 200:
+                continue
+            parsed = parse_result_page(page.text, link)
+            if parsed and parsed["draw_date"] in (accept_dates or {today}):
+                log.info("Fallback source %s parsed %s-%s", name,
+                         parsed["lottery_code"], parsed["draw_number"])
+                return parsed
+        log.warning("Fallback source %s: no parseable today result", name)
+    except Exception as e:
+        log.warning("Fallback source %s failed: %s", name, e)
+    return None
+
+
+def collect_web_sources(today, accept_dates=None):
+    """All parseable today results from web sources, complete or partial.
+
+    Returns [(source_name, data), ...]. The legacy scraper reads the SAME
+    kllotteryresult.com, so it is only a backup parser for that one
+    source - never a second independent vote.
+    """
+    results = []
+    for name, home in WEB_SOURCES:
+        parsed = fetch_web_source(name, home, today, accept_dates)
+        if parsed:
+            results.append((name, parsed))
+    if not any(n == "kllotteryresult.com" for n, _ in results):
+        legacy = fetch_web_data()
+        if legacy and legacy["draw_date"] in (accept_dates or {today}):
+            results.append(("kllotteryresult.com", legacy))
+    return results
+
+
+def fetch_web_fallback_agreed(today, web_sources=None):
+    """Publish only if >=2 independent sites are complete AND agree on 1st prize."""
+    if web_sources is None:
+        web_sources = collect_web_sources(today)
+    results = [(n, d) for n, d in web_sources if is_complete(d)]
+    for name, d in web_sources:
+        if not is_complete(d):
+            log.warning("Fallback source %s incomplete; not counting it as complete", name)
+    if len(results) < 2:
+        log.warning("Fallback: only %s complete source(s); NOT publishing complete, retry next run",
+                    len(results))
+        return None
+    firsts = {first_prize_digits(r) for _, r in results}
+    if len(firsts) != 1:
+        log.warning("Fallback sources disagree on 1st prize %s; NOT publishing", firsts)
+        return None
+    log.info("Fallback: %s sources agree on 1st prize %s",
+             [n for n, _ in results], firsts.pop())
+    return results[0][1]
+
 # ==========================================
 # SAVE JSON
 # ==========================================
@@ -559,6 +888,8 @@ def save_data(data):
     if not data:
         return False
 
+    status = data.get("status") or "complete"
+    ist = timezone(timedelta(hours=5, minutes=30))
     output = {
         "lottery_name": data["lottery_name"],
         "draw_number": data["draw_number"],
@@ -566,8 +897,14 @@ def save_data(data):
         "venue": "GORKY BHAVAN NEAR BAKERY JUNCTION THIRUVANANTHAPURAM",
         "prizes": data["prizes"],
         "draw_code": f"{data['lottery_code']}-{data['draw_number']}",
-        "downloadLink": ""
+        "downloadLink": "",
+        "status": status,
+        "available_tiers": [t for t in TIER_ORDER if t in (data.get("prizes") or {})]
+                           + sorted(set(data.get("prizes") or {}) - set(TIER_ORDER)),
+        "updated_at_ist": datetime.now(ist).strftime("%Y-%m-%d %H:%M:%S IST"),
     }
+    if data.get("confirmed_by"):
+        output["confirmed_by"] = data["confirmed_by"]
 
     filename = (
         f"{data['lottery_code']}-"
@@ -582,6 +919,18 @@ def save_data(data):
             bundle = json.load(open("data_bundle.json", encoding="utf-8"))
         except Exception as e:
             log.warning("Could not read data_bundle.json, starting fresh: %s", e)
+    existing = (bundle.get("draws") or {}).get(filename) or {}
+    if status == "live-partial" and existing:
+        if (existing.get("status") or "complete") == "complete":
+            log.warning("Refusing to overwrite complete %s with partial", filename)
+            return False
+        # Never regress: keep tiers already published if this run's
+        # sources temporarily lack them (and do not contradict them).
+        for tier, prize in (existing.get("prizes") or {}).items():
+            if tier not in output["prizes"]:
+                output["prizes"][tier] = prize
+        output["available_tiers"] = ([t for t in TIER_ORDER if t in output["prizes"]]
+                                      + sorted(set(output["prizes"]) - set(TIER_ORDER)))
     bundle.setdefault("draws", {})[filename] = output
     latest_fn = bundle.get("latest")
     latest_date = (bundle["draws"].get(latest_fn) or {}).get("draw_date", "")
@@ -611,51 +960,95 @@ def save_data(data):
 def main():
 
     today = get_today_date_str()
-
+    yesterday = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
     print(f"--- Starting Update ({today}) ---")
+    # Postponed / late-published draws: the source date/code/name are
+    # authoritative, not the weekday schedule. A draw dated yesterday
+    # is still accepted if we do not already have it complete (it may
+    # have been postponed to today or published late); today's draw
+    # always takes preference when both appear.
+    accept_dates = {today, yesterday}
 
-    # Try API (+ optional second source agreement check)
-    api_raw = fetch_with_retries(API_URL)
-    api_clean = parse_api_data(api_raw)
-    if FALLBACK_API_URL and api_clean and api_clean["draw_date"] == today and is_complete(api_clean):
+    # Collect every source once: API, optional fallback API, web sites.
+    # Complete results keep the old strict rules; if no complete result
+    # is confirmed yet, confirmed top tiers go out as live-partial so
+    # the site can show 1st/consolation/2nd/3rd as they are drawn.
+    candidates = []
+    api_clean = parse_api_data(fetch_with_retries(API_URL))
+    if api_clean and api_clean["draw_date"] in accept_dates:
+        candidates.append(("API", api_clean))
+    if FALLBACK_API_URL:
         second = parse_api_data(fetch_with_retries(FALLBACK_API_URL))
-        if second and second["draw_date"] == today and is_complete(second):
-            if first_prize_digits(second) != first_prize_digits(api_clean):
-                log.warning("Sources disagree on 1st prize; NOT publishing, will retry.")
-                api_clean = None
-            else:
-                log.info("Two sources agree on 1st prize.")
+        if second and second["draw_date"] in accept_dates:
+            candidates.append(("FALLBACK_API", second))
+    web_sources = collect_web_sources(today, accept_dates)
+    candidates.extend(web_sources)
+    # Prefer today's draw; fall back to yesterday's only if no source
+    # has a draw dated today (postponed/late case).
+    draw_date = today if any(d["draw_date"] == today for _, d in candidates) else yesterday
+    if draw_date != today and candidates:
+        log.info("No draw dated today yet; using source-dated draw %s "
+                 "(postponed or late-published)", draw_date)
+    if draw_date == yesterday:
+        # Ignore a stale yesterday result we already have complete;
+        # only a postponed/late draw still missing or partial matters.
+        existing = {}
+        if os.path.exists("data_bundle.json"):
+            try:
+                existing = json.load(open("data_bundle.json", encoding="utf-8")).get("draws") or {}
+            except Exception:
+                existing = {}
+        def _already_complete(d):
+            fn = f"{d['lottery_code']}-{d['draw_number']}-{d['draw_date']}.json"
+            e = existing.get(fn) or {}
+            return bool(e) and (e.get("status") or "complete") == "complete"
+        candidates = [(n, d) for n, d in candidates if not _already_complete(d)]
+        web_sources = [(n, d) for n, d in web_sources if not _already_complete(d)]
+        if not candidates:
+            draw_date = today
+    candidates = [(n, d) for n, d in candidates if d["draw_date"] == draw_date]
+    web_sources = [(n, d) for n, d in web_sources if d["draw_date"] == draw_date]
+    log.info("Sources for today: %s",
+             [(n, "complete" if is_complete(d) else "partial") for n, d in candidates])
 
-    if api_clean and api_clean["draw_date"] == today and is_complete(api_clean):
-
-        print("API has today's result.")
-
-        save_data(api_clean)
-
+    saved_status = None
+    api_complete = next((d for n, d in candidates
+                         if n == "API" and is_complete(d)), None)
+    other_complete_firsts = {first_prize_digits(d) for n, d in candidates
+                             if n != "API" and is_complete(d)}
+    if api_complete and other_complete_firsts in (set(), {first_prize_digits(api_complete)}):
+        print("API has today's complete result.")
+        if save_data(api_complete):
+            saved_status = "complete"
     else:
+        if api_complete:
+            log.warning("Complete sources disagree on 1st prize; not publishing complete.")
+        web_clean = fetch_web_fallback_agreed(draw_date, web_sources)
+        if web_clean:
+            print("Two website sources agree on today's complete result.")
+            if save_data(web_clean):
+                saved_status = "complete"
 
-        print("API does not have today's result.")
-
-        print("Trying website fallback...")
-
-        web_clean = fetch_web_data()
-
-        if web_clean and web_clean["draw_date"] == today and is_complete(web_clean):
-
-            print("Website has today's result.")
-
-            save_data(web_clean)
-
+    if not saved_status:
+        partial = build_partial(candidates, draw_date)
+        if partial:
+            print(f"Publishing live-partial tiers: {partial['available_tiers']} "
+                  f"confirmed by {partial['confirmed_by']}")
+            if save_data(partial):
+                saved_status = "live-partial"
         else:
-
-            print("No latest result found.")
+            print("No confirmed result (complete or partial) yet.")
 
     # Update status (visible in repo; helps spot a stuck automation)
-    saved_today = False
+    saved_today, result_status, available = False, None, []
     if os.path.exists("data_bundle.json"):
         try:
             _b = json.load(open("data_bundle.json", encoding="utf-8"))
-            saved_today = ((_b.get("draws") or {}).get(_b.get("latest")) or {}).get("draw_date") == today
+            _latest = (_b.get("draws") or {}).get(_b.get("latest")) or {}
+            saved_today = _latest.get("draw_date") in (today, draw_date)
+            if saved_today:
+                result_status = _latest.get("status") or "complete"
+                available = _latest.get("available_tiers") or []
         except Exception:
             saved_today = False
     with open("status.json", "w") as f:
@@ -664,13 +1057,17 @@ def main():
                 "last_check": today,
                 "checked_at_utc": datetime.utcnow().isoformat() + "Z",
                 "today_result_saved": bool(saved_today),
-                "status": "updated" if saved_today else "waiting_for_result",
+                "result_status": result_status,
+                "available_tiers": available,
+                "status": ("updated" if result_status == "complete"
+                           else "live_partial" if result_status == "live-partial"
+                           else "waiting_for_result"),
             },
             f, indent=2
         )
-    if not saved_today:
-        log.warning("Today's result not saved yet; next scheduled run will retry.")
-
+    if result_status != "complete":
+        log.warning("Today's complete result not saved yet (%s); next run retries.",
+                    result_status or "nothing")
     print("Done.")
 
 
