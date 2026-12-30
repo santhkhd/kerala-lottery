@@ -1,1 +1,15 @@
-{"last_check": "2026-12-28", "status": "checked"}
+{
+  "last_check": "2026-12-30",
+  "checked_at_utc": "2026-12-30T09:58:06.014314Z",
+  "today_result_saved": true,
+  "result_status": "live-partial",
+  "available_tiers": [
+    "1st_prize",
+    "2nd_prize",
+    "3rd_prize",
+    "4th_prize",
+    "5th_prize",
+    "6th_prize"
+  ],
+  "status": "live_partial"
+}
