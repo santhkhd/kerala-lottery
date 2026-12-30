@@ -425,3 +425,19 @@ footer{font-size:13px}
 #luckyShow{font-size:17px;padding:14px 28px}
 #luckyNumbers[hidden]{display:none}
 .officialpdf{text-decoration:none}
+/* modern svg icons alignment */
+.fieldbtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%}
+.fieldbtn .svgic{width:21px;height:21px}
+.fieldbtn.star.on{color:#f5b301}.fieldbtn.star.on .svgic{fill:#f5b301}
+.cambtn{display:inline-flex;align-items:center;justify-content:center}
+.cambtn .svgic{width:26px;height:26px}
+.datefield .cal{display:inline-flex;align-items:center;color:var(--muted)}
+.datefield .cal .svgic{width:21px;height:21px}
+.segtab{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.segtab .svgic{width:19px;height:19px;flex:none}
+.bigsearch{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.bigsearch .svgic{width:20px;height:20px}
+.arrows button{display:inline-flex;align-items:center;justify-content:center}
+.arrows .svgic{width:20px;height:20px}
+.msgic{width:19px;height:19px;vertical-align:-4px;margin-right:2px}
+.x .svgic,.scanround .svgic{width:20px;height:20px}

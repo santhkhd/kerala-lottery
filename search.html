@@ -19,37 +19,37 @@
 <main>
 <section class="card searchcard">
 <div class="segtabs" role="tablist">
-<button class="segtab on" id="tabSingle" role="tab">▦ Single Search</button>
-<button class="segtab" id="tabBatch" role="tab">▤ Batch Search</button>
+<button class="segtab on" id="tabSingle" role="tab"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/></svg> Single Search</button>
+<button class="segtab" id="tabBatch" role="tab"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg> Batch Search</button>
 </div>
 <div id="singlePane">
 <label class="flabel" for="ticketInput">Ticket Number <span class="ml">(ലോട്ടറി നമ്പർ)</span></label>
 <div class="ticketrow">
 <div class="ticketfield">
 <input type="text" id="ticketInput" placeholder="e.g. MJ 136429" maxlength="10" autocomplete="off">
-<button class="fieldbtn mic" id="micBtn" aria-label="Voice input" title="Voice input">🎤</button>
-<button class="fieldbtn star" id="favBtn" aria-label="Save favourite" title="Save favourite">☆</button>
+<button class="fieldbtn mic" id="micBtn" aria-label="Voice input" title="Voice input"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
+<button class="fieldbtn star" id="favBtn" aria-label="Save favourite" title="Save favourite"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg></button>
 </div>
-<button class="cambtn" id="scanBtn" aria-label="Scan ticket barcode">📷</button>
+<button class="cambtn" id="scanBtn" aria-label="Scan ticket barcode"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
 </div>
 <div class="favrow" id="favRow"></div>
 <label class="flabel" for="drawDate">Draw Date Filter <span class="ml">(തീയതി തിരഞ്ഞെടുക്കുക)</span></label>
 <div class="daterow">
-<div class="datefield"><span class="cal">📅</span><input type="date" id="drawDate"><span class="datelabel" id="dateLabel"></span>
-<button class="fieldbtn" id="clearDate" aria-label="Clear date, search all draws">✕</button></div>
+<div class="datefield"><span class="cal"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><input type="date" id="drawDate"><span class="datelabel" id="dateLabel"></span>
+<button class="fieldbtn" id="clearDate" aria-label="Clear date, search all draws"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 </div>
-<p class="muted small" id="dateHint">Showing latest draw. Clear ✕ to search <b>All Draws</b>.</p>
+<p class="muted small" id="dateHint">Showing latest draw. Clear (×) to search <b>All Draws</b>.</p>
 <div class="orline"><span>OR SELECT RECENT DRAW</span></div>
 <div class="recenthead"><div><b>Recent Published Draws</b><br><span class="ml muted">(സമീപകാല നറുക്കെടുപ്പുകൾ):</span></div>
-<div class="arrows"><button id="carPrev" aria-label="Previous draws">‹</button><button id="carNext" aria-label="Next draws">›</button></div></div>
+<div class="arrows"><button id="carPrev" aria-label="Previous draws"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><button id="carNext" aria-label="Next draws"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button></div></div>
 <div class="carousel" id="recentCarousel"></div>
-<p class="center"><button class="btn blue bigsearch" id="searchBtn">🔍 Search</button></p>
+<p class="center"><button class="btn blue bigsearch" id="searchBtn"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg> Search</button></p>
 </div>
 <div id="batchPane" hidden>
 <label class="flabel" for="batchInput">Batch Tickets <span class="ml">(ഒന്നിലധികം നമ്പറുകൾ)</span></label>
 <textarea id="batchInput" rows="6" placeholder="One ticket per line, e.g.&#10;SM 307296&#10;MJ 136429&#10;7296"></textarea>
 <p class="muted small">Each number is checked in the selected draw above, or all draws if date is cleared.</p>
-<p class="center"><button class="btn blue bigsearch" id="batchBtn">🔍 Check All Tickets</button></p>
+<p class="center"><button class="btn blue bigsearch" id="batchBtn"><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg> Check All Tickets</button></p>
 </div>
 <div class="msg" id="checkMsg"></div>
 <div id="searchResults"></div>

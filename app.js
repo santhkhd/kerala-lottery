@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const ICONS={home:`<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>`,search:`<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>`,star:`<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>`,ticket:`<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>`,camera:`<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>`,moon:`<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>`,sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,globe:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,download:`<path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/>`,flame:`<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5-.5-5 0-7Z"/>`,repeat:`<path d="m17 3 4 4-4 4"/><path d="M3 11v-1a3 3 0 0 1 3-3h15M7 21l-4-4 4-4"/><path d="M21 13v1a3 3 0 0 1-3 3H3"/>`,snow:`<path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3"/>`,dice:`<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>`,trophy:`<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/>`,clock:`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,file:`<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/>`,pin:`<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>`,building:`<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6Z"/>`,alert:`<path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5v.5"/>`,tv:`<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>`,play:`<path d="M7 4.5v15l13-7.5Z"/>`,share:`<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>`,spark:`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>`,phone:`<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/>`,check:`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/>`,x:`<path d="M5 5l14 14M19 5L5 19"/>`,zap:`<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>`,barcode:`<path d="M4 5v14M8 5v14M11 5v14M15 5v14M17 5v14M20 5v14"/>`};
+const ICONS={home:`<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>`,search:`<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>`,star:`<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>`,ticket:`<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>`,camera:`<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>`,moon:`<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>`,sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,globe:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,download:`<path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/>`,flame:`<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5-.5-5 0-7Z"/>`,repeat:`<path d="m17 3 4 4-4 4"/><path d="M3 11v-1a3 3 0 0 1 3-3h15M7 21l-4-4 4-4"/><path d="M21 13v1a3 3 0 0 1-3 3H3"/>`,snow:`<path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3"/>`,dice:`<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>`,trophy:`<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/>`,clock:`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,file:`<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/>`,pin:`<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>`,building:`<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6Z"/>`,alert:`<path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5v.5"/>`,tv:`<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>`,play:`<path d="M7 4.5v15l13-7.5Z"/>`,share:`<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>`,spark:`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>`,phone:`<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/>`,check:`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/>`,x:`<path d="M5 5l14 14M19 5L5 19"/>`,zap:`<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>`,barcode:`<path d="M4 5v14M8 5v14M11 5v14M15 5v14M17 5v14M20 5v14"/>`,mic:`<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>`,calendar:`<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>`,layers:`<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>`,list:`<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>`,chevL:`<path d="m14.5 5.5-6 6.5 6 6.5"/>`,chevR:`<path d="m9.5 5.5 6 6.5-6 6.5"/>`,lock:`<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>`,dots:`<path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>`,shareUp:`<path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v8h14v-8"/>`,frown:`<circle cx="12" cy="12" r="9"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>`,party:`<path d="m5 21 3.5-9L18 8.5 8.5 12Z"/><path d="M15 3v2M20 6l-1.5 1.5M19 11h2"/>`};
 function icon(n,c){return `<svg class="svgic ${c||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;}
 
 const NAMES={BT:"Bhagyathara",SS:"Sthree Sakthi",DL:"Dhanalekshmi",KN:"Karunya Plus",SK:"Suvarna Keralam",KR:"Karunya",SM:"Samrudhi",BR:"Bumper",VB:"Vishu Bumper",FF:"Fifty Fifty"};
@@ -61,8 +61,8 @@ function checkerHTML(){return `<section class="card" id="checker"><h2 data-i="ch
 function wireChecker(data){const b=$("#checkBtn");if(!b)return;
   const run=()=>{const r=checkTicket(data,$("#ticketInput").value),m=$("#checkMsg");
     if(!r.ok){m.className="msg lose";m.textContent=r.error;return;}
-    if(r.win){m.className="msg win";m.textContent=`🎉 Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) – ${r.winner}`;}
-    else{m.className="msg lose";m.textContent="😔 Better luck next time. This number did not win in this draw.";}};
+    if(r.win){m.className="msg win";m.innerHTML=icon("trophy","msgic")+` Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) – ${r.winner}`;}
+    else{m.className="msg lose";m.innerHTML=icon("frown","msgic")+" Better luck next time. This number did not win in this draw.";}};
   b.addEventListener("click",run);
   $("#ticketInput").addEventListener("keydown",e=>{if(e.key==="Enter")run();});}
 function drawCard(m,isNew){
@@ -167,7 +167,7 @@ async function searchPage(){
   const niceDate=d=>{if(!d)return"All Draws";const dt=new Date(d+"T00:00:00");return dt.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});};
   function syncDate(){
     if(selected){dateIn.value=selected.date;dateLabel.textContent=niceDate(selected.date);
-      hint.innerHTML=`Checking <b>${nameOf(selected.code)} ${selected.code}-${selected.draw_number}</b> (${fmtDate(selected.date)}). Clear ✕ for <b>All Draws</b>.`;}
+      hint.innerHTML=`Checking <b>${nameOf(selected.code)} ${selected.code}-${selected.draw_number}</b> (${fmtDate(selected.date)}). Clear (×) for <b>All Draws</b>.`;}
     else{dateIn.value="";dateLabel.textContent="All Draws";
       hint.innerHTML="Searching <b>All Draws</b> (newest first). Pick a date or recent draw to check one draw.";}
     $$("#recentCarousel .rcard").forEach(c=>c.classList.toggle("sel",!!selected&&c.dataset.file===selected.filename));
@@ -200,8 +200,8 @@ async function searchPage(){
   const favKey="favTickets";
   const getFavs=()=>{try{return JSON.parse(localStorage.getItem(favKey)||"[]");}catch(e){return[];}};
   function renderFavs(){const f=getFavs();
-    $("#favRow").innerHTML=f.length?`<span class="muted small">★ Favourites:</span> `+f.map(x=>`<button class="favchip" data-fav="${x}">${x}</button>`).join(" "):"";
-    $("#favBtn").textContent=f.includes($("#ticketInput").value.trim().toUpperCase())?"★":"☆";
+    $("#favRow").innerHTML=f.length?`<span class="muted small">${icon("star","msgic")} Favourites:</span> `+f.map(x=>`<button class="favchip" data-fav="${x}">${x}</button>`).join(" "):"";
+    $("#favBtn").innerHTML=icon("star");$("#favBtn").classList.toggle("on",f.includes($("#ticketInput").value.trim().toUpperCase()));
     $("#favBtn").classList.toggle("on",f.includes($("#ticketInput").value.trim().toUpperCase()));}
   $("#favRow").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b){$("#ticketInput").value=b.dataset.fav;renderFavs();}});
   $("#favBtn").addEventListener("click",()=>{const v=$("#ticketInput").value.trim().toUpperCase();if(!v)return;
@@ -213,7 +213,7 @@ async function searchPage(){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#checkMsg");
     if(!SR){m.className="msg lose";m.textContent="Voice input is not supported in this browser. Please type the number.";return;}
     const rec=new SR();rec.lang="en-IN";rec.interimResults=false;
-    $("#micBtn").classList.add("listening");m.className="msg win";m.textContent="🎤 Listening… say your ticket number";
+    $("#micBtn").classList.add("listening");m.className="msg win";m.innerHTML=icon("mic","msgic")+" Listening… say your ticket number";
     rec.onresult=e=>{const t=e.results[0][0].transcript.toUpperCase();
       const num=t.replace(/[^A-Z0-9]/g,"");$("#ticketInput").value=num.slice(0,8);renderFavs();};
     rec.onerror=()=>{m.className="msg lose";m.textContent="Could not hear. Please try again or type the number.";};
@@ -239,10 +239,10 @@ async function searchPage(){
     if(res.draw){const d=res.draw;
       if(!res.ok)return`<div class="rescard lose"><b>${q}</b><br>${res.error}</div>`;
       return res.win
-        ?`<div class="rescard win"><div class="restitle">🎉 Congratulations! Winning Ticket</div><b>${q}</b> won <b>${res.label} (${fmtAmt(res.amount)})</b><br>${nameOf(d.code)} ${d.code}-${d.draw_number} • ${fmtDate(d.date)}<br><a href="result.html?file=${encodeURIComponent(d.filename)}">View Full Result</a></div>`
-        :`<div class="rescard lose"><div class="restitle">😔 Not a Winning Ticket</div><b>${q}</b> did not win in ${nameOf(d.code)} ${d.code}-${d.draw_number} (${fmtDate(d.date)}).</div>`;}
-    if(!res.hits||!res.hits.length)return`<div class="rescard lose"><div class="restitle">😔 No Winning Match</div><b>${q}</b> — no win found in saved draws.</div>`;
-    return`<div class="rescard win"><div class="restitle">🎉 ${res.hits.length} Winning Match(es) for ${q}</div>`+
+        ?`<div class="rescard win"><div class="restitle">${icon("trophy","msgic")} Congratulations! Winning Ticket</div><b>${q}</b> won <b>${res.label} (${fmtAmt(res.amount)})</b><br>${nameOf(d.code)} ${d.code}-${d.draw_number} • ${fmtDate(d.date)}<br><a href="result.html?file=${encodeURIComponent(d.filename)}">View Full Result</a></div>`
+        :`<div class="rescard lose"><div class="restitle">${icon("frown","msgic")} Not a Winning Ticket</div><b>${q}</b> did not win in ${nameOf(d.code)} ${d.code}-${d.draw_number} (${fmtDate(d.date)}).</div>`;}
+    if(!res.hits||!res.hits.length)return`<div class="rescard lose"><div class="restitle">${icon("frown","msgic")} No Winning Match</div><b>${q}</b> — no win found in saved draws.</div>`;
+    return`<div class="rescard win"><div class="restitle">${icon("trophy","msgic")} ${res.hits.length} Winning Match(es) for ${q}</div>`+
       res.hits.slice(0,30).map(h=>`<div class="hitrow"><a href="result.html?file=${encodeURIComponent(h.fn)}">${h.meta?nameOf(h.meta.code)+" "+h.meta.code+"-"+h.meta.draw_number:h.fn.replace(".json","")}</a> <span class="muted">${h.meta?fmtDate(h.meta.date):""}</span><br><b>${h.r.label} (${fmtAmt(h.r.amount)})</b></div>`).join("")+"</div>";
   }
   const valid=q=>/^([A-Z]{2}\d{6}|\d{6}|\d{4})$/.test(q);
@@ -348,7 +348,7 @@ function chromeInit(){
   const wrap=document.createElement("div");
   wrap.innerHTML=`
   <div class="scrim" id="scrim"></div>
-  <aside class="drawer" id="drawer"><button class="x drawerx" id="drawerX">✕</button>
+  <aside class="drawer" id="drawer"><button class="x drawerx" id="drawerX" aria-label="Close">${icon("x")}</button>
   <h2>${icon("ticket","hic")}Menu</h2>
   <a href="index.html">${icon("home")} Home <span>›</span></a>
   <a href="live.html"><span class="livedot"></span> Live Draw <span>›</span></a>
@@ -363,20 +363,20 @@ function chromeInit(){
   <button class="row" id="themeBtn">${icon("moon")} Dark / Light <span>›</span></button>
   <button class="row" id="langBtn">മലയാളം <span>›</span></button>
   <p class="muted">Claim prize within 90 days. Verify results with the official Gazette. Paper tickets only — no online sale.</p></aside>
-  <div class="modalwrap" id="askModal"><div class="modal"><button class="x" data-close>✕</button>
+  <div class="modalwrap" id="askModal"><div class="modal"><button class="x" data-close aria-label="Close">${icon("x")}</button>
   <h2>${icon("spark","hic")}Ask AI <small class="muted">(help assistant)</small></h2>
   <p class="muted">Tap a question. Answers come from this site's own data — no prediction of winning numbers.</p>
   <div class="chatq" id="askQs"></div><div class="chatlog" id="askLog"></div></div></div>
   <div class="scanwrap" id="camModal"><div class="scanbox">
-  <div class="scanhead"><button class="scanround" id="scanClose" aria-label="Close">✕</button>
+  <div class="scanhead"><button class="scanround" id="scanClose" aria-label="Close">${icon("x")}</button>
   <div class="ttl"><b>${icon("barcode")} Barcode ticket scanner</b><small>SCAN • CHECK • GET RESULTS</small></div>
   <button class="scanround" id="torchBtn" aria-label="Flash">${icon("zap")}</button></div>
   <div class="scanpill">Keep the barcode inside the cyan box</div>
   <div class="scanview"><video id="scanVideo" playsinline muted></video>
   <div class="scancorners"><i></i><i></i><i></i><i></i></div><div class="scanline"></div></div>
   <div class="scanstatus" id="scanStatus">Starting camera…</div>
-  <div class="scanwarn" id="scanWarn">⚠️ Could not open the camera. Please allow camera access to scan your ticket barcode.
-  <div class="ml">ക്യാമറ തുറക്കാൻ കഴിഞ്ഞില്ല. ബ്രൗസറിന്റെ 🔒 / ⋮ മെനുവിൽ Camera → Allow എന്ന് കൊടുത്ത് വീണ്ടും ശ്രമിക്കൂ. ക്യാമറ HTTPS സൈറ്റിൽ മാത്രമേ പ്രവർത്തിക്കൂ.</div></div>
+  <div class="scanwarn" id="scanWarn">${icon("alert","msgic")} Could not open the camera. Please allow camera access to scan your ticket barcode.
+  <div class="ml">ക്യാമറ തുറക്കാൻ കഴിഞ്ഞില്ല. ബ്രൗസറിന്റെ lock / menu-യിൽ Camera → Allow എന്ന് കൊടുത്ത് വീണ്ടും ശ്രമിക്കൂ. ക്യാമറ HTTPS സൈറ്റിൽ മാത്രമേ പ്രവർത്തിക്കൂ.</div></div>
   <div class="scanex"><div class="lbl">SCAN THIS BARCODE ON YOUR TICKET</div>
   <div class="barcodeimg"><div class="bars"></div>EIH24U55NXQER09</div>
   <p>Hold your camera steady over the barcode printed on your ticket</p></div>
@@ -388,7 +388,7 @@ function chromeInit(){
   <div class="msg" id="scanMsg"></div>
   <p class="scanmuted">Photo/video stays on your phone — nothing is uploaded.</p></div>
   </div></div>
-  <div class="modalwrap" id="installModal"><div class="modal"><button class="x" data-close>✕</button>
+  <div class="modalwrap" id="installModal"><div class="modal"><button class="x" data-close aria-label="Close">${icon("x")}</button>
   <h2>${icon("phone","hic")}Download App</h2><div id="installBody"></div></div></div>`;
   document.body.appendChild(wrap);
   const drawer=$("#drawer"),scrim=$("#scrim");
@@ -433,8 +433,8 @@ function chromeInit(){
     stopScan();
     try{const d=await getDraw("latest.json"),r=checkTicket(d,num),m=$("#scanMsg");
       m.className="msg "+(r.ok&&r.win?"win":"lose");
-      m.textContent=!r.ok?r.error:r.win?`🎉 Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
-        :`😔 No win in latest draw ${d.draw_code} for ${num}.`;
+      m.innerHTML=!r.ok?r.error:r.win?icon("trophy","msgic")+` Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
+        :icon("frown","msgic")+` No win in latest draw ${d.draw_code} for ${num}.`;
       m.scrollIntoView({behavior:"smooth"});
     }catch(e){$("#scanStatus").textContent="Found "+num+" — tap Check below.";}
   }
@@ -492,16 +492,16 @@ function chromeInit(){
     try{const d=await getDraw("latest.json"),r=checkTicket(d,$("#scanNum").value);
       if(!r.ok){m.className="msg lose";m.textContent=r.error;return;}
       m.className="msg "+(r.win?"win":"lose");
-      m.textContent=r.win?`🎉 Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
-        :`😔 No win in latest draw ${d.draw_code}. Check older draws on the Search page.`;
+      m.innerHTML=r.win?icon("trophy","msgic")+` Congratulations! You won ${r.label} (${fmtAmt(r.amount)}) in ${d.draw_code} – ${r.winner}`
+        :icon("frown","msgic")+` No win in latest draw ${d.draw_code}. Check older draws on the Search page.`;
     }catch(err){m.className="msg lose";m.textContent="Could not load latest result. Please refresh.";}
   });
   // Install / PWA
   $("#installBtn")&&$("#installBtn").addEventListener("click",async()=>{
     if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return;}
     $("#installBody").innerHTML=`<p>Add this site to your home screen like an app — it opens full-screen and works fast.</p>
-    <p><b>Android (Chrome):</b> tap ⋮ menu → <b>Add to Home screen / Install app</b>.</p>
-    <p><b>iPhone (Safari):</b> tap Share ⬆️ → <b>Add to Home Screen</b>.</p>
+    <p><b>Android (Chrome):</b> tap the menu (three dots) → <b>Add to Home screen / Install app</b>.</p>
+    <p><b>iPhone (Safari):</b> tap Share → <b>Add to Home Screen</b>.</p>
     <p class="muted">If you already installed it, open it from your home screen icon.</p>`;
     $("#installModal").classList.add("open");
   });
