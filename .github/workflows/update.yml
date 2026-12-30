@@ -2,10 +2,11 @@ name: Daily Lottery Update
 on:
   workflow_dispatch:
   schedule:
-    # Every 10 minutes, 3:00 PM - 5:30 PM IST (09:30 - 12:00 UTC)
-    - cron: "30,40,50 9 * * *"
-    - cron: "*/10 10-11 * * *"
-    - cron: "0 12 * * *"
+    # Every 5 minutes, 2:55 PM - 7:00 PM IST (09:25 - 13:30 UTC)
+    # so live-partial tiers (1st/2nd/3rd) appear soon after each draw.
+    - cron: "25,30,35,40,45,50,55 9 * * *"
+    - cron: "*/5 10-12 * * *"
+    - cron: "0,5,10,15,20,25,30 13 * * *"
 permissions:
   contents: write
 concurrency:
