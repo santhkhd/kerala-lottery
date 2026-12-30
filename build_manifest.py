@@ -188,7 +188,7 @@ def seo_update(manifest, draws):
                      f"₹{fmt_inr(amount)}: <a href=\"result.html?file={latest['filename']}\">"
                      f"<b>{escape(winner)}</b></a>. "
                      f"<a href=\"result.html?file={latest['filename']}\">See full winning numbers</a> "
-                     f"or check your ticket below.</p><!--SEO-LATEST-END-->")
+                     f"or check your ticket above.</p><!--SEO-LATEST-END-->")
             s = open("index.html", encoding="utf-8").read()
             if "<!--SEO-LATEST-START-->" not in s:
                 print("seo: index markers missing, skipping index rewrite")
