@@ -244,6 +244,17 @@ async function resultPage(){
     const code=(data.draw_code||"").split("-")[0];
     const partial=isPartial(data);
     document.title=`${nameOf(code,data)} ${data.draw_code} Result ${fmtDate(data.draw_date)} | Kerala Lottery Result`;
+    try{const firstW=clean(tierWinners(data,"1st_prize")[0]||"");
+      const desc=`${nameOf(code,data)} ${data.draw_code||""} Kerala lottery result ${fmtDate(data.draw_date)}: 1st prize ${tierAmount(data,"1st_prize")?fmtAmt(tierAmount(data,"1st_prize")):""}${firstW?" winning number "+firstW:""}. Full winning numbers 1st to 9th prize with ticket checker.`;
+      const setMeta=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val);};
+      setMeta('meta[name="description"]',"content",desc);
+      setMeta('meta[property="og:title"]',"content",document.title);
+      setMeta('meta[property="og:description"]',"content",desc);
+      const fn=(file&&file!=="latest.json")?file:(data.draw_code&&data.draw_date?`${data.draw_code}-${data.draw_date}.json`:"");
+      if(fn){const url="https://santhkhd.github.io/kerala-lottery/result.html?file="+fn;
+        setMeta('link[rel="canonical"]',"href",url);
+        setMeta('meta[property="og:url"]',"content",url);}
+    }catch(e){}
     $("#title").innerHTML=`${nameOf(code,data)} ${data.draw_code||""}`+(partial?' <span class="livepill"><span class="livedot"></span>LIVE UPDATING</span>':"");
     $("#subtitle").textContent=fmtDate(data.draw_date)+" • Gorky Bhavan, Thiruvananthapuram";
     const amt=tierAmount(data,"1st_prize");
