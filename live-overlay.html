@@ -3,8 +3,8 @@
 <title>Kerala Lottery Result Daily — Live Overlay</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0b0033;font-family:"Noto Sans Malayalam","Noto Sans",sans-serif;overflow:hidden}
-#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px;margin:0;overflow:hidden;
+body{height:100dvh;background:#0b0033;font-family:"Noto Sans Malayalam","Noto Sans",sans-serif;overflow:hidden}
+#stage{position:fixed;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px;margin:0;overflow:hidden;
  background:linear-gradient(120deg,#1a2fb8 0%,#5b1bb8 45%,#b81b8f 100%);color:#fff;
  border:10px solid #f5c542}
 #stage:before,#stage:after{content:"";position:absolute;border:6px solid rgba(255,255,255,.14);border-radius:50%}
@@ -194,9 +194,12 @@ async function load(){
  }catch(e){render();}
 }
 load();setInterval(load,30000);
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById("stage");
+function fit(){const vv=window.visualViewport;const w=vv?vv.width:innerWidth;const h=vv?vv.height:innerHeight;
+ const s=Math.min(w/1920,h/1080);const st=document.getElementById("stage");
  st.style.transform=`scale(${s})`;st.style.transformOrigin="0 0";
- st.style.left=((innerWidth-1920*s)/2)+"px";st.style.top=((innerHeight-1080*s)/2)+"px";}
-addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));fit();
+ st.style.left=(((vv?vv.offsetLeft:0)+(w-1920*s)/2))+"px";st.style.top=(((vv?vv.offsetTop:0)+(h-1080*s)/2))+"px";}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));
+if(window.visualViewport){visualViewport.addEventListener("resize",fit);visualViewport.addEventListener("scroll",fit);}
+fit();setTimeout(fit,500);
 </script>
 </body></html>
