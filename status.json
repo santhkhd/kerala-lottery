@@ -1,8 +1,19 @@
 {
   "last_check": "2026-12-31",
-  "checked_at_utc": "2026-12-30T20:03:34.559793Z",
-  "today_result_saved": false,
-  "result_status": null,
-  "available_tiers": [],
-  "status": "waiting_for_result"
+  "checked_at_utc": "2026-12-31T10:59:32.759544Z",
+  "today_result_saved": true,
+  "result_status": "complete",
+  "available_tiers": [
+    "1st_prize",
+    "consolation_prize",
+    "2nd_prize",
+    "3rd_prize",
+    "4th_prize",
+    "5th_prize",
+    "6th_prize",
+    "7th_prize",
+    "8th_prize",
+    "9th_prize"
+  ],
+  "status": "updated"
 }
