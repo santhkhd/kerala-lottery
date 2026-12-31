@@ -113,12 +113,12 @@ function stampChecked(){
 }
 /* Manual Refresh button + 60s auto-refresh in draw window (or while
    today's result is still live-partial). onFresh(bundle) re-renders. */
-function wireLiveRefresh(onFresh,shouldAuto){
+function wireLiveRefresh(onFresh,shouldAuto,useBundle){
   const btn=$("#liveRefreshBtn");if(!btn)return;
   let busy=false;
   async function refresh(manual){
     if(busy)return;busy=true;btn.disabled=true;btn.classList.add("spinning");
-    try{const b=await loadBundle(true);await onFresh(b);stampChecked();}
+    try{const b=useBundle?await loadBundle(true):await loadLatest(true);await onFresh(b);stampChecked();}
     catch(e){const el=$("#lastChecked");if(el)el.textContent="Refresh failed — check internet, tap Refresh again.";}
     busy=false;btn.disabled=false;btn.classList.remove("spinning");
   }
@@ -128,11 +128,23 @@ function wireLiveRefresh(onFresh,shouldAuto){
   return refresh;
 }
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json();}
-let _bundlePromise=null;
+let _bundlePromise=null,_latestPromise=null;
 function loadBundle(fresh){if(fresh||!_bundlePromise)_bundlePromise=getJSON("data_bundle.json"+(fresh?"?t="+Date.now():""));return _bundlePromise;}
-async function getDraw(file){const b=await loadBundle();
-  const key=(!file||file==="latest.json")?b.latest:file;
-  const d=b.draws[key];if(!d)throw new Error("draw not found: "+key);return d;}
+/* Small latest.json (newest draw + recent list) so homepage/Live/checker
+   do not download the full multi-MB bundle. Same shape as bundle subset:
+   {latest, draws:{<latest file>:draw}, recent:[...]}. Falls back to the
+   full bundle if latest.json is missing (older deploy). */
+function loadLatest(fresh){
+  if(fresh||!_latestPromise)_latestPromise=getJSON("latest.json"+(fresh?"?t="+Date.now():""))
+    .catch(()=>loadBundle(fresh));
+  return _latestPromise;}
+async function getDraw(file){
+  if(!file||file==="latest.json"){const b=await loadLatest();const d=b.draws[b.latest];
+    if(!d)throw new Error("draw not found: latest");return d;}
+  // A result page for the newest draw can also use the small file.
+  try{const l=await loadLatest();if(l.latest===file&&l.draws[file])return l.draws[file];}catch(e){}
+  const b=await loadBundle();
+  const d=b.draws[file];if(!d)throw new Error("draw not found: "+file);return d;}
 function headerInit(){
   const t=$("#themeBtn"),l=$("#langBtn");
   if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";
@@ -263,7 +275,9 @@ async function homePage(){
     const fresh=b.draws[b.latest];
     if(fresh)latest=fresh;
     renderHero();
-    try{manifest=await getJSON("result_manifest.json?t="+Date.now());render();}catch(e){}
+    // Only refetch the full manifest when a newer draw has appeared.
+    if(b.latest&&(!manifest[0]||manifest[0].filename!==b.latest)){
+      try{manifest=await getJSON("result_manifest.json?t="+Date.now());render();}catch(e){}}
   },()=>isPartial(latest)&&latest.draw_date===istDateStr(istNow()));
 }
 async function resultPage(){
@@ -317,7 +331,7 @@ async function resultPage(){
     const key=file==="latest.json"?b.latest:file;
     if(b.draws[key])data=b.draws[key];
     render();
-  },()=>isPartial(data));
+  },()=>isPartial(data),file!=="latest.json");
 }
 async function searchPage(){
   const manifest=await getJSON("result_manifest.json").catch(()=>[]);

@@ -253,6 +253,14 @@ def main():
               "draws": {m["filename"]: draws[m["filename"]] for m in manifest}}
     json.dump(bundle, open("data_bundle.json", "w", encoding="utf-8"),
               separators=(",", ":"), ensure_ascii=False)
+    # Small fast file for homepage/Live: newest draw + recent list only,
+    # so visitors do not download the full multi-MB bundle for the result.
+    latest_fn = bundle["latest"]
+    latest = {"latest": latest_fn,
+              "draws": {latest_fn: draws[latest_fn]} if latest_fn else {},
+              "recent": manifest[:30]}
+    json.dump(latest, open("latest.json", "w", encoding="utf-8"),
+              separators=(",", ":"), ensure_ascii=False)
     json.dump(manifest, open("result_manifest.json", "w"), indent=1)
     compact = {k: [[order[h[0]], h[1]] for h in v] for k, v in index.items()}
     json.dump(compact, open("search_index.json", "w"), separators=(",", ":"))
