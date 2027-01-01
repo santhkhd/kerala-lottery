@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "Lottery Bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data_bundle.json latest.json result_manifest.json search_index.json sitemap.xml status.json index.html bhagyathara.html sthree-sakthi.html dhanalekshmi.html karunya-plus.html suvarna-keralam.html karunya.html samrudhi.html bumper.html; do
+          for f in data_bundle.json latest.json stats.json history_index.json result_manifest.json search_index.json sitemap.xml status.json index.html bhagyathara.html sthree-sakthi.html dhanalekshmi.html karunya-plus.html suvarna-keralam.html karunya.html samrudhi.html bumper.html; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "No new result yet."; else
