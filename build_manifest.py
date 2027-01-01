@@ -6,7 +6,8 @@ Sources merged (newest wins per filename): existing data_bundle.json,
 plus any note/*.json files if present (migration / update.py output).
 """
 import json, os, re
-from datetime import datetime
+from collections import Counter
+from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 # Absolute base for sitemap/canonical/OG URLs. Override via SITE_BASE_URL
@@ -213,6 +214,81 @@ def seo_update(manifest, draws):
     except Exception as e:  # never break the result updater
         print("seo: skipped due to error:", e)
 
+def stats_update(manifest, draws):
+    """Write small stats.json + history_index.json for app/statistics.
+    Fail-safe: any error is logged and never breaks latest/bundle/SEO."""
+    try:
+        last4, last4_last = Counter(), {}
+        full6, full6_last = Counter(), {}
+        digit_all, digit_first, series = Counter(), Counter(), Counter()
+        for m in reversed(manifest):  # oldest->newest, last_seen ends newest
+            data = draws.get(m["filename"]) or {}
+            code = f"{m['code']}-{m['draw_number']}"
+            for tier in TIERS:
+                pr = (data.get("prizes") or {}).get(tier) or {}
+                for w in pr.get("winners") or []:
+                    c = re.sub(r"\(.*?\)", "", str(w)).strip().upper()
+                    digits = re.sub(r"\D", "", c)
+                    sm = re.match(r"^([A-Z]{2})\s?(\d{6})$", c)
+                    if sm:
+                        series[sm.group(1)] += 1
+                        full6[sm.group(2)] += 1
+                        full6_last[sm.group(2)] = (code, m["date"])
+                    if len(digits) >= 4:
+                        n4 = digits[-4:]
+                        last4[n4] += 1
+                        last4_last[n4] = (code, m["date"])
+                        digit_all[digits[-1]] += 1
+                        if tier == "1st_prize":
+                            digit_first[digits[-1]] += 1
+        repeated = [{"number": n, "count": c, "last_draw": last4_last[n][0],
+                     "last_date": last4_last[n][1]}
+                    for n, c in last4.most_common(50)]
+        latest = manifest[0] if manifest else {}
+        stats = {
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "latest_draw": (f"{latest.get('code','')}-{latest.get('draw_number','')}"
+                            if latest else None),
+            "latest_date": latest.get("date"),
+            "total_draws": len(manifest),
+            "disclaimer": ("Past results only, for entertainment. Statistics do not "
+                           "predict future winning numbers. Verify with the official "
+                           "Gazette before claiming."),
+            "notes": ("repeated_numbers/hot/cold count last-4-digits across all prize "
+                      "tiers; last_digit_frequency_all counts all winners, "
+                      "last_digit_frequency_first counts 1st prize only; "
+                      "series_frequency counts 2-letter ticket series."),
+            "repeated_numbers": repeated,
+            "repeated_full_numbers": [
+                {"number": n, "count": c, "last_draw": full6_last[n][0],
+                 "last_date": full6_last[n][1]}
+                for n, c in full6.most_common(20) if c > 1],
+            "hot_numbers": repeated[:20],
+            "cold_numbers": [
+                {"number": n, "count": c, "last_draw": last4_last[n][0],
+                 "last_date": last4_last[n][1]}
+                for n, c in sorted(last4.items(), key=lambda x: (x[1], x[0]))[:20]],
+            "last_digit_frequency_all": {d: digit_all.get(d, 0) for d in "0123456789"},
+            "last_digit_frequency_first": {d: digit_first.get(d, 0) for d in "0123456789"},
+            "series_frequency": dict(series.most_common()),
+            "recent_first_prizes": [
+                {"code": f"{m['code']}-{m['draw_number']}", "date": m["date"],
+                 "number": first_prize(draws.get(m["filename"]))[0]}
+                for m in manifest[:30]],
+        }
+        history = [{"file": m["filename"],
+                    "code": f"{m['code']}-{m['draw_number']}",
+                    "name": draw_name(m, draws.get(m["filename"])),
+                    "date": m["date"]} for m in manifest]
+        json.dump(stats, open("stats.json", "w", encoding="utf-8"),
+                  separators=(",", ":"), ensure_ascii=False)
+        json.dump(history, open("history_index.json", "w", encoding="utf-8"),
+                  separators=(",", ":"), ensure_ascii=False)
+        print(f"stats: stats.json + history_index.json for {len(manifest)} draws")
+    except Exception as e:  # never break the result updater
+        print("stats: skipped due to error:", e)
+
+
 def main():
     draws = load_draws()
     manifest, index = [], {}
@@ -278,6 +354,7 @@ def main():
     print(f"bundle {len(bundle['draws'])} draws (latest {bundle['latest']}), "
           f"manifest {len(manifest)}, search keys {len(index)}, sitemap {len(urls)} URLs")
     seo_update(manifest, draws)
+    stats_update(manifest, draws)
 
 if __name__ == "__main__":
     main()
