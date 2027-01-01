@@ -21,8 +21,10 @@ def main():
     except Exception as e:
         print(f"status/latest unreadable ({e}); skipping push.")
         return 0
-    if status.get("result_status") != "complete":
-        print(f"Draw status is {status.get('status')!r}, not complete; no push yet.")
+    tiers = set(status.get("available_tiers") or [])
+    needed = {"1st_prize","2nd_prize","3rd_prize","8th_prize","9th_prize"}
+    if status.get("result_status") != "complete" and not needed.issubset(tiers):
+        print(f"Status {status.get('result_status')!r}, tiers {sorted(tiers)}; no push yet.")
         return 0
     draw_file = latest.get("latest", "")
     draw = latest.get("draws", {}).get(draw_file, {})
