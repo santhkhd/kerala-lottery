@@ -768,7 +768,7 @@ def fetch_web_data():
 # returned 404 when checked, so they are not used.
 WEB_SOURCES = [
     ("keralalotteries.net", "https://www.keralalotteries.net/"),
-    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),
+    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"),
 ]
 TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
               "4th_prize", "5th_prize", "6th_prize", "7th_prize",
@@ -776,7 +776,7 @@ TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
 TIER_HEADING = re.compile(
     r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|Consolation|Special)\s+Prize\b", re.I)
 STOP_MARKERS = ("advertisement", "repeated numbers", "prize structure",
-                "result yesterday", "live updates", "----")
+                "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised")
 
 
 def _page_lines(html_text):
@@ -832,7 +832,7 @@ def parse_result_page(html_text, url):
                        "winners": winners}
     # draw code + date from URL slug (both sites embed them), else page text
     code_m = re.search(r"\b([A-Z]{2})-(\d{2,4})\b", url.upper())
-    date_m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
+    url = re.sub(r"(\d{4})-(\d{2})-(\d{2})", r"\3-\2-\1", url); date_m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
     if date_m:
         draw_date = f"{date_m.group(3)}-{date_m.group(2)}-{date_m.group(1)}"
     else:
@@ -873,7 +873,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
         home = requests.get(home_url, headers=HEADERS, timeout=30)
         home.raise_for_status()
         y, mo, d = today.split("-")
-        date_variants = [f"{d}-{mo}-{y}", f"{d}/{mo}/{y}"]
+        date_variants = [f"{d}-{mo}-{y}", f"{d}/{mo}/{y}", today] + list(accept_dates or [])
         links = re.findall(r'href="([^"]+)"', home.text)
         candidates = []
         for href in links:
@@ -884,7 +884,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
                 full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
                 if full not in candidates:
                     candidates.append(full)
-        for link in candidates[:4]:
+        for link in candidates[:8]:
             page = requests.get(link, headers=HEADERS, timeout=30)
             if page.status_code != 200:
                 continue
@@ -936,7 +936,7 @@ def fetch_web_fallback_agreed(today, web_sources=None):
         return None
     log.info("Fallback: %s sources agree on 1st prize %s",
              [n for n, _ in results], firsts.pop())
-    return results[0][1]
+    pairs = [(results[i], results[j]) for i in range(len(results)) for j in range(i + 1, len(results)) if all(tier_signature(results[i][1], t) == tier_signature(results[j][1], t) for t in TIER_ORDER)]; log.info("Complete tier counts: %s", [(n, {t: len(tier_winners(d, t)) for t in TIER_ORDER}) for n, d in results]); log.info("Agreeing complete pair: %s", [(a[0], b[0]) for a, b in pairs]); return pairs[0][0][1] if pairs else None
 
 # ==========================================
 # SAVE JSON
