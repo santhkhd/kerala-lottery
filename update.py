@@ -768,7 +768,7 @@ def fetch_web_data():
 # returned 404 when checked, so they are not used.
 WEB_SOURCES = [
     ("keralalotteries.net", "https://www.keralalotteries.net/"),
-    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"),
+    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"), ("onmanorama.com", "https://www.onmanorama.com/"),
 ]
 TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
               "4th_prize", "5th_prize", "6th_prize", "7th_prize",
@@ -776,7 +776,7 @@ TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
 TIER_HEADING = re.compile(
     r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|Consolation|Special)\s+Prize\b", re.I)
 STOP_MARKERS = ("advertisement", "repeated numbers", "prize structure",
-                "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised")
+                "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised", "official result", "more ", "faqs", "about this draw", "disclaimer")
 
 
 def _page_lines(html_text):
@@ -832,7 +832,7 @@ def parse_result_page(html_text, url):
                        "winners": winners}
     # draw code + date from URL slug (both sites embed them), else page text
     code_m = re.search(r"\b([A-Z]{2})-(\d{2,4})\b", url.upper())
-    url = re.sub(r"(\d{4})-(\d{2})-(\d{2})", r"\3-\2-\1", url); date_m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
+    url = re.sub(r"(\d{4})/(\d{2})/(\d{2})", r"\3-\2-\1", url); url = re.sub(r"(\d{4})-(\d{2})-(\d{2})", r"\3-\2-\1", url); date_m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
     if date_m:
         draw_date = f"{date_m.group(3)}-{date_m.group(2)}-{date_m.group(1)}"
     else:
@@ -873,7 +873,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
         home = requests.get(home_url, headers=HEADERS, timeout=30)
         home.raise_for_status()
         y, mo, d = today.split("-")
-        date_variants = [f"{d}-{mo}-{y}", f"{d}/{mo}/{y}", today] + list(accept_dates or [])
+        date_variants = [f"{d}-{mo}-{y}", f"{d}/{mo}/{y}", today, f"{y}/{mo}/{d}"] + list(accept_dates or [])
         links = re.findall(r'href="([^"]+)"', home.text)
         candidates = []
         for href in links:
@@ -884,7 +884,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
                 full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
                 if full not in candidates:
                     candidates.append(full)
-        for link in sorted([u for u in candidates if today in u or f"{d}-{mo}-{y}" in u] or candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
+        for link in sorted([u for u in candidates if today in u or f"{d}-{mo}-{y}" in u or f"{y}/{mo}/{d}" in u] or candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
             page = requests.get(link, headers=HEADERS, timeout=30)
             if page.status_code != 200:
                 continue
