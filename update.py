@@ -881,7 +881,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
             if "result" not in low:
                 continue
             if any(v in href for v in date_variants) or "today" in low:
-                full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
+                full = href if href.startswith("http") else re.match(r"https?://[^/]+", home_url).group(0) + "/" + href.lstrip("/")
                 if full not in candidates:
                     candidates.append(full)
         for link in sorted([u for u in candidates if today in u or f"{d}-{mo}-{y}" in u or f"{y}/{mo}/{d}" in u] or candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
