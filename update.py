@@ -884,7 +884,7 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
                 full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
                 if full not in candidates:
                     candidates.append(full)
-        for link in candidates[:8]:
+        for link in sorted(candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
             page = requests.get(link, headers=HEADERS, timeout=30)
             if page.status_code != 200:
                 continue
