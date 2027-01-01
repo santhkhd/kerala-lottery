@@ -884,14 +884,14 @@ def fetch_web_source(name, home_url, today, accept_dates=None):
                 full = href if href.startswith("http") else home_url.rstrip("/") + "/" + href.lstrip("/")
                 if full not in candidates:
                     candidates.append(full)
-        for link in sorted(candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
+        for link in sorted([u for u in candidates if today in u or f"{d}-{mo}-{y}" in u] or candidates, key=lambda u: 0 if (today in u or f"{d}-{mo}-{y}" in u) else 1 if "today" in u.lower() else 2)[:8]:
             page = requests.get(link, headers=HEADERS, timeout=30)
             if page.status_code != 200:
                 continue
             parsed = parse_result_page(page.text, link)
             if parsed and parsed["draw_date"] in (accept_dates or {today}):
-                log.info("Fallback source %s parsed %s-%s", name,
-                         parsed["lottery_code"], parsed["draw_number"])
+                log.info("Fallback source %s parsed %s-%s counts %s", name,
+                         parsed["lottery_code"], parsed["draw_number"], {t: len(tier_winners(parsed, t)) for t in TIER_ORDER})
                 return parsed
         log.warning("Fallback source %s: no parseable today result", name)
     except Exception as e:
