@@ -40,8 +40,9 @@ def main():
     payload = {"message": {
         "topic": TOPIC,
         "notification": {
-            "title": f"{code} Result Published",
-            "body": f"1st Prize: {first}. Tap to check your ticket."},
+            "title": f"🎉 {code} Result Out! | ഫലം പ്രസിദ്ധീകരിച്ചു!",
+            "body": (f"🏆 1st Prize ₹1 Crore: {first}\n"
+                     f"നിങ്ങളുടെ ടിക്കറ്റ് അടിച്ചോ? ഇപ്പോൾ തന്നെ check ചെയ്യൂ 👉")},
         "data": {"draw_file": draw_file, "draw_code": code,
                  "draw_date": draw.get("draw_date", ""), "type": "result_complete"},
         "android": {"priority": "high",
