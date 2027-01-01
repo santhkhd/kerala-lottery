@@ -20,18 +20,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests beautifulsoup4
+      - run: pip install requests beautifulsoup4 google-auth
       - name: Fetch today's result (retries + validation inside)
         env:
           FALLBACK_API_URL: ${{ vars.FALLBACK_API_URL }}
         run: python update.py
       - name: Rebuild lists, search index, sitemap
         run: python build_manifest.py
+      - name: Send push notification when result complete
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: python send_fcm.py
+        continue-on-error: true
       - name: Commit only data files
         run: |
           git config user.name "Lottery Bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data_bundle.json latest.json stats.json history_index.json result_manifest.json search_index.json sitemap.xml status.json index.html bhagyathara.html sthree-sakthi.html dhanalekshmi.html karunya-plus.html suvarna-keralam.html karunya.html samrudhi.html bumper.html; do
+          for f in .last_notified_draw data_bundle.json latest.json stats.json history_index.json result_manifest.json search_index.json sitemap.xml status.json index.html bhagyathara.html sthree-sakthi.html dhanalekshmi.html karunya-plus.html suvarna-keralam.html karunya.html samrudhi.html bumper.html; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "No new result yet."; else
