@@ -1,5 +1,12 @@
 [
  {
+  "code": "SK",
+  "draw_number": "84",
+  "date": "2027-01-01",
+  "filename": "SK-84-2027-01-01.json",
+  "status": "live-partial"
+ },
+ {
   "code": "KN",
   "draw_number": "656",
   "date": "2026-12-31",
