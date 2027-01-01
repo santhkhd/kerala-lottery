@@ -774,7 +774,7 @@ TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
               "4th_prize", "5th_prize", "6th_prize", "7th_prize",
               "8th_prize", "9th_prize"]
 TIER_HEADING = re.compile(
-    r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|Consolation|Special)\s+Prize\b", re.I)
+    r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Consolation|Special)\s+Prize\b", re.I)
 STOP_MARKERS = ("advertisement", "repeated numbers", "prize structure",
                 "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised", "official result", "more ", "faqs", "about this draw", "disclaimer")
 
@@ -796,7 +796,7 @@ def parse_result_page(html_text, url):
         m = TIER_HEADING.match(line)
         if m:
             key = ("consolation_prize" if m.group(1).lower() == "consolation"
-                   else f"{m.group(1).lower()}_prize")
+                   else {"first": "1st_prize", "second": "2nd_prize", "third": "3rd_prize", "fourth": "4th_prize", "fifth": "5th_prize", "sixth": "6th_prize", "seventh": "7th_prize", "eighth": "8th_prize", "ninth": "9th_prize"}.get(m.group(1).lower(), f"{m.group(1).lower()}_prize"))
             if key not in seen:
                 seen.add(key)
                 heads.append((i, key))
@@ -816,7 +816,7 @@ def parse_result_page(html_text, url):
             if any(marker in line.lower() for marker in STOP_MARKERS):
                 break
             section.append(line)
-        text = " ".join(section)
+        text = re.sub(r"(?:₹|Rs\.?)\s*[\d,]+", " ", " ".join([lines[start]] + section))
         if key in ("1st_prize", "consolation_prize", "2nd_prize", "3rd_prize"):
             winners = list(dict.fromkeys(
                 f"{a} {b}" for a, b in re.findall(r"\b([A-Z]{2})\s*(\d{6})\b", text)))
