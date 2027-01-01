@@ -768,7 +768,7 @@ def fetch_web_data():
 # returned 404 when checked, so they are not used.
 WEB_SOURCES = [
     ("keralalotteries.net", "https://www.keralalotteries.net/"),
-    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"), ("onmanorama.com", "https://www.onmanorama.com/"),
+    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"), ("onmanorama.com", "https://www.onmanorama.com/news/kerala.html"),
 ]
 TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
               "4th_prize", "5th_prize", "6th_prize", "7th_prize",
