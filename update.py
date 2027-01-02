@@ -768,7 +768,7 @@ def fetch_web_data():
 # returned 404 when checked, so they are not used.
 WEB_SOURCES = [
     ("keralalotteries.net", "https://www.keralalotteries.net/"),
-    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"), ("onmanorama.com", "https://www.onmanorama.com/news/kerala.html"),
+    ("kllotteryresult.com", "https://www.kllotteryresult.com/"),    ("dailykeralalottery.com", "https://www.dailykeralalottery.com/"), ("onmanorama.com", "https://www.onmanorama.com/news/kerala.html"), ("heykerala.com", "https://heykerala.com/"),
 ]
 TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
               "4th_prize", "5th_prize", "6th_prize", "7th_prize",
@@ -776,7 +776,7 @@ TIER_ORDER = ["1st_prize", "consolation_prize", "2nd_prize", "3rd_prize",
 TIER_HEADING = re.compile(
     r"^(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th|First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Consolation|Special)\s+Prize\b", re.I)
 STOP_MARKERS = ("advertisement", "repeated numbers", "prize structure",
-                "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised", "official result", "more ", "faqs", "about this draw", "disclaimer")
+                "result yesterday", "live updates", "----", "result (today)", "the prize winners are advised", "official result", "more ", "faqs", "about this draw", "disclaimer", "was drawn by", "always check")
 
 
 def _page_lines(html_text):
